@@ -1,0 +1,60 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : WLR_Fichier_Configuration_JSON
+ major_version : 29
+ minor_version : 0
+ type : 4
+ description : ""
+ subtype : 0
+class :
+ identifier : 0x18f25c79bb79140c
+ internal_properties : CQAAAAkAAAB2/vstTMCJbS/hlxjFxirSqKvCUuv8YxgpWyl7S3iA
+ code_elements :
+  type_code : 10
+  p_codes :
+   -
+     internal_properties : CQAAAAkAAAC8ySA1/ZGg0jblP+hFePr/EYBPHFFwG+kdYb88xtnPFeolCXo6zlqqLC/+cEhzmrTZw1fFq1m7QObD2t1we89+SQXemrCKH4kGdnjd9J6ribzCBt6OHIz8mfkhxcde5nhpBMwbLXfUhw5WeOkxSNPGWMmOUQVOf9j0h1J46WagSxhR/wI9+V863NbsgvxxeZygBQXlSViEpMzqYzm6tI2pQSvlfqTEguDHgCI4nhRy+18MfHJlXDq/PzWIjTyCQO6FxnIpmXwO2rl50Q0tt/20wSWyHL/t5W596KtoZHgN2HDPrvKBVZ2s
+     code : |1-
+      WLR_Fichier_Configuration_JSON est une Classe
+      	herite de WLR_Fichier_Configuration
+      //
+      public
+      	m_Contenu est un json
+      fin
+     type : 131072
+   -
+     code : |1-
+      
+     type : 131074
+  procedures :
+   -
+     name : Constructeur
+     procedure_id : 1797600879180387340
+     type_code : 27
+     code : |1-
+      procédure Constructeur(sChemin est une chaine, local bufClé est un buffer)
+      //
+      	WLR_Fichier_Configuration:'Constructeur'(sChemin, bufClé)
+      //
+      cas erreur:
+      	erreurpropage
+     type : 589824
+   -
+     name : Destructeur
+     procedure_id : 1797600879180452876
+     type_code : 28
+     code : |1-
+      procédure Destructeur()
+     type : 655360
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : Classe1
+resources :
+ string_res :
+  identifier : 0x18f25c76bb760631
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

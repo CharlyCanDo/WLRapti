@@ -1,0 +1,509 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : oWLR_Débogage_ErreurInfo
+ major_version : 29
+ minor_version : 0
+ type : 4
+ description : ""
+ subtype : 0
+class :
+ identifier : 0x18e9509f75b4cadb
+ internal_properties : CQAAAAkAAAB2/vstTMCJbS/hlxjFxirSqKvCUuv8YxgpWyl7S3iA
+ code_elements :
+  type_code : 10
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may not use this file except in compliance with the License.<§cs:10§>
+      You may obtain a copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law or agreed to in writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+      See the License for the specific language governing permissions and<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+      
+      // https://doc.pcsoft.fr/fr-FR/?3013008&name=erreurinfo_fonction
+      oWLR_Débogage_ErreurInfo est une Classe
+      	hérite de oWLR_Débogage
+      //
+      PRIVÉE
+      // Code de la sous-erreur.
+      	mp_errCode					est un entier, 	serialize = "m_errCode"
+      // Numéro de la sous-erreur système (si elle existe).
+      	mp_errCodeSystème			est un entier, 	serialize = "m_errCodeSystème"
+      // Toutes les informations de la sous-erreur (ligne de la sous-erreur, traitement en cours, ...).
+      	mp_errComplet				est une chaîne, serialize = "m_errComplet"
+      // Date et heure de la sous-erreur.
+      	mp_errDateHeure				est une chaine, serialize = "m_errDateHeure"
+      // Nom de l'objet associé au traitement en cours lors de la sous-erreur.
+      	mp_errElément				est une chaine, serialize = "m_errElément"
+      // Nom complet du fichier de données (.FIC) associé à la sous-erreur.
+      	mp_errFIC					est une chaine, serialize = "m_errFIC"
+      // Nom logique du fichier associé à la sous-erreur.
+      	mp_errFichier				est une chaine, serialize = "m_errFichier"
+      // Informations complémentaires.
+      	mp_errInfo					est une chaîne, serialize = "m_errInfo"
+      // Informations spécifiques au débogage du problème rencontré. Ces informations ne doivent être affichées et communiquées qu'en cas de demande expresse de PC SOFT.
+      	mp_errInfoDebug				est une chaine, serialize = "m_errInfoDebug"
+      // Nom de la liaison associée à la sous-erreur.
+      	mp_errLiaison				est une chaine, serialize = "m_errLiaison"
+      // Numéro de la ligne de la sous-erreur.
+      	mp_errLigne					est une chaine, serialize = "m_errLigne"
+      // Message complet de la sous-erreur.
+      	mp_errMessage				est une chaine, serialize = "m_errMessage"
+      // Message d'erreur système (si elle existe).
+      	mp_errMessageSystème		est une chaîne, serialize = "m_errMessageSystème"
+      // 	Nom complet du fichier mémo (MMO) associé à la sous-erreur.
+      	mp_errMMO					est une chaine, serialize = "m_errMMO"
+      // Nom complet du fichier d'index (.NDX) associé à la sous-erreur.
+      	mp_errNDX					est une chaine, serialize = "m_errNDX"
+      // Nombre de sous-erreurs de l'erreur
+      	mp_errNombreSousErreur		est un entier,  serialize = "m_errNombreSousErreur"
+      // Nom complet du composant en cours d'exécution.
+      	mp_errNomCompletComposant	est une chaine, serialize = "m_errNomCompletComposant"
+      // 	Numéro de l'enregistrement associé à l'erreur.
+      	mp_errNumEnr				est une chaine, serialize = "m_errNumEnr"
+      // Nom de la fonction WLangage qui a provoqué l'erreur.
+      	mp_errPendant				est une chaine, serialize = "m_errPendant"
+      // 	Pile des appels WLangage
+      	mp_errPile					est une chaine, serialize = "m_errPile"
+      // 	Résumé de l'erreur
+      	mp_errRésumé				est une chaine, serialize = "m_errRésumé"
+      // 	Nom de la rubrique associée à l'erreur.
+      	mp_errRubrique				est une chaine, serialize = "m_errRubrique"
+      // Nom du traitement en cours lors de l'erreur.
+      	mp_errTraitement			est une chaine, serialize = "m_errTraitement"
+      // 	Nom complet du WDD associé à l'erreur.
+      	mp_errWDD					est une chaine, serialize = "m_errWDD"
+      fin
+     type : 131072
+   -
+     code : |1-
+      
+     type : 131074
+  procedures :
+   -
+     name : Constructeur
+     procedure_id : 1795054572288723675
+     type_code : 27
+     code : |1-
+      procédure Constructeur()
+      //
+      	oWLR_Débogage:'Constructeur'(WLR_Débogage_Type_Erreur)
+      //
+      	:mp_errCode					= erreurinfo(errCode)
+      	:mp_errCodeSystème			= ErreurInfo(errCodeSystème)
+      	:mp_errComplet				= ErreurInfo(errComplet)
+      	:mp_errDateHeure			= ErreurInfo(errDateHeure)
+      	:mp_errElément				= ErreurInfo(errElément)
+      	:mp_errFIC					= ErreurInfo(errFIC)
+      	:mp_errFichier				= ErreurInfo(errFichier)
+      	:mp_errInfo					= ErreurInfo(errInfo)					
+      	:mp_errInfoDebug			= ErreurInfo(errInfoDebug)			
+      	:mp_errLiaison				= ErreurInfo(errLiaison)				
+      	:mp_errLigne				= ErreurInfo(errLigne)				
+      	:mp_errMessage				= ErreurInfo(errMessage)				
+      	:mp_errMessageSystème		= ErreurInfo(errMessageSystème)		
+      	:mp_errMMO					= ErreurInfo(errMMO)					
+      	:mp_errNDX					= ErreurInfo(errNDX)					
+      	:mp_errNombreSousErreur		= ErreurInfo(errNombreSousErreur)		
+      	:mp_errNomCompletComposant	= ErreurInfo(errNomCompletComposant)	
+      	:mp_errNumEnr				= ErreurInfo(errNumEnr)				
+      	:mp_errPendant				= ErreurInfo(errPendant)				
+      	:mp_errPile					= ErreurInfo(errPile)					
+      	:mp_errRésumé				= ErreurInfo(errRésumé)				
+      	:mp_errRubrique				= ErreurInfo(errRubrique)				
+      	:mp_errTraitement			= ErreurInfo(errTraitement)			
+      	:mp_errWDD					= ErreurInfo(errWDD)
+      //					
+      cas erreur:
+      	erreurpropage
+     type : 589824
+   -
+     name : Destructeur
+     procedure_id : 1795054572288789211
+     type_code : 28
+     code : |1-
+      procédure Destructeur()
+     type : 655360
+  properties :
+   -
+     name : m_errCode
+     identifier : 0x18e9528d75b7549a
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_errCode() : entier
+         	renvoyer :mp_errCode
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_errCodeSystème
+     identifier : 0x18e9529375b86c0a
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_errCodeSystème() : entier
+         	renvoyer :mp_errCodeSystème
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_errComplet
+     identifier : 0x18e9529875b98223
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_errComplet() : chaîne Unicode
+         	renvoyer :mp_errComplet
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_errDateHeure
+     identifier : 0x18e9529e75ba97dd
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_errDateHeure() : chaîne Unicode
+         	renvoyer :mp_errDateHeure
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_errElément
+     identifier : 0x18e952a475bbae53
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_errElément() : chaîne Unicode
+         	renvoyer :mp_errElément
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_errFIC
+     identifier : 0x18e952ab75bcca38
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_errFIC() : chaîne Unicode
+         	renvoyer :mp_errFIC
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_errFichier
+     identifier : 0x18e952b075bdde2d
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_errFichier() : chaîne Unicode
+         	renvoyer :mp_errFichier
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_errInfo
+     identifier : 0x18e952b575bef222
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_errInfo() : chaîne Unicode
+         	renvoyer :mp_errInfo
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_errInfoDebug
+     identifier : 0x18e952ba75bf06e3
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_errInfoDebug() : chaîne Unicode
+         	renvoyer :mp_errInfoDebug
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_errLiaison
+     identifier : 0x18e952c075c01c6f
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_errLiaison() : chaîne Unicode
+         	renvoyer :mp_errLiaison
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_errLigne
+     identifier : 0x18e952c775c13872
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_errLigne() : chaîne Unicode
+         	renvoyer :mp_errLigne
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_errMessage
+     identifier : 0x18e952cd75c24fd3
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_errMessage() : chaîne Unicode
+         	renvoyer :mp_errMessage
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_errMessageSystème
+     identifier : 0x18e952d275c36455
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_errMessageSystème() : chaîne Unicode
+         	renvoyer :mp_errMessageSystème
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_errMMO
+     identifier : 0x18e952d775c477fc
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_errMMO() : chaîne Unicode
+         	renvoyer :mp_errMMO
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_errNDX
+     identifier : 0x18e952dd75c59076
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_errNDX() : chaîne Unicode
+         	renvoyer :mp_errNDX
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_errNombreSousErreur
+     identifier : 0x18e952e275c6a342
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_errNombreSousErreur() : entier
+         	renvoyer :mp_errNombreSousErreur
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_errNomCompletComposant
+     identifier : 0x18e952e875c7b94b
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_errNomCompletComposant() : chaîne Unicode
+         	renvoyer :mp_errNomCompletComposant
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_errNumEnr
+     identifier : 0x18e952ef75c8d697
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_errNumEnr() : chaîne Unicode
+         	renvoyer :mp_errNumEnr
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_errPendant
+     identifier : 0x18e952f675c9f24d
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_errPendant() : chaîne Unicode
+         	renvoyer :mp_errPendant
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_errPile
+     identifier : 0x18e952fc75ca0930
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_errPile() : chaîne Unicode
+         	renvoyer :mp_errPile
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_errRésumé
+     identifier : 0x18e9530475cb25e0
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_errRésumé() : chaîne Unicode
+         	renvoyer :mp_errRésumé
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_errRubrique
+     identifier : 0x18e9530975cc3997
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_errRubrique() : chaîne Unicode
+         	renvoyer :mp_errRubrique
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_errTraitement
+     identifier : 0x18e9531075cd56c3
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_errTraitement() : chaîne Unicode
+         	renvoyer :mp_errTraitement
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_errWDD
+     identifier : 0x18e9531675ce6c7e
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_errWDD() : chaîne Unicode
+         	renvoyer :mp_errWDD
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : Classe1
+resources :
+ string_res :
+  identifier : 0x18e9509775b1adae
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

@@ -1,0 +1,2075 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : WLR_WB_MDLC_Produits_Table
+ major_version : 29
+ minor_version : 0
+ type : 65543
+ description : ""
+ subtype : 0
+page :
+ name : WLR_WB_MDLC_Produits_Table
+ identifier : 0x27bf11481c9ed4a2
+ internal_properties : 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
+ properties : {}
+ controls :
+  -
+    name : WLR_WB_MDLC_Produits_Table
+    identifier : 0x27bf11481c9fd4a2
+    internal_properties : CQAAAAkAAAAf1/3iq++Mg/znBBdGRIfElpPSVYx2LaJ+mL2mo7ewI5PC31op7fv2RhaB6RRguNOq1JIKKD02bx/jtZ3tM+of2Q/nMS2FJVKOaS9EXCrZSRC9QI5A7pB7NVE3Ue4gYEhKSy7nLYXrTldSTTkWyq98sP8O9LwiYAQhuvUhPHUpQjtdCKT9hsIBFns/L+qZCCiMz4nVG8MZ5zhH2TaWI+JkqYUSyiqfz8rGzwoP4/PhS8NYY7iwY6jrj0dtJE+J12mFH+A55aZXR6ob0+RCuRaLj6UPP+VGRlwoHQUdQa43WSheHqVSmCh0ZHazsLskAye561BbRqdudED9yZtuxpu5rznfS4p2cFslQGcZbNEue0bl7dMqNsrLN4KYtv9Ze+Vq7H6ozfM00qsCgNG49uMr88E9L5BRi62mjjcpPNkwf7T2SLLa+3xIEjdaX+8QSPmUM21WkJuQDDHtCcI5cJ9DWFsu64sLIl7slbYC+jA3hNZCsJwwuKej1Ds61xw5qfLXEdINLmT8nnLFHF7G+XkYVawFJR/Q8nqdCc7jZpnu9Wu2DLI5bQXeawA2mjYd7nBwu8XoZo1f3H+LmlEnPlAjUWgDRvn2F5AARJAhLS1dqIWvC10Cptar+dwG+JX7qMwGcAmHmv7KM8voGNq8Fq6uVADe/MOZ1QOJlLBzjuIANYQthzewT+ycpqAWZUdE669iKNJYEO535/8vCJIoLq+yrK8N/rAbmYfe9G6eGH05DU5/ijKFu7ugsfGFX94A0wXbeXFdP8E/7/cqagUinLhkfuyNkjLr/DFD8Du4Hp0CAY4KQUUYYRNcfdASZ7exaQ0PbVzo+5yAicAL5N1+GyXAejB5HQzHyoskQa6M9GzxBcSzgHL+xqqrb8Htcg6FHXrX9Yh3V+ZaGWI+68cBQO4tVjK3Xl/8gDGxsJR7ceFiPfXhnnXXgPqYMJHkNWS0QGsz4SeQeVwZEg5IGwDKjaAwb9eYQu6n2vXi/xa7RHV6+P1gdXSw
+    properties :
+     width : 808
+     height : 246
+    controls :
+     -
+       name : CMOD_UI_SAI_Recherche_FullText
+       identifier : 0x27bf1231253a648f
+       internal_properties : CQAAAAkAAACXUryy8FHrdJ6HvEJJUdw4BdOddfUX/agbyLDONbSkHB7vz+LfMbWqmh3WTeQZyAwgwNaTklrex7qO4JNE1egHA8QuGqEm4MrjQ0o+XnM8WEgIhal9edAH5Ub8p3MPIDmyDo9oi8N5vdYKyOBfV7pHekUP0okPdQZhd/nOXMHKdnVMwzjznyIhwd+pFWQbRGMALtTsydUdX8toM0tYrHw2Hl7f5aTUIe485iGds71jlWJcx0m5SsHxAkoY97XZvH1+MxYAWyINRplbeRg2Rnq8QrgFFGIsdif8h5aIdKg6Xe3PJiOLh5sX1l5gOgk8RGiWl5CIc0wvKqPt5PIPqA6p5aYXGCSYRFC9OllDv8/gM8Q6V1FXCR6UGay0gudEEAXqidl+sxUA0iQAQNyDoP+rMGzLpJI5K/h936nDpawZpyqMb8LW7AZfSOkzSP1kh9pA7sdvQR0MNxc6p1hKY7EGHDFRM2zqueVk9tyQZtAurcrfzP054CTWGDIDJDvysP9eP1/pVSNO8njD9kC/s8BfS2PeieFbehX3L9v1Nwc4Gs8Ht44s/edD6vUb909PFccVNWPrKoLB8xdg/WU5qH+nqILGvnI2SqEeMYebjlL8x73h6v8IUh9uL2HHkZhucqukSlLy5/jY7+tFTADKTMJdru76sKwZdwGGHyUx9ATVdgtPJH/1SE2mKaH0Zs4GHYgGb3QPYiRo9EEApDdmK1NKRP7lzVPKUfWamWkUxQPkmMPLVWrEL4aS1c6HRwV2Qcsa4ZRTlgGTlkSihCXNTyM0SYj3ewJGmKFLKO4mHq6+O5a7kz4x5pKktLqxAHEuYUxFx6MYuKUH23cWZXdTOYIDEI//REH52v639qYSL3QZJLQxV7wBCrta5auZ+x+R216jT2d/2Tr0n5VNap+UPd+HndbL239tlMq6U0v1yrwbNmmbAMVAK3HzzS5XF8nv18SP/JWz4LMzN5rSSUhElS2QkJ/6yClGAml/k0xIquxnM1w0pLhkW9FmUTUMJQ7gyIROn9CS7Con6s7i/sbfXZmfQw7mJrkTZlNpJMEh6FeREwFqJI3p2l7CWQukjPIZCSRyJsySSdqNlx1S4Tjic7DVHPUsco74g3HotUDTQMnFuCRiarpcqEtyCQxbN6m4KtE2+ojxyvzJ3VlgppoBIMXNsUgMY9Sw5BpjbZYTcWNZJSPtpVvZnzlwrkgJxxeVT5DSv3T+dftxMOp3Zhk99tT6BbeuEyhxWuPkU4TkeR838wQj85lX3k/WRG3FChTp0yGXI7JxomWkvJ38ZWivD6yCQj/6CO/vxPAtImThmOXkMA2gizqPe9E0obcOxwwH5RmTZVL7DLLRWGp83khE8G5RFWy5AQ37BTneSOUJx/o7DIbULqk6AvEsfSDLLfyHdvgGYxwY1qZqYWh1QXUNCIWgwemgsFN0H79JhNYhlrKP9p3YNg9dnFI8rN6DMHQPUswiCDwDZVf3k2YfI4wyYwjRbJhNm2BworkOqVk21AjctKibTc0XwlrNqCUiFZt3GgbUkAveVGYKTZwoCXAQsC1kLuSK2A+mVqxPxxlvhMzSiNR6BvPGkfoRiP59ZLJnDGf5TE/IamabwcTaSLfz1RL1O9Jl/A9Wh5oHo6nCKi/Z6e1+GytCyaYQz7twV8TvQQZ71QC1kQw4/zkIFKMqh5fUvkp+Min9QvB/11kebaMn8Za3HIw3NT931nOZ9IuqUh1M1mJp/orSufQsxaiDAsO8qEkVLgrEmcZ1zx2oo0sGJ9s3w/wlcLq5TfUxyY8taF/ihNail/0rWhY1J9xZmEGTZdWZVZ80wd8cT9QtLAnnr0DwzixNg4QrypSk54VqVbZPkGCZOWCoMvKmaIrnzv7CrmiE
+       properties :
+        x : 6
+        y : 6
+        width : 796
+        height : 32
+       controls :
+        -
+          name : SAI
+          identifier : 0x27bf1231253b648f
+          internal_properties : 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
+          properties :
+           width : 796
+           height : 32
+          type : 2
+          code_elements :
+           internal_properties : CQAAAAkAAAA9WXvkpp7cn/miGr5s8BfG8sExl/OomwLcrUR3ocAoLGPTPoARR/c01W/D4eYd/Q7nFc+269RIuvxW
+           type_code : 3
+           alias : C85
+           p_codes :
+            -
+              code : |1-
+               //Exécute le traitement défini dans le modèle
+               ExécuteAncêtre
+              type : 851980
+            -
+              code : |1-
+               //Exécute le traitement défini dans le modèle
+               ExécuteAncêtre
+              type : 1114443
+              role : N
+            -
+              code : |1-
+               //Exécute le traitement défini dans le modèle
+               ExécuteAncêtre
+              type : 852010
+              role : N
+            -
+              code : |1-
+               //Exécute le traitement défini dans le modèle
+               ExécuteAncêtre
+              type : 852075
+              role : N
+            -
+              code : |1-
+               //Exécute le traitement défini dans le modèle
+               ExécuteAncêtre
+              type : 851983
+              role : N
+            -
+              code : |1-
+               //Exécute le traitement défini dans le modèle
+               ExécuteAncêtre
+              type : 852009
+              role : N
+            -
+              type : 852244
+              role : N
+              enabled : false
+            -
+              type : 852246
+              role : N
+              enabled : false
+            -
+              type : 852245
+              role : N
+              enabled : false
+           procedures :
+            -
+              name : OnFocus
+              procedure_id : 1797175740865881472
+              type_code : 14
+              code : |1-
+               PROCÉDURE OnFocus() : boolean
+               // Initialise le retour à Faux par défaut.
+               	RETOUR = Faux
+               
+               	TableSelectMoins(TABLE)
+               
+               	ExécuteTraitement(table, trtSélection)
+               
+               // Renvoie Vrai pour indiquer que la procédure s'est bien déroulée.
+               	RENVOYER Vrai
+               //
+               CAS ERREUR:
+                   ToastAfficheErreur 
+              type : 458752
+              template_refs :
+               - 1797175740866602446
+            -
+              name : OnChange
+              procedure_id : 1797175740865947008
+              type_code : 14
+              code : |1-
+               PROCÉDURE OnChange(xValeur est une chaîne <utile>) : boolean
+               // Initialise le retour à Faux par défaut.
+               	RETOUR = Faux
+               
+               // Vérifie si la valeur transmise n'est pas vide.
+               	SI xValeur ~= "" ALORS
+               	// Charge tous les objets dans gpclObjets si la valeur n'est pas vide.
+               		gpclObjets.Charge_Tout()
+               	SINON
+               	// Recherche en texte intégral avec ajout du suffixe ['*'] pour activer le mode de correspondance partielle (préfixe).
+               		gpclObjets.Recherche_FullText(xValeur + ["*"])
+               	FIN
+               
+               //
+               	CMOD_Table_Produits.WLR_DemandeMiseAJour_Objets()
+               
+               // Renvoie Vrai pour indiquer que la procédure s'est bien déroulée.
+               	RENVOYER Vrai
+               //
+               CAS ERREUR:
+                   toastafficheerreur
+              type : 458752
+              template_refs :
+               - 1797175740866667982
+           templates :
+            -
+              name : SAI
+              identifier : 0x18f0d9d08146a580
+              code_elements :
+               internal_properties : CQAAAAkAAAAaBXJZhLL498n69CfBcdBYvOqk64P6DaoqJeoFbFEnP5gaqENCRGjQHzNvwC26ll37HXQRieCg+Bve5eDutCJhgXcGGNfe7ixQdZyhXOWVR4ReFqxt+ouAFfTb4l+/xKaEtEZEZoFYBNVtNbcT18jp2mHAfEKFgFkx
+               type_code : 3
+               alias : C1
+               p_codes :
+                -
+                  code : |1-
+                   
+                  type : 851980
+                -
+                  code : |1-
+                   GLOBAL 
+                   // Mémorise la valeur avant modification par l'utilisateur
+                   	gsValeurAvantModification est une chaine
+                  type : 1114443
+                  role : N
+                -
+                  code : |1-
+                   // Mémorise la valeur actuelle du champ avant toute modification par l'utilisateur.
+                   	gsValeurAvantModification = MonChamp
+                   // Exécute une requête AJAX pour actualiser les champs lorsque le champ reçoit le focus.
+                   	AJAXExécute(ajaxActualiseChamps, OnFocus)
+                  type : 852010
+                  role : N
+                -
+                  code : |1-
+                   // Vérifie si la valeur du champ a changé et si elle n'est pas vide ou contient plus de 3 caractères.
+                   si (gsValeurAvantModification <> MonChamp) _and_ ((MonChamp ~= "" _ou_ taille(MonChamp) > 3)) ALORS
+                   	// Exécute une requête AJAX asynchrone combinant l'actualisation des champs
+                   	// et l'envoi de la valeur des champs, puis déclenche la procédure "OnChange".
+                   		AJAXExécuteAsynchrone(ajaxActualiseChamps + ajaxEnvoieValeurChamps, OnChange, Null, MoiMême)
+                   FIN
+                  type : 852075
+                  role : N
+                -
+                  code : |1-
+                   
+                  type : 851983
+                  role : N
+                -
+                  code : |1-
+                     
+                  type : 852009
+                  role : N
+                -
+                  type : 852244
+                  role : N
+                  enabled : false
+                -
+                  type : 852246
+                  role : N
+                  enabled : false
+                -
+                  type : 852245
+                  role : N
+                  enabled : false
+               procedures :
+                -
+                  name : OnFocus
+                  internal_properties : CQAAAAkAAACPVqtHnGseoQmfHOFArahLEitrRcvXJnzUpbKxSRY1NBAi4OcVM1xHqyNfDZAG9Ebz3B6fi/pdEQb3ySw4AT5HWt62RxnzhsEEKcITQ2KNv3Gzdf3NawMdVijgvNaSgwiBz1+f1rHK4tDd4xciIGhyEZp3DVxTRk5H4w==
+                  procedure_id : 1699326489040801572
+                  type_code : 14
+                  code : |1-
+                   procédure OnFocus() : boolean
+                   //
+                   	RETOUR = Faux
+                   //
+                   	dbgAssertion(Faux, "Cette fonction doit être surchargée pour être utilisée correctement. Veuillez surcharger cette procédure.")
+                   //
+                   CAS ERREUR:
+                       ToastAfficheErreur
+                  type : 458752
+                -
+                  name : OnChange
+                  internal_properties : CQAAAAkAAACPVqtHnGseoQmfHOFArahLEitrRcvXJnzUpbKxSRY1NBAi4OcVM1xHqyNfDZAG9Ebz3B6fi/pdEQb3ySw4AT5HWt62RxnzhsEEKcITQ2KNv3Gzdf3NawMdVijgvNaSgwiBz1+f1rHK4tDd4xciIGhyEZp3DVxTRk5H4w==
+                  procedure_id : 1699326489040867108
+                  type_code : 14
+                  code : |1-
+                   // #GPT
+                   procédure OnChange(xValeur est une chaine <utile>) : boolean
+                   //
+                   	RETOUR = Faux
+                   //
+                   	dbgAssertion(Faux, "Cette fonction doit être surchargée pour être utilisée correctement. Veuillez surcharger cette procédure.")
+                   //
+                   CAS ERREUR:
+                       ToastAfficheerreur
+                  type : 458752
+               procedure_templates : []
+               property_templates : []
+           procedure_templates :
+            -
+              name : OnFocus
+              internal_properties : CQAAAAkAAABpVCHo8+MpbGAHYbZQ2GGrizkXNs43wndd/hJr5C+hJ7CAODNaQqSqS7PL0vk0pKkXq4ypgQZ0lg/iNQ6nS5lUlOwzUbg/fbEzdp2mGWhodqeTC91O20rFTJmAC4BOa08v33mRK8Sl0+R8xCCERlt+cfhvzfPU0SjA
+              procedure_id : 1797175740866602446
+              type_code : 14
+              code : |1-
+               procédure OnFocus() : boolean
+               //
+               	RETOUR = Faux
+               //
+               	dbgAssertion(Faux, "Cette fonction doit être surchargée pour être utilisée correctement. Veuillez surcharger cette procédure.")
+               //
+               CAS ERREUR:
+                   ToastAfficheErreur
+              type : 458752
+            -
+              name : OnChange
+              internal_properties : CQAAAAkAAABpVCHo8+MpbGAHYbZQ2GGrizkXNs43wndd/hJr5C+hJ7CAODNaQqSqS7PL0vk0pKkXq4ypgQZ0lg/iNQ6nS5lUlOwzUbg/fbEzdp2mGWhodqeTC91O20rFTJmAC4BOa08v33mRK8Sl0+R8xCCERlt+cfhvzfPU0SjA
+              procedure_id : 1797175740866667982
+              type_code : 14
+              code : |1-
+               procédure OnChange(xValeur est une chaine <utile>) : boolean
+               //
+               	RETOUR = Faux
+               //
+               	dbgAssertion(Faux, "Cette fonction doit être surchargée pour être utilisée correctement. Veuillez surcharger cette procédure.")
+               //
+               CAS ERREUR:
+                   ToastAfficheerreur
+              type : 458752
+           property_templates : []
+       type : 43
+       code_elements :
+        internal_properties : CQAAAAkAAACmc8PMDA/hygrIqk+6uxw92zLRekcoiMrKW/XKzMdHI4kZ+DutkpfdkIGYvjEDrVqZf9+IJZdhyi6ppQ==
+        type_code : 93
+        alias : C4
+        p_codes :
+         -
+           code : |1-
+            
+           type : 851968
+         -
+           code : |1-
+            //Exécute le traitement défini dans le modèle
+            ExécuteAncêtre
+           type : 851980
+         -
+           code : |1-
+            //Exécute le traitement défini dans le modèle
+            ExécuteAncêtre
+           type : 852019
+         -
+           code : |1-
+            //Exécute le traitement défini dans le modèle
+            ExécuteAncêtre
+           type : 852018
+         -
+           code : |1-
+            //Exécute le traitement défini dans le modèle
+            ExécuteAncêtre
+           type : 852298
+           role : N
+         -
+           code : |1-
+            //Exécute le traitement défini dans le modèle
+            ExécuteAncêtre
+           type : 851999
+           role : N
+         -
+           code : |1-
+            //Exécute le traitement défini dans le modèle
+            ExécuteAncêtre
+           type : 852202
+         -
+           type : 852227
+           enabled : false
+         -
+           type : 1310979
+           enabled : false
+         -
+           type : 852228
+           role : N
+           enabled : false
+        templates :
+         -
+           name : CMOD_UI_SAI_Recherche_FullText
+           identifier : 0x18f0d9d0813fa580
+           code_elements :
+            internal_properties : CQAAAAkAAAC7opMqNS3vRroJY7BC8lPZPVchYNDBYBmHsFqf9JN5Qxj4nE/KdjzaO9ejltGg5P1f+0D1MeLkpu/WVfoJyc+Gqo4VW7INR/9xUOcI855G6B0dnaeAcexrKrsipWLM+VnZARt/OfbTgVbutjaSSFl4S9KxC7EWH/aS
+            type_code : 93
+            alias : C2
+            p_codes :
+             -
+               code : |1-
+                /*
+                Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+                <§cs:10§>
+                Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+                you may NOT Use This file except IN compliance WITH the License.<§cs:10§>
+                You may obtain À copy of the License at<§cs:10§>
+                <§cs:10§>
+                http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+                <§cs:10§>
+                Unless required by applicable law OR agreed TO IN writing, software<§cs:10§>
+                distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+                WITHOUT WARRANTIES OR CONDITIONS of ANY KIND, either express OR implied.<§cs:10§>
+                See the License FOR the specific language governing permissions AND<§cs:10§>
+                limitations under the License.<§cs:10§>
+                */
+               type : 851968
+             -
+               code : |1-
+                
+               type : 851980
+             -
+               code : |1-
+                
+               type : 852019
+             -
+               code : |1-
+                
+               type : 852018
+             -
+               code : |1-
+                
+               type : 852298
+               role : N
+             -
+               code : |1-
+                
+               type : 851999
+               role : N
+             -
+               code : |1-
+                
+               type : 852202
+             -
+               type : 852227
+               enabled : false
+             -
+               type : 1310979
+               enabled : false
+             -
+               type : 852228
+               role : N
+               enabled : false
+     -
+       name : CMOD_Table_Produits
+       identifier : 0x27bf130a2596b36c
+       internal_properties : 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
+       properties :
+        x : 6
+        y : 44
+        width : 796
+        height : 196
+       controls :
+        -
+          name : TABLE
+          identifier : 0x27bf130b25a4b764
+          internal_properties : CQAAAAkAAABKvc6xEKIcwNZt6LGJ5hdBD9WHIXwgJGoxOdJVQ3InvBk76dzzQsM3KsTvUYSMFtQOcoRDyHSPOi52/2W/IfVwwpEboIWTD0hpyHfYTy1MoAUN4HO28wX74foPL2q/VfvS4hEDDTKmBX3lgyByw0aoUNPSvR9N7Z8xz+A9JYEoeBwpIODyvZSJXsspQ/qjOuXCpdTBIx+ClGOxzRmzwxmdOGosm4r+J8/r1DBtYvMAzAh3cV9Bi2mT8q5LaIMHw9oCtQxpdF9Qs3uxeQVUuO9wFdQvRj/NApqyiYJAOjxyh9vHZmKWvi+S/H/KG3NZON0QLCEqs8IaOqO8W+wS2PteUFbMUEuSIa4h6T30f4qNKuWAON8vgexpAiqcFblCFSiHGSrlpEOoaUEOARrNKLRIfacBZgBuBrc/nIffTxuQSu7aDohPvCJ92HtD/Gj0IwZbkSV5afu0ZSan1P44eDIOQ2WmWMXp1yi0Exy8E66v3hYbeGL0qmIeQNtRf+U33HE+PNtNKIgk97t8xHRHEJuNwYpPbDLyAjJBYrek5HXpnwEbavE1swgaBu3sAlyfDqN1PxFQICAbIE9tpR1O0rr+yaPd0BLOrrV4mxh9EEt9b4G9ly+Bu35nHC5sGWUPKaz5VgjrUmBbucfO2q+KWRdTKe2kMacOvOQ6+BQe0116/nkn8lgCKl/WYkLnZb8DzfYixx/a8JD0WX7jG6BqDGSxK5uId1fh+s9rKSCEC6eLIeQ+ukWZTyZN382F7KEuSih6LthS1IV/g/YSHEYtVNZgS5e7jqBNHkm1mVCHTJzvjoArs9uCqteUnSgSCA+mfPEHiqdsldLJB4qOzEeMjm9yQ+To+mAbV/L0LQ7ywAGiKDp6exeTFiP9V792m2M2ZJhbL0HPXA1+LWb+RF4ac20HJ/7bCwzrbmlzL1qsJAxP46FseFhc+z7Tek6CqYsxs7ZlrDsFU+hKG/OdK+Rtt2fWL3wAy+s+wv/Ju1zNXT1X8blrXr3L0zDnxxwOCDAgx2NIuNnXPdIo/A355nevYDGWstESVRWGziBpOhnEH6zmCKEH0BXBTE7uTq971+7+Xq76GDXSjaJ1GYcLVKil3kWhqRk4NFMhp84wXKQEGaywwIYhTxJK3GEcGgRPnzdBP3sIpK83pKIp+EPPEmxEuwOGbVG2L5kBOl/tQjW+qXZ8FZzlU9OkgfMNW+XWSuV2HVPukKLjkbihnmYg/o4ptWTWCWqm71c9vTEVBe+B/puqfSnGks4ch+OnuJnwbMiEyrgbPdE81IecrhC3raEn8cY5r70vE7fDzqU8+c46kS2rRWEXvdTJAxMeFqa/W0rRpbIwGhaKqIFcH//5HUq9le8zGGtAdBj/999WYAX7Mca9Lw5kASb9txZPzeViYpoPAujQ1ylRIZhF9ywPSRHaKKWPS3+KnfZC67PNhZOAWWEm00JRhy5XLbG7lUcAhm0FxWCORSKIOqA2TqLnpntyG68n/ADhtmqjuSOF5Ij3KAJLi0BNR8g4VYqJPriCpgpkmBYxX2dhvznUxKBYvuJimLNxZMcwMsngFzrCUQBYMFALgrKt4MxZHxfMRvOwXqUWHNwv0qHzz5eMrXYZgskj60+7GP3WmJ6nSlh33LNcYjFJ3DtSUEOi5B/fxvp/AiujlglimcwcflqVmRE3LPPl27Laukc+nx4Dl/1iegNtRm2NCFSLkp8xkkeYTW9FfuOdKe3wL2kZbz1O2N8t7sYMpGLbsdiVV30lb9aQ6omX2ucol+a7p1/TwfPBlu2UJEYqDQtgYIvk2ZLtFyPO12MHEzmBUvUOccRVCe3TTcyy55Vl2y17iVueoyikqnfQJ9PBu6sHxY1UOGfTEbHqOsq37xz5yNHgFuUwzTuHNw7lgv5rqQCvWg3+FdzKwNAwZRcojBqNRCn3q7M0RyeXAJc4A87IF491m4dNNIlubdniYXTa4QF6Ivd/Ivmas+6ANRuaAo0MxyvT73Enba5mfDEH5TVLuno5IUw/ek1zjZmosxG/U9pBjmlDw+caTfREhCKaIgGa5sREKxhh69mZOJEYSY3w2GOvdnmfFiARTxumMntuxsO/j7/qd0+7GFrByTZbsYHcLPjSaYLnuRYRJACHalAU3GxjP/t9Kb5jg2XXk74XqwnNm9D34UtGxpV4oYwqS4geP6Qexl3LGMk77T2G6eEJ9pzuhhTUAU5nVVSqP38ge2LxiByBWZMDKp8kolSB1hOsoV50ZW31cW9wtkMGEHAfvNfeeKLAGBKRUWEbezPGNKcUJI6xkNmQhGvES3PUeJjQM753Egj2sTwfbLWFDS3gxgyt2i0fowBpQiDJwJtciAGVJFcVafFZjmfrh/BRYOg51P4AsxqMB/y9DGHb3MDLipwctdApg1PD6yayE9Iy7sP58ZlhZc9jofem95jMsj3YCBYSZvYsWfECAU0N+EXVSJ1uWHx1JPghrrtsqQu3oylybblrjrjvb+vOO0B5r7X/OUmVsMoIb+O5roqTI/aXix1Ycl2BsbpnJqmYPYgc1UBdEr2llDh3pWuQ8nA+YdFhUf73tAJ/AXPbdkTSqPWpIW5uidc8vkfnN1TvPxxh818v1hVONze0NEpOxt9AgarA8YHTnhCNLjT/p22CGK4hLaLEXMabfTiCbx4wdhFRGYD3cJfzGeLWaG936ZK2YspgLuQvyY2psWozCnV1r2ToL3DvxfWAQpYimaXPsaHyoQApv+vig1zUyDM7pfTAJRcTqpCassddVXlreW52tL6YxQYkPcJpAOIZWRqB/2vBtcinSovzRWHpSTMonzf5wx6hBCGC+s6pQKQ90om5/730q5dOlV8opKMB8ORcnfTvF+nZ0UxZtaaYPpCiIHs4ocPNjC+9Wb7Gk30CgELpyEpZozSgNm6cLZBdjCJwcpkbKwI82C8Zl47uo8bCCgykG1dF7qt1NjITJewZd24mQ/KF2kYZCKkAlGO4xCHOfpX12wswYIoKOUuyqAGeYP2s7LDdWoAQ4+R/VuA26PqXGNUkjy9nJD/fK8efSGohXLscDqTWNlj++APbt8Nja5S/ILstqMTI1uLB4v9t/Y7g4JUTWxMboo15rFAdQcKIDiqBAIz0UZBEU4OoKbeYwjpni9QZcFij+/j5EhC5zdLSIdU9Q81kPnLhRTYK/Txk+Jh8eNcGxUUgeQvUBLjyU8PWpZf/ekVkDOMZJzHYb716Ts4mNSJYG99RIz2hkQ3eVesTrJAfVq00+9R3mdbgt6LeeYD4Bv3/z7f4loJGAhp8xm96RJ3IKKGlqjgf0CBBJSsqMvAMEJ/JiSY1jHcIuvr1vXHP7FxyOrEYB1Eq0NPNL8KloopIPOfz8zUyqGSacIyJaTvm5d8b1oiIEGjcNbDPVl4sXYG0D5Plm7ZZuPCHWdIml5ZwnRfOKoib2yla3iMY/1LqoXJtnEd8Fuw5kM6hRKykmPUFgFk9x8FnorMq6A/CspyPUgNIhwGgXR8wdMFgfCc4PNywxJpFnmU2MfFOfbsoaWAdHPNn2UnHGhXWIqJct3RVPHigWIu+u3rLekY4mZ54tHF7L4jzEhdYMTXbKvsc3KWxEN3kZBJz/plPhXu+QfLNCtmeGgKCkkyvstMLHNgBaJMD5qPjX0yZwq1cr1mVfxkO9dZvPQ4tkBDsiHqkN1gKKY4qTlztdVtnQ8z7uC8wG6QjahoJudFo8QU4VJRBIc0b4jhURFK/sqPSt4/1H3d6IezqVbh8Uqdwi1tcARRSqKRlXZ/2jP5yQTrCYS8/TROho0Z1a9XdEDiO/mW0w2xXCjYKHr2bk9z66BEFMi527aR5sMhmiHtMISZLH5AjaQZgUlDWxrKE6+iHjPag2aEks91GVigwqqYa+Zt1ciR2DYUUNXxejWh48b6p+EMabinmz4GNEy0K8MTN3pQLmfh7lDdTI+oG+a7GCfCva9Z9uZSO/8iNl1Msn50nLqDWfjil9VeHMTVnOqfJK08tkEzcW4I5R9EHJNtgO60bzyihxhE7Qu+713/kSQC/ajCkbMQ7WhPiQlDVQG8H5QPLY9pCHMO8I8ICHO54u5FnHI7Ifr4MZp+yrF9bxH8ranQq1mA4s7IM+MWInzP/6XOs616AN/4eb0QsZtQ+9U3medgnDnJeA83uCrFSqejL8ltycIoJpA16Mi+20XVpIlDWhiPtdMfbld/Y+TsmGZTWFe2Oi99dfB39Vb0qx3JyL0l8HApL0hWkYEbG0SATSavPurkmmyDKTrXj4htKNLosX7AUD/2yWE2+x0GZKi4dPMf4VTiWr2wkfzqVaZuuRmHZUFsuweN85KUhL4jjQhxJxngeeix7AvQD2oiCpBMzG/2WSJRGTaw4ENV9T1x3bauDFrKNVP4DXb6JIZjKRP8Xo+7Mrgls53WXztX632xfkjVY0hz6WFNXAW8/++b5Yt7mG+yJuYljnLAU8iCG2CVuw8ZrfaQsiGZI4RmHcjXhzX4VCJ0QkFvgefoQlLkga83sEIfabLvVS55yTAuukXD1UTT5w3wpNKFbt4r/CMZWAdd2VvQOXzC1K4DuBXh32TlVPrFCCUibrQvTi8bUC9k6JJsIh2iYld2POdtVxi9n7iEPp3m58Lpth0rtlJbil1VZZcxpsFFNW8LLu/vjSnXEwErkGw5zXLGukmg0yc4FHAUQ7osLrjWEnBRTMn8b5SsDwCquQrIiI/qQpqJppxB5mXcvUYOeGL6rZNDcynFEehd3lqOSOimGgc6Ll9NScbq0gI0iE1MCwshMnH+o/5i8QIMShLc/b0VUO2fv583KuiEjpr/7tiz2R5KkI5/FOGzYn/WX64/qsjJaveQQwndvX0kdx2ke5xfwQnicvPiubB4jfE+ZZ0bukdHiBtOsnBTVPcOi2c0qIqwoCS0wqvGIIc0iFKQEeu0Ojax0kuS5VzulVmNnBbamB5nt32SY/T0c6xrIXBO3aDR92AsO9fcCis+EBrHLHJRuwTmN485/7FFfmLyU41uHoTwkh5ZTQZYUYi+TFULgQHoQnEdZbEiQbUkkX9O7ZiN+Eul3VrimyE8/7ESjUZ/p4BNQm5MZ0/WHXJVIuX1PwSESHkKcvpqim0ohk0Xy4WZOwu+0p9vxqHKpI/3qgjShY1ChxDz6ezOu+NE2Qlv+uk1RhSV0h5jLwbKlibfk4psJLsirn4bJC50p5rxHXWahnnal/Ed+Ah9ZlGNrvLTtHyXzBbl4mt0dedTN59VKNEG/iPW9LRT1fBVS8V4z+o/WQMYj3FWGmujE8Wl6F9q0Xeh18ijGsOMmlFLYFl5EkToOBTG/oMWpChe8vXOvjjKyCjh5w3oTczjSwD7KHjmr//1zqlkSy4fByOR4F+NSYi4Y8vGvaQ8aC7dyaC9DSHrO1GykRWB6ROvcEAdPAmQjZ3UU6om4etlOsWmBMk9puB4P+6vjGEWf2ieqEjRiYfpJEhzAR2A/Ici3UmCWrGfncA3nIH7cK/U3lb5HfvALmYdhK7lnC8rW1bP4J3vsrrvrYmOfDsqp3zkSFQgg88X8S/0lNgWK6Q4R7pK+nbfEuzluUHn/j7n/8lRrH/+kryrqVtB+2I1dSzAXijL4AFPvlvPaEHcWWs4bHGHflt/VTNGpg5OtTz6Fd3m/AEua38OyEAqYUShCHneXcBrCJ+YbIVI6eW+1RvLyk9D8DViFEIpDuzuIeRJSr5j7DWTuA+zkVr2Mjd4bwx88zapMVap9N9PVBx/+/bVSiOD4kVOlkNPgKPUT1Cujqi8nKzEQKqV7vzKcHWXmMISxvvoOlpIdl3aogLi0c19kQ9bd7rJ1RNnd2TYZZhzSTbWGN0mNdTxW4zAvlqxU4hWbSzJ+JnGQFfsJrQRMw3r8zX2It2CFLTt9k4RxpOScsY0lb4akDxnbINo=
+          properties :
+           x : 6
+           y : 6
+           width : 784
+           height : 184
+          columns :
+           -
+             name : COL_IDPrimaire
+             identifier : 0x27bf130b25a5b764
+             internal_properties : CQAAAAkAAABXPR6FIGhdCTZNzdqKMF2YsyavmXOz62RWyxBAgApT3Xw91hf4sNdo+vIPzowshW1DIeB+HjMVw+B82wUNFBRB3q73RFDujl8A13uVzI8rK67ve/Nf3aqEA4qi7YreUtwHfiQv9jBgW4+aA6JaTZfbxIeeoUAWfTA1kJwcWOBiuIFyrXbgXKyx3HnLPzANuUTlETr2oWnAQa/kWfACaGLAHnn4+evU/SWHOhb5Hwooc7RjR6fx5aVybzuwQHP+be4nMlB5vElukIkfTUE7Fxe+YVLzsvKEBNO6gIgpapqnf7nyKkJ6Hpm3DGwC2+HePPKMLKuP7GvMIoEmPS6Ps6R4KPAO7tjJoRS/EvgLUmLzugT4xJmdC6IiaYaOdFYs6XXd3GkrFxa4JOM8QM8Rign6oEpUO2EeVz2x/eopIQpDbAs3chfpI18rhEqoOo23y3W6m91zkShJeOl8NLxR68MRhzlcDhkxX00UCSjhtx9MHCwNmFhSFQ7PvTrPMz2x/G8ZYSuXF5Z4uc8Rw5vYU81bnIIH8bN+ghbLLJbGQDsgtk4wjal7z9M3AxjBrbFOrtj9ZtBfuBc3XyGhqiSSieQkynwjDYkBaAg3Ln7oehJPa7ZrJXXjtzP0ENYUSgc78djaQvSeDXH78oc5W0TDSFit5nO60A63Hbn6zcq85jzjubqA9AID5h/ErWMOUfaMBe0LQU37yFYuglqW+4+n3v5gSoPMVa+XUZkfRGyU8JuzfQYh1+BA2AroMETAI6CQHT2eV63Ki8u/dkuE9ciuhHhGCJ86j7g1FapGg+lYJtyEfR/rvl3wsPwBhysrPeCy4U6GGc9AfQeBobewqe+ABzH3vI0Z4JXkw27uHnUVHmb04qLWstQqA24nW4KNiQum5lOJFZ0IL5dOVWfxzGDPhE2Tjs6O21OQ/5lXOpjOhzJBDeJdFIKXKvtNDWk/qD8kBP9BOE7jtk+6Fu/Lx0b6IXPhgL8YWBLg7haDcA5jrs8XcZUGli3/xMglo2XeMPMDBILps5siXESenoN29FRcg7Ho3BNNZx+YF0W7OK3KJJhhMKH7hNNQrg7iKnBIL7Kqs8jloNMbr4MQBn/khVHXniNBwnaio96EhvIjQovar+93dkEw5P8lwMxyHon3aSm4gd9rYFHglKCm04uPA6+9lt2z4dmbRs68WbGNe/Oim23qY4eiSwcM5XsN/pB2dR7zYbuHT28oojFKwF1cXu6YlFPWVUZOYPBKiUnI31jPWHWy3pObXRjWWwL7BzDIJL+f6v3y20gZS4VoWPLkPxzQdu08GiaNKOdkvfn2Hd8Dyup8PrNKdpxx3vUbYZR2FqC5GDC0XSMF6MBTdV+6D67ibuOdZfjNclcjfHuatWwfsbaFVu878knjL0nyiG6r8A==
+             content :
+              identifier : 0x28f0d9d06c55a63b
+              internal_properties : CQAAAAkAAAC7cK4d/l6D3Hw4v4CUfvJ3XnvW2pdRLoM7ff8BZt7lZApvdKwctz19tK9ORMz78SCo4S7vSCpAJ9nD/63Asezjq0HdsyVXUGsz6RMvBZ2AU+eXnzzwfQnOTLVcI1sCMx3LBfMpQtBLJcA9a4r7XwP3jGwCj1FQUMXeTZiKaHmkBRN1cpYbdV6az+QbVXECOz37Iq/q7aBuhIK8pwZ7SyIHv+VRhJOJyopDoVtuDOzFdbbBlx/8dou2zo1qYTHy5/cNaobvxH4EUIBrZDrtp9lMfUTTtzxX
+              properties : {}
+              type : 2
+             type : 2
+             code_elements :
+              internal_properties : CQAAAAkAAABzi6nfEZAPr6+X7mA2U7U8LDUlN+ek+45u1aT3YeHJo5r0+U24yOxTPMiCUt7ZWYyAyNi84W92aK6Y
+              type_code : 3
+              alias : C87
+              p_codes :
+               -
+                 code : |1-
+                  //Exécute le traitement défini dans le modèle
+                  ExécuteAncêtre
+                 type : 851980
+               -
+                 code : |1-
+                  
+                 type : 1310732
+               -
+                 code : |1-
+                  //Exécute le traitement défini dans le modèle
+                  ExécuteAncêtre
+                 type : 852010
+                 role : N
+               -
+                 code : |1-
+                  //Exécute le traitement défini dans le modèle
+                  ExécuteAncêtre
+                 type : 852075
+                 role : N
+               -
+                 code : |1-
+                  //Exécute le traitement défini dans le modèle
+                  ExécuteAncêtre
+                 type : 851983
+                 role : N
+               -
+                 code : |1-
+                  //Exécute le traitement défini dans le modèle
+                  ExécuteAncêtre
+                 type : 852009
+                 role : N
+               -
+                 type : 852244
+                 role : N
+                 enabled : false
+               -
+                 type : 852246
+                 role : N
+                 enabled : false
+               -
+                 type : 852245
+                 role : N
+                 enabled : false
+               -
+                 code : |1-
+                  //Exécute le traitement défini dans le modèle
+                  ExécuteAncêtre
+                 type : 852015
+               -
+                 code : |1-
+                  
+                 type : 1310767
+               -
+                 code : |1-
+                  //Exécute le traitement défini dans le modèle
+                  ExécuteAncêtre
+                 type : 852020
+               -
+                 code : |1-
+                  //Exécute le traitement défini dans le modèle
+                  ExécuteAncêtre
+                 type : 852238
+               -
+                 internal_properties : CQAAAAkAAADIGvCMyGJ0spZvlBOfg4zg+P/RO3A+pRLq+7W6HgV6WhVqy8BXh0QyjeIx5r8OE/adZcSG3HHhpsWQD8ZfXEduJwJcsNagoXAlm6s7faIm/W4Yj1ju
+                 code : |1-
+                  
+                 type : 851984
+               -
+                 code : |1-
+                  //Exécute le traitement défini dans le modèle
+                  ExécuteAncêtre
+                 type : 852251
+                 role : N
+               -
+                 internal_properties : CQAAAAkAAADIGvCMyGJ0spZvlBOfg4zg+P/RO3A+pRLq+7W6HgV6WhVqy8BXh0QyjeIx5r8OE/adZcSG3HHhpsWQD8ZfXEduJwJcsNagoXAlm6s7faIm/W4Yj1ju
+                 code : |1-
+                  //Exécute le traitement défini dans le modèle
+                  ExécuteAncêtre
+                 type : 852248
+               -
+                 internal_properties : CQAAAAkAAADIGvCMyGJ0spZvlBOfg4zg+P/RO3A+pRLq+7W6HgV6WhVqy8BXh0QyjeIx5r8OE/adZcSG3HHhpsWQD8ZfXEduJwJcsNagoXAlm6s7faIm/W4Yj1ju
+                 code : |1-
+                  
+                 type : 1311000
+               -
+                 code : |1-
+                  //Exécute le traitement défini dans le modèle
+                  ExécuteAncêtre
+                 type : 852252
+                 role : N
+              templates :
+               -
+                 name : COL_IDPrimaire
+                 identifier : 0x18f0d9d18188a67a
+                 code_elements :
+                  internal_properties : CQAAAAkAAACqWa4souJcpPWqOWWQj10H5lUxy+is7EtnIX7dquLnrnPLN4OwpeCbaOr5zEe6KRjuEemlFczavk1Vu0ZSxqBj3BDEbUHd/YQiPCKwTyzJuVIZaqshd8yCJTtRmRoykIh29WIpa/+doA==
+                  type_code : 3
+                  alias : C2
+                  p_codes :
+                   -
+                     code : |1-
+                      
+                     type : 1310732
+                   -
+                     type : 852010
+                     role : N
+                   -
+                     type : 852075
+                     role : N
+                   -
+                     type : 851983
+                     role : N
+                   -
+                     type : 852009
+                     role : N
+                   -
+                     type : 852244
+                     role : N
+                     enabled : false
+                   -
+                     type : 852246
+                     role : N
+                     enabled : false
+                   -
+                     type : 852245
+                     role : N
+                     enabled : false
+                   -
+                     code : |1-
+                      
+                     type : 1310767
+                   -
+                     internal_properties : CQAAAAkAAADIGvCMyGJ0spZvlBOfg4zg+P/RO3A+pRLq+7W6HgV6WhVqy8BXh0QyjeIx5r8OE/adZcSG3HHhpsWQD8ZfXEduJwJcsNagoXAlm6s7faIm/W4Yj1ju
+                     code : |1-
+                      
+                     type : 851984
+                   -
+                     type : 852251
+                     role : N
+                   -
+                     internal_properties : CQAAAAkAAADIGvCMyGJ0spZvlBOfg4zg+P/RO3A+pRLq+7W6HgV6WhVqy8BXh0QyjeIx5r8OE/adZcSG3HHhpsWQD8ZfXEduJwJcsNagoXAlm6s7faIm/W4Yj1ju
+                     type : 852248
+                   -
+                     internal_properties : CQAAAAkAAADIGvCMyGJ0spZvlBOfg4zg+P/RO3A+pRLq+7W6HgV6WhVqy8BXh0QyjeIx5r8OE/adZcSG3HHhpsWQD8ZfXEduJwJcsNagoXAlm6s7faIm/W4Yj1ju
+                     code : |1-
+                      
+                     type : 1311000
+                   -
+                     code : |1-
+                      
+                     type : 852252
+                     role : N
+           -
+             name : COL_Sélectionné
+             identifier : 0x28f0d9d16c58a689
+             internal_properties : CQAAAAkAAACJ9vVJr2j2V9gC6hLeX6j4y9BlBIX4yb7v/P9Tx0F7EhwWlkA81XRMy7Zgi5L0ZUFjCE08F4YqajNsQg91dygI2bLmSeOaawq9JoS9rcNlkbB5lszqd+2q5uAdSxUQDq9H11kNvCrxRMq0C2VkT6AsfKjK3ZC789LhXii7nedJNcka6OLWuJt1cGLB12HjaXqk8KA9I/KQ7kbNDeS/C/AUECJyflVX2imaZAjM3z0qlkcVCy1x+QdsT+yK3uqvtuqN7m0wjoCOJTGzowctjIeQOpplmQ6KZLULMjhFA0xeM2zn9HfYZavnu8l94OhyofnH1IM+AMs0TZaBTm3n8EQkZHhltluHzrS09be0oDglIRM3QwK5QL4IeBYFyTut+pI9wpsP7OTj6y/Qv5DRPS2VptvG7AC+geyA9lSLSQwOL6FZ2xHBDekQC51xaXS5bnFNQF0lfd4SLQ6KGTI2FoJWuC/IvCPBG/ZhMjroOo3Nb1TbdYTJ3/Zd3CzSbF7bN/yI6vgcpD2gbdOwlQOC9wTUWHJz2NpCK+c3oCE9G+SHunl+yF+QStTpepUvrDT9McrCdIfQ0iNQYPmN2QxPRwvrY0nMAaFeoIpgDF2A3v2xUJWisF+9TJ6ZnwHKw10njnPuUxrSlZSTaDbBQyvCmhAEfQBfmj1g0mwCl55DhezL6R9mRbtHuwjsivasZ1i0GnDmswxJeiNYgWOHzpmP2XykLCKMpM/G3VPsVMkKNmdDPTTCEo/JgURcpXFZ/efdM60ZYOm8QWElFfFXnSItUwjOOogsZ6PR1cgaloGKpR6zIXWEdwggKpswhV0M6tP8baFRwPi4sUbtoqZIJE8aIF+31lGXykIaLRRUGeRJeQQxOd/Z2jRg1MuLHAQuHfZrscnvpxKCvSE9nfYScLgOB3I/X5D8XdH9zDU4AWQXF8Gm7i4SPzlb3KqtUrWeToyh51t76X48eXnv7DmStG1zG44MxJAZqx8wqeAjkTmqTgnx2U9ttXx0Hp7Kbri7bBJ4LMW0VI4qYMyuXucu7jhK6aOqHSIh8n31rJjQoPjJD3qUVu98TMf1rAXdM4mpadZnOWn+nWAT0wCfeRQRd0lkjbKo/b7YJd2MOcyQPi2LpOIbKJiJUbwzlfIB+/+5Xj1GNZpJakyWNTi4HHLVrb/VBYfnSuRnM8+Zl6SU6uP5jy3987l5DS8UrtIjOfEXv09S4FqxSLNJ+cvWOeUA44X/yf5R0yS4QfvozhBS9Kx5jJH4sGB79dI8AFy1efaEh+QctJZKmGWX1CQPOog4yKJE3aWFF2pMzEv2xPxPvNJelVWtIuAcUD7fcqZrKiqboMxwC9me65ivVY2WbFipCtz2Nr626trJ7QF4uTcBGHvd1ifJz/wVFdw4bZNY5bEFD4ORtih+1Mmq+TcOmqYGGDgYB52HvHg=
+             content :
+              identifier : 0x28f0d9d16c59a689
+              internal_properties : CQAAAAkAAABzxf1Bw9pOrePV9uBRdoXTsLJTTXxRGPPhxB4jWHXpQoBva8Eb+ZfNgxki7D7UphvrvOARA8SwS1H4QruQQS1u4yL9VxwoCFIgBTQTXv/Vg8XN6aL3jr+PWSwRt6NFumZMctxUpcwQUNH/LLTtRJ1JbeY1lZ/kERGboSmMQQZuTvriLNme6LqB9uosZQ9q3egnnFIISR5i1YDO29Ea1G8zZHJYR4SgB1wLRl3D9l1RVHYaJ6ttPCbltnERRPXsdyg4cv8X4KdD+c/CE/zBBRP3PX5pFkELejjRrR4QzT8Ui2xCKYbN6PFU2MTKDjWhjrf8fOOLRqBNevHIn8aLDHaqJsAVFeikGxzmLkN6M+gi9l3YBSI2WlJAXDdg/YUGgVOg9NXLokABlhZJHKRiqc/QdPWAOxpAPeKDnHJs4Z0jOGDKvIx9F2A=
+              properties : {}
+              options :
+               -
+                 identifier : 0x28f0d9d16c5aa689
+                 internal_properties : CQAAAAkAAABROlV2lAuW8p60RQIqiR5o8+y1SdHwULgFtptFUo7kmFIeukzRCkG7zuAi/xPzY0vVJNoM90ffFJLeALN+xFJXm6u7MgT39JpEvg9886IDVu7eUg==
+                 type : 50
+              type : 5
+             type : 5
+             code_elements :
+              internal_properties : CQAAAAkAAADDYyxDTlM9UrLzztfXokNHI5317wEnShFWIYyfG5rxsPGcFSMVPc+rDvKOP7imi534gi2PXrFO5AD4h7UHVEpbdw2ZuCNvyA==
+              type_code : 5
+              alias : C4
+              p_codes :
+               -
+                 code : |1-
+                  
+                 type : 1310732
+               -
+                 type : 852010
+                 role : N
+               -
+                 type : 851983
+                 role : N
+               -
+                 internal_properties : CQAAAAkAAADKJME/TlLsQsb/jPP3y0TQeA9pqxg2RQpCQ/XSflVKch1iK/jnF6zSHXLlshuq90pxOXhauH2FOqE8Q4J7OGvCyyZwpNJMZbRhF893qa5agdAHgVbs
+                 type : 852015
+               -
+                 internal_properties : CQAAAAkAAADKJME/TlLsQsb/jPP3y0TQeA9pqxg2RQpCQ/XSflVKch1iK/jnF6zSHXLlshuq90pxOXhauH2FOqE8Q4J7OGvCyyZwpNJMZbRhF893qa5agdAHgVbs
+                 code : |1-
+                  
+                 type : 1310767
+               -
+                 type : 852150
+                 role : N
+                 enabled : false
+               -
+                 type : 852009
+                 role : N
+               -
+                 internal_properties : CQAAAAkAAADKJME/TlLsQsb/jPP3y0TQeA9pqxg2RQpCQ/XSflVKch1iK/jnF6zSHXLlshuq90pxOXhauH2FOqE8Q4J7OGvCyyZwpNJMZbRhF893qa5agdAHgVbs
+                 code : |1-
+                  
+                 type : 851984
+               -
+                 type : 852251
+                 role : N
+               -
+                 internal_properties : CQAAAAkAAADKJME/TlLsQsb/jPP3y0TQeA9pqxg2RQpCQ/XSflVKch1iK/jnF6zSHXLlshuq90pxOXhauH2FOqE8Q4J7OGvCyyZwpNJMZbRhF893qa5agdAHgVbs
+                 type : 852248
+               -
+                 internal_properties : CQAAAAkAAADKJME/TlLsQsb/jPP3y0TQeA9pqxg2RQpCQ/XSflVKch1iK/jnF6zSHXLlshuq90pxOXhauH2FOqE8Q4J7OGvCyyZwpNJMZbRhF893qa5agdAHgVbs
+                 code : |1-
+                  
+                 type : 1311000
+               -
+                 code : |1-
+                  
+                 type : 852252
+                 role : N
+           -
+             name : COL_Nom
+             identifier : 0x28f0d9d16c5ba689
+             internal_properties : CQAAAAkAAABxugiN4FzDQYJPRfjZ6JaU7zg9i8IezOu+wQZAqmlhnVwoiBj+uvFN3YPXLuMMNcUKycS+zaMTj3ZSsDodQocEllxoo4VdevcbfoPP7l9crMBcj0kUd01PLNeFNgyJL+R8RgU+h1UCTWm09sSzvypjzL+407njOC8pYRKzb4FLSRIqC/WWTxCuRYd3AumMefrEuYDLUBkAYOJWcD6uiAu+UhifRanv/Dad6W2dgty+Npqe6cNGZMYt60tlEhfuWrl5G6xe5PedopcxR8+lb14UkjSwlRIWWlWM+merGqGHuT+Sqy0Fq2R206jK3mgvXPL+kqK1R/6rnll8uxxzJ5iK8+uVXSxeKDIV05DEtWY9GcSeF3xBxTbfZ+CQZ6ByxMFx6GornMY78j81CptFJMUc4B8sQu6Uf4+lRDYn61RKaEjqyy/oBbhqDAb8kXXiFBhQEf9hZ1ArImrnmd/Msjy36Xayl6lfNs8m8LQhuems91D1xGJTlDwdIF938zTRP0sioLYdbTs2x4Fs9l30XQy1ZLN0TriLZejcItoT7tQ1XZwYaJ1MExycJwl66BV6ajZI0P5JerzJL2KiLpnSGlrPVo/xs3lBf9zf5iuOywNO7wBB+lM72FgozBVZfFHqiLY51Y8YbSXkkrIxCv5EoAXz8g+URqj5Bdh6x2+EsXmf/xlDZeg/yBrJmJKOxaN+ifN0JhL69HIhBfXgdyNnBxarHZOlew2gOh9SBsNYjpDZYWfAf9OXtHzLDlUSdT3vrZcDpU/xh/avtyiIKJ3dQun/I8ZUwylwXY8C7gt3sTFeGJcn8xAGel3jKKO6XTowQfQC8L6iS09zM7iuum0mYp5VB3eWgDXLS2NMePnR5wrOvUyo3ccP0YIj+X7+4Atp/6ioAEfT4ZCMHYaeLvFnMnjujR7xAxvhfzB1AldQoPRTrxvJwCyYz0ZsUfaBq63XvPY5B13knoVnd/Nt8nAY9proWN/lo/CDzbM3+eWk0keoxDFo3jDHXXg+5K3u+euikVzxvkU+oHL1CgRRhPQZwtGvQEK3mXv81EsbGPuvsn+UCkeHGni4f/H7HGS1MCnlqm+u14pJWCdxuKe0+4sALKRH2H2QMvDzgJvnDx/BtNHTxWgWX/GVOn9Ho152uNKDNZXmhIpC/Fs6sEl0EY1VHDZsZbw2+nthCjiMzVu5Y1QBTiWFfVWKtEI01gJp06BFHayIMGmpgzayA5eFD20VCkqcYj2dmhFYby9f3sersNc2ih6o5CjijAtQFxM3dicM6vxb/gzzoMxSwXem2rA0w2TX/FYbV8jj24i3B5KtEnQ8hGQWhPujEhPq2qHZlEM3b1HUwxHtSSITi33gDeNTuwqSkbaoBh111IICPDMg7zAOUtE4Hc2OFQ==
+             content :
+              identifier : 0x28f0d9d16c5ca689
+              internal_properties : CQAAAAkAAABQxuVXE/BJuakyFzztkbdb4nZd1MWq74mE0CBUQ3Z1fpjQ3pKFH2LxzNcZ2RBFdRpwKFzA4JBWH7biWZKreLfHXGFo6zfWcceHBjXed1KEMnEDoK5GeoLU/6a7qc/A5WQKnekT2TmUweC8dBgoQow+LW49CsAMkVPt3bU/MijioaOOSwDTyvOgt9R192m8X0Tjjf554Cnz0Dwg65beT6QQjAag5pvzz8PvuW0DUJgeYrV7ohQ/SVAAqvhR5fzzUO7hDA6AccLymrxRB1bkHiMVPnn2wYdC9WrqgH8O987zEASP2nqVFCtrsk/utZ3pOkD7IH+odYfpbaDS8+4fRoHE484g21U3HokiW82Cz8VFeorwQxcNZr5NUHmYttMU16AvJXddTwtP/kn4ATHr3A==
+              properties : {}
+              type : 2
+             type : 2
+             code_elements :
+              internal_properties : CQAAAAkAAADDYyxDTlM9UrLzztfXokNHI5317wEnShFWIYyfG5rxsPGcFSMVPc+rDvKOP7imi534gi2PXrFO5AD4h7UHVEpbdw2ZuCNvyA==
+              type_code : 3
+              alias : C4
+              p_codes :
+               -
+                 code : |1-
+                  
+                 type : 1310732
+               -
+                 type : 852010
+                 role : N
+               -
+                 type : 852075
+                 role : N
+               -
+                 type : 851983
+                 role : N
+               -
+                 type : 852009
+                 role : N
+               -
+                 type : 852244
+                 role : N
+                 enabled : false
+               -
+                 type : 852246
+                 role : N
+                 enabled : false
+               -
+                 type : 852245
+                 role : N
+                 enabled : false
+               -
+                 code : |1-
+                  
+                 type : 1310767
+               -
+                 internal_properties : CQAAAAkAAADKJME/TlLsQsb/jPP3y0TQeA9pqxg2RQpCQ/XSflVKch1iK/jnF6zSHXLlshuq90pxOXhauH2FOqE8Q4J7OGvCyyZwpNJMZbRhF893qa5agdAHgVbs
+                 code : |1-
+                  
+                 type : 851984
+               -
+                 type : 852251
+                 role : N
+               -
+                 internal_properties : CQAAAAkAAADKJME/TlLsQsb/jPP3y0TQeA9pqxg2RQpCQ/XSflVKch1iK/jnF6zSHXLlshuq90pxOXhauH2FOqE8Q4J7OGvCyyZwpNJMZbRhF893qa5agdAHgVbs
+                 type : 852248
+               -
+                 internal_properties : CQAAAAkAAADKJME/TlLsQsb/jPP3y0TQeA9pqxg2RQpCQ/XSflVKch1iK/jnF6zSHXLlshuq90pxOXhauH2FOqE8Q4J7OGvCyyZwpNJMZbRhF893qa5agdAHgVbs
+                 code : |1-
+                  
+                 type : 1311000
+               -
+                 code : |1-
+                  
+                 type : 852252
+                 role : N
+          type : 9
+          controls : []
+          code_elements :
+           internal_properties : CQAAAAkAAADSOtxF94/PDmArjUFVKdCBK/pGhNCVRrWLsjSHkYlR2zAg81s0ZArJvpj8qK0m6nlwnkDF2iWnGx03
+           type_code : 9
+           alias : C3
+           p_codes :
+            -
+              code : |1-
+               //Exécute le traitement défini dans le modèle
+               ExécuteAncêtre
+              type : 851980
+            -
+              type : 851997
+              enabled : false
+            -
+              code : |1-
+               //Exécute le traitement défini dans le modèle
+               ExécuteAncêtre
+              type : 852021
+              role : N
+            -
+              internal_properties : CQAAAAkAAABR56mqVl49cCfv14wQHz5eIFa+AdBGIFgBngpFtE6dIYx6TSu+Dm24mOHu8Z+uevuc+Pu4hY2SH366Z0ktgBSDxpNpRE/QFOHOx+WMXwxxsN53jTGn6T4=
+              code : |1-
+               //Exécute le traitement défini dans le modèle
+               ExécuteAncêtre
+              type : 851995
+            -
+              type : 852140
+              role : N
+              enabled : false
+            -
+              code : |1-
+               //Exécute le traitement défini dans le modèle
+               ExécuteAncêtre
+              type : 851987
+            -
+              internal_properties : CQAAAAkAAAAOJKBGM6Rao12HiHll7gD5jCuDMFqPYMqa+RW6F4jHxdAeTu003uuYuVSBrL1Krv4Sp9/1VJWYGiZ9zgzZ1pCyFrxf/4iixGSOeHKpIy6Ld3pjxEHv6A==
+              code : |1-
+               //Exécute le traitement défini dans le modèle
+               ExécuteAncêtre
+              type : 851986
+            -
+              type : 852249
+              role : N
+              enabled : false
+            -
+              type : 852209
+              enabled : false
+            -
+              type : 852250
+              role : N
+              enabled : false
+            -
+              type : 852022
+              enabled : false
+            -
+              type : 851988
+              enabled : false
+            -
+              type : 851989
+              enabled : false
+            -
+              type : 851990
+              enabled : false
+            -
+              type : 851991
+              enabled : false
+            -
+              code : |1-
+               //Exécute le traitement défini dans le modèle
+               ExécuteAncêtre
+              type : 851998
+              role : N
+           procedures :
+            -
+              name : WLR_DemandeMiseAJour
+              internal_properties : CQAAAAkAAACmm7kHQPCNeshBONTofx4vscSPIWpG8iwosGKkdrSrmvqhofNjYpx2jBkx4kEmVEMtCDG7DPj3lTPHwfxpOgstV94xyTnfnP1CyDBfdX4eHPpdjtCA6b5+Pk2GzkormqiSWW5MfnyxZZ9Iwj03sAojrc7Nmkp2+aLx21OgvbM/frnQNgHuoz+84BtESYt10nN0DB8IxEX8qTqLWR+5+EIdahtNRtLnHuzaJdIp+7egktWMoC39FkVHTVtCmBFjgKAf/iDFn6YbRyptxP310OCUrW4VqY5qPc1IcoicyS3jII0QT3AoHtwdFvBffRoE7mzSQ4Eu3hqmhJBSUa0MYgmCpITjlSeoZ6W8iPG9tsU/kuZay4i1RCGu3zPumB2K
+              procedure_id : 1797175740869092923
+              type_code : 14
+              code : |1-
+               procédure WLR_DemandeMiseAJour(*) : boolean
+               //
+               	RETOUR = Faux
+               //
+               	RENVOYER Vrai
+               //
+               CAS ERREUR:
+                   ErreurPropage 
+              type : 458752
+            -
+              name : RécupèreRéférence
+              internal_properties : CQAAAAkAAACAcKERFD3xveYLqRKfqn5USmdzicj62wWop73pfcoufJYAO584cS1ub6f+sAtUNuDLgKQKOOwe5Puv00yEQ88bCa0vDVAswWvijUd2Jd6CMKmG4pZsp0cWPVfT+MB5Sdr3uK+AVWcma8W2Ucsj5wGnAeXDo1rE+jHEFyC2qziIJuUU8ptNa4H51U2KbtZPXVw5reYUle+idBRTzR5jyvk28NdLp/B4eyCOdteCM5zm76KuK5/33TKQPauchV6Dfr5erhyNMp76h0S/hMBt49QzXMYMGVY2rE79kXch7wL1Gkuzw3ykx6bOw8AoAc9UdRNKi7t6rAUBJq5VehCDUttctoh+2/Dy3OVUvB5r66rSKvodorx0Ql/7BfgRnfavlQFaKD8sSNNU9CWxbkpXfsYWBu5kMPcyFa2SuM3FThcXglQsabQAHrnzoFsq72RpYGhx/t0AvLmVbNgQ28X6n6x1jbcLkCQp81xii4IwtraAOhwTbExZdjj3dAXQQmz8DWykjkA6ZybwTKtI4ecT
+              procedure_id : 1797175740869158459
+              type_code : 14
+              code : |1-
+               // ============================================================================
+               // @brief Récupère une référence dans un tableau d'objets basé sur un indice spécifié.
+               //
+               // @author
+               // Charly CanDo
+               //
+               // @date
+               // 2024-12-26
+               //
+               // @version
+               // 1.0
+               //
+               // @details
+               // Cette procédure permet de récupérer une référence dans un tableau d'objets `gpclObjets.m_tab` 
+               // en fonction d'un indice passé en paramètre. Elle effectue des validations sur l'indice pour 
+               // s'assurer qu'il est dans des limites valides avant de retourner l'objet correspondant. 
+               // Si l'indice est invalide, une erreur descriptive est déclenchée et propagée.
+               //
+               // @param nIndice (entier)
+               // - L'indice de la ligne dans la table sélectionnée. Si aucun indice n'est fourni, 
+               //   la procédure utilise la valeur retournée par `TableSelect(TABLE)` par défaut.
+               //
+               // @return (?)
+               // - Une référence à l'objet correspondant dans `gpclObjets.m_tab`.
+               // - Une valeur `Null` si une erreur survient ou si aucune correspondance n'est trouvée.
+               //
+               // @error Gestion des erreurs :
+               // - `ErreurDéclenche` est appelée dans les cas suivants :
+               //   - Si `nIndice < 1`: L'indice est invalide car inférieur à 1.
+               //   - Si `nIndice > TableOccurrence(TABLE)`: L'indice dépasse le nombre de lignes disponibles.
+               //   - Si `nIndice = -1`: Aucun indice valide ou aucune sélection n'a été effectuée.
+               //
+               // @example
+               //  // Exemple d'utilisation :
+               //  nIndice est un entier = TableSelect(TABLE)
+               //  RécupèreRéférence(nIndice)
+               // 
+               // RécupèreRéférence()
+               //
+               // @note
+               // - Cette procédure s'appuie sur la méthode `TableauCherche` pour localiser l'objet 
+               //   dans `gpclObjets.m_tab` en fonction de la clé primaire (`m_IDPrimaire`).
+               // - Assurez-vous que le tableau des objets `gpclObjets.m_tab` est correctement initialisé 
+               //   avant d'utiliser cette procédure.
+               //
+               // @license
+               // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+               // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+               // ============================================================================
+               procédure RécupèreRéférence(nIndice est un entier = IndiceEnCours) : ?
+               // Initialise le retour de la procédure avec une valeur nulle.
+               	RETOUR = Null
+               // Début d'une structure conditionnelle pour vérifier les différents cas en fonction de l'indice.
+               	SELON Vrai
+               	// Vérifie si l'indice est inférieur à 1, déclenche une erreur et sort de la procédure.
+               		CAS nIndice < 1
+               			ErreurDéclenche(1, "L'indice spécifié est inférieur à 1. Veuillez vérifier que l'indice est valide et supérieur ou égal à 1.")		
+               			RETOUR
+               	// Vérifie si l'indice est supérieur au nombre de lignes disponibles dans la table, déclenche une erreur et sort de la procédure.
+               		CAS nIndice > TableOccurrence(TABLE)
+               			ErreurDéclenche(1, "L'indice spécifié est supérieur au nombre de lignes disponibles dans la table. Veuillez vérifier que l'indice ne dépasse pas " + TableOccurrence(TABLE) + ".")
+               			RETOUR
+               	// Vérifie si l'indice est -1, indiquant qu'aucune sélection valide n'a été faite, déclenche une erreur et sort de la procédure.
+               		CAS nIndice = -1
+               			ErreurDéclenche(1, "Aucun indice valide trouvé. Aucune ligne sélectionnée dans la table. Vérifiez la validité de l'indice et la sélection des données.")
+               			RETOUR			
+               	// Gère le cas par défaut où l'indice est valide, renvoie la référence correspondante dans la table des objets.
+               		AUTRE CAS
+               		// Renvoie l'objet correspondant à l'indice dans la table en utilisant la méthode Cherche par son identifiant primaire (COL_IDPrimaire)
+               			RENVOYER gpclObjets.Cherche(TABLE[nIndice].COL_IDPrimaire)
+               	FIN
+               //
+               CAS ERREUR:
+                   ErreurPropage
+              type : 458752
+            -
+              name : ChercheIndiceDepuisIDPrimaire
+              internal_properties : CQAAAAkAAADfFFyD84A61pqF2H1V6A2Yp9BIDX7VEKIWDmPLXZPR5GK9/Mo5Zho3bF5EyLIkrgBjnyuohnq0gZKG837CjPaCvR9gTTZZ3+6wI4eRZHUeB/V9fFW2H45wvoj1lAa+pdOpSyIq3tykcWs=
+              procedure_id : 1797175740869223995
+              type_code : 14
+              code : |1-
+               // ============================================================================
+               // @brief Recherche l'indice correspondant à une clé primaire dans la table en fonction de l'ID primaire.
+               //
+               // @author
+               // Charly CanDo
+               //
+               // @date
+               // 2024-12-26
+               //
+               // @version
+               // 1.0
+               //
+               // @details
+               // Cette procédure permet de rechercher un indice dans la colonne `COL_IDPrimaire` 
+               // de la table en utilisant la clé primaire spécifiée (`sIDPrimaire`). La recherche 
+               // utilise le mode `rechercheIdentique` pour effectuer une comparaison exacte des valeurs. 
+               // Si aucun indice correspondant n'est trouvé, la procédure renvoie -1.
+               //
+               // @param sIDPrimaire (chaîne)
+               // - La clé primaire à rechercher dans la colonne `COL_IDPrimaire` de la table.
+               //
+               // @return (entier)
+               // - L'indice correspondant à la clé primaire dans la table, si trouvé.
+               // - `-1` si aucune correspondance n'est trouvée.
+               //
+               // @error Gestion des erreurs :
+               // - Si une erreur survient, telle que la table non initialisée ou un problème interne,
+               //   l'erreur est gérée et propagée via la fonction `ErreurPropage`.
+               //
+               // @example
+               //  // Exemple d'utilisation :
+               //  LOCAL nIndice est un entier
+               //  nIndice = ChercheIndiceDepuisIDPrimaire("cléPrimaire123")
+               //
+               // @note
+               // - Cette procédure utilise la fonction `TableCherche` pour effectuer la recherche.
+               // - Assurez-vous que la table est correctement initialisée avant d'utiliser cette procédure.
+               //
+               // @license
+               // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+               // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+               // ============================================================================
+               procédure ChercheIndiceDepuisIDPrimaire(local sIDPrimaire est une chaine) : entier
+               // Initialise la valeur de retour avec -1, indiquant qu'aucun résultat n'a été trouvé par défaut.
+                   RETOUR = -1
+               // Effectue une recherche dans la colonne `COL_IDPrimaire` de la table pour trouver un indice correspondant à `sIDPrimaire`.
+               // La recherche utilise le mode `rechercheIdentique` pour comparer les valeurs exactes.
+                   RENVOYER TableCherche(TABLE.COL_IDPrimaire, sIDPrimaire, rechercheIdentique)
+               //    
+               CAS ERREUR:
+                   ErreurPropage
+              type : 458752
+            -
+              name : SupprimeDepuisIDPrimaire
+              internal_properties : CQAAAAkAAADfFFyD84A61pqF2H1V6A2Yp9BIDX7VEKIWDmPLXZPR5GK9/Mo5Zho3bF5EyLIkrgBjnyuohnq0gZKG837CjPaCvR9gTTZZ3+6wI4eRZHUeB/V9fFW2H45wvoj1lAa+pdOpSyIq3tykcWs=
+              procedure_id : 1797175740869289531
+              type_code : 14
+              code : |1-
+               // ============================================================================
+               // @brief Supprime un élément de la table en fonction de son identifiant primaire.
+               //
+               // @author
+               // Charly CanDo
+               //
+               // @date
+               // 2025-01-18
+               //
+               // @version
+               // 1.0
+               //
+               // @details
+               // Cette procédure permet de supprimer un élément d'une table en recherchant son indice 
+               // à l'aide de son identifiant primaire (`sIDPrimaire`). Si l'élément est trouvé, il est 
+               // supprimé de la table. Si l'identifiant est introuvable, la procédure retourne immédiatement.
+               // En cas d'erreur, celle-ci est propagée pour un traitement ultérieur.
+               //
+               // @param sIDPrimaire (chaîne)
+               // - L'identifiant primaire de l'élément à supprimer.
+               //
+               // @return (booléen)
+               // - `Vrai` : Si l'élément a été trouvé et supprimé avec succès.
+               // - `Faux` : Si l'identifiant primaire est introuvable ou en cas d'erreur.
+               //
+               // @error Gestion des erreurs :
+               // - Si une erreur se produit lors de la recherche ou de la suppression, celle-ci est propagée.
+               //
+               // @example
+               // // Exemple d'utilisation :
+               // SI SupprimeDepuisIDPrimaire("12345") ALORS
+               //    Info("L'élément a été supprimé avec succès.")
+               // SINON
+               //    Erreur("Échec de la suppression. Identifiant introuvable.")
+               // FIN
+               //
+               // @note
+               // - Cette procédure est utile pour gérer des tables avec des identifiants uniques.
+               // - Si l'identifiant n'est pas trouvé, aucune action n'est effectuée.
+               //
+               // @license
+               // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+               // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+               // ============================================================================
+               procédure SupprimeDepuisIDPrimaire(LOCAL sIDPrimaire est une chaîne) : boolean
+               
+               // Initialise la valeur de retour à Faux pour indiquer un échec potentiel.
+                   RETOUR = Faux
+               
+               // Recherche l'indice correspondant à l'identifiant primaire dans la table.
+                   nI est un entier = ChercheIndiceDepuisIDPrimaire(sIDPrimaire)
+               
+               // Vérifie si l'indice est valide. Si non, retourne immédiatement.
+                   SI nI = -1 ALORS RETOUR
+               
+               // Supprime l'élément correspondant à l'indice trouvé dans la table.
+                   TableSupprime(TABLE, nI)
+               
+               // Retourne Vrai pour indiquer que la suppression a réussi.
+                   RENVOYER Vrai
+               
+               // En cas d'erreur, propage les détails pour un traitement ultérieur.
+               CAS ERREUR:
+                   ErreurPropage
+              type : 458752
+            -
+              name : OnSelect
+              procedure_id : 1797175740869355067
+              type_code : 14
+              code : |1-
+               PROCÉDURE OnSelect(nIndice est un entier <utile>): boolean
+               //
+               	RETOUR = Faux
+               
+               //Exécute le traitement défini dans le modèle
+               	ExécuteAncêtre(nIndice)
+               //
+               	table[nIndice].COL_Sélectionné = pas TABLE[nIndice].COL_Sélectionné
+               //
+               	RENVOYER Vrai
+               //
+               CAS ERREUR:
+                   ToastAfficheErreur
+              type : 458752
+              template_refs :
+               - 1797175745165502074
+           templates :
+            -
+              name : TABLE
+              identifier : 0x18f0d9d0817ca63b
+              code_elements :
+               internal_properties : CQAAAAkAAABp5Gknt+9Rn/6jFFAbENCaaaQg2vm9nVoUFtrleoJVZjMvOb24XSytilSxUGBxApP3PX2pU6aErbxUlpt/ZY2c0cXjfjDe6NNX4UlJUAd05mEoeZwyZr31qL7UHudFh4Fx6G0eYMJa3w==
+               type_code : 9
+               alias : C3
+               p_codes :
+                -
+                  code : |1-
+                   
+                  type : 851980
+                -
+                  type : 851997
+                  enabled : false
+                -
+                  code : |1-
+                   // On place un code AJAX ici pour éviter que l'appel serveur ne soit exécuté lors de l'appel à la fonction TableAjoute.
+                   AJAXExécute(ajaxEnvoieValeurChamps +ajaxActualiseChamps, OnSelect, TABLE)
+                  type : 852021
+                  role : N
+                -
+                  internal_properties : CQAAAAkAAABR56mqVl49cCfv14wQHz5eIFa+AdBGIFgBngpFtE6dIYx6TSu+Dm24mOHu8Z+uevuc+Pu4hY2SH366Z0ktgBSDxpNpRE/QFOHOx+WMXwxxsN53jTGn6T4=
+                  code : |1-
+                   // Si un code serveur est placé ici, l'événement de sélection de la ligne est automatiquement exécuté lors d'un appel à la fonction TableAjoute.
+                  type : 851995
+                -
+                  type : 852140
+                  role : N
+                  enabled : false
+                -
+                  code : |1-
+                   
+                  type : 851987
+                -
+                  internal_properties : CQAAAAkAAAAOJKBGM6Rao12HiHll7gD5jCuDMFqPYMqa+RW6F4jHxdAeTu003uuYuVSBrL1Krv4Sp9/1VJWYGiZ9zgzZ1pCyFrxf/4iixGSOeHKpIy6Ld3pjxEHv6A==
+                  code : |1-
+                   
+                  type : 851986
+                -
+                  type : 852249
+                  role : N
+                  enabled : false
+                -
+                  type : 852209
+                  enabled : false
+                -
+                  type : 852250
+                  role : N
+                  enabled : false
+                -
+                  type : 852022
+                  enabled : false
+                -
+                  type : 851988
+                  enabled : false
+                -
+                  type : 851989
+                  enabled : false
+                -
+                  type : 851990
+                  enabled : false
+                -
+                  type : 851991
+                  enabled : false
+                -
+                  code : |1-
+                   
+                  type : 851998
+                  role : N
+               procedures :
+                -
+                  name : WLR_DemandeMiseAJour
+                  internal_properties : CQAAAAkAAACmm7kHQPCNeshBONTofx4vscSPIWpG8iwosGKkdrSrmvqhofNjYpx2jBkx4kEmVEMtCDG7DPj3lTPHwfxpOgstV94xyTnfnP1CyDBfdX4eHPpdjtCA6b5+Pk2GzkormqiSWW5MfnyxZZ9Iwj03sAojrc7Nmkp2+aLx21OgvbM/frnQNgHuoz+84BtESYt10nN0DB8IxEX8qTqLWR+5+EIdahtNRtLnHuzaJdIp+7egktWMoC39FkVHTVtCmBFjgKAf/iDFn6YbRyptxP310OCUrW4VqY5qPc1IcoicyS3jII0QT3AoHtwdFvBffRoE7mzSQ4Eu3hqmhJBSUa0MYgmCpITjlSeoZ6W8iPG9tsU/kuZay4i1RCGu3zPumB2K
+                  procedure_id : 1711109137005749775
+                  type_code : 14
+                  code : |1-
+                   procédure WLR_DemandeMiseAJour(*) : boolean
+                   //
+                   	RETOUR = Faux
+                   //
+                   	RENVOYER Vrai
+                   //
+                   CAS ERREUR:
+                       ErreurPropage 
+                  type : 458752
+                -
+                  name : RécupèreRéférence
+                  internal_properties : CQAAAAkAAACAcKERFD3xveYLqRKfqn5USmdzicj62wWop73pfcoufJYAO584cS1ub6f+sAtUNuDLgKQKOOwe5Puv00yEQ88bCa0vDVAswWvijUd2Jd6CMKmG4pZsp0cWPVfT+MB5Sdr3uK+AVWcma8W2Ucsj5wGnAeXDo1rE+jHEFyC2qziIJuUU8ptNa4H51U2KbtZPXVw5reYUle+idBRTzR5jyvk28NdLp/B4eyCOdteCM5zm76KuK5/33TKQPauchV6Dfr5erhyNMp76h0S/hMBt49QzXMYMGVY2rE79kXch7wL1Gkuzw3ykx6bOw8AoAc9UdRNKi7t6rAUBJq5VehCDUttctoh+2/Dy3OVUvB5r66rSKvodorx0Ql/7BfgRnfavlQFaKD8sSNNU9CWxbkpXfsYWBu5kMPcyFa2SuM3FThcXglQsabQAHrnzoFsq72RpYGhx/t0AvLmVbNgQ28X6n6x1jbcLkCQp81xii4IwtraAOhwTbExZdjj3dAXQQmz8DWykjkA6ZybwTKtI4ecT
+                  procedure_id : 1711109137005815311
+                  type_code : 14
+                  code : |1-
+                   // ============================================================================
+                   // @brief Récupère une référence dans un tableau d'objets basé sur un indice spécifié.
+                   //
+                   // @author
+                   // Charly CanDo
+                   //
+                   // @date
+                   // 2024-12-26
+                   //
+                   // @version
+                   // 1.0
+                   //
+                   // @details
+                   // Cette procédure permet de récupérer une référence dans un tableau d'objets `gpclObjets.m_tab` 
+                   // en fonction d'un indice passé en paramètre. Elle effectue des validations sur l'indice pour 
+                   // s'assurer qu'il est dans des limites valides avant de retourner l'objet correspondant. 
+                   // Si l'indice est invalide, une erreur descriptive est déclenchée et propagée.
+                   //
+                   // @param nIndice (entier)
+                   // - L'indice de la ligne dans la table sélectionnée. Si aucun indice n'est fourni, 
+                   //   la procédure utilise la valeur retournée par `TableSelect(TABLE)` par défaut.
+                   //
+                   // @return (?)
+                   // - Une référence à l'objet correspondant dans `gpclObjets.m_tab`.
+                   // - Une valeur `Null` si une erreur survient ou si aucune correspondance n'est trouvée.
+                   //
+                   // @error Gestion des erreurs :
+                   // - `ErreurDéclenche` est appelée dans les cas suivants :
+                   //   - Si `nIndice < 1`: L'indice est invalide car inférieur à 1.
+                   //   - Si `nIndice > TableOccurrence(TABLE)`: L'indice dépasse le nombre de lignes disponibles.
+                   //   - Si `nIndice = -1`: Aucun indice valide ou aucune sélection n'a été effectuée.
+                   //
+                   // @example
+                   //  // Exemple d'utilisation :
+                   //  nIndice est un entier = TableSelect(TABLE)
+                   //  RécupèreRéférence(nIndice)
+                   // 
+                   // RécupèreRéférence()
+                   //
+                   // @note
+                   // - Cette procédure s'appuie sur la méthode `TableauCherche` pour localiser l'objet 
+                   //   dans `gpclObjets.m_tab` en fonction de la clé primaire (`m_IDPrimaire`).
+                   // - Assurez-vous que le tableau des objets `gpclObjets.m_tab` est correctement initialisé 
+                   //   avant d'utiliser cette procédure.
+                   //
+                   // @license
+                   // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+                   // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+                   // ============================================================================
+                   procédure RécupèreRéférence(nIndice est un entier = IndiceEnCours) : ?
+                   // Initialise le retour de la procédure avec une valeur nulle.
+                   	RETOUR = Null
+                   // Début d'une structure conditionnelle pour vérifier les différents cas en fonction de l'indice.
+                   	SELON Vrai
+                   	// Vérifie si l'indice est inférieur à 1, déclenche une erreur et sort de la procédure.
+                   		CAS nIndice < 1
+                   			ErreurDéclenche(1, "L'indice spécifié est inférieur à 1. Veuillez vérifier que l'indice est valide et supérieur ou égal à 1.")		
+                   			RETOUR
+                   	// Vérifie si l'indice est supérieur au nombre de lignes disponibles dans la table, déclenche une erreur et sort de la procédure.
+                   		CAS nIndice > TableOccurrence(TABLE)
+                   			ErreurDéclenche(1, "L'indice spécifié est supérieur au nombre de lignes disponibles dans la table. Veuillez vérifier que l'indice ne dépasse pas " + TableOccurrence(TABLE) + ".")
+                   			RETOUR
+                   	// Vérifie si l'indice est -1, indiquant qu'aucune sélection valide n'a été faite, déclenche une erreur et sort de la procédure.
+                   		CAS nIndice = -1
+                   			ErreurDéclenche(1, "Aucun indice valide trouvé. Aucune ligne sélectionnée dans la table. Vérifiez la validité de l'indice et la sélection des données.")
+                   			RETOUR			
+                   	// Gère le cas par défaut où l'indice est valide, renvoie la référence correspondante dans la table des objets.
+                   		AUTRE CAS
+                   		// Renvoie l'objet correspondant à l'indice dans la table en utilisant la méthode Cherche par son identifiant primaire (COL_IDPrimaire)
+                   			RENVOYER gpclObjets.Cherche(TABLE[nIndice].COL_IDPrimaire)
+                   	FIN
+                   //
+                   CAS ERREUR:
+                       ErreurPropage
+                  type : 458752
+                -
+                  name : ChercheIndiceDepuisIDPrimaire
+                  internal_properties : CQAAAAkAAADfFFyD84A61pqF2H1V6A2Yp9BIDX7VEKIWDmPLXZPR5GK9/Mo5Zho3bF5EyLIkrgBjnyuohnq0gZKG837CjPaCvR9gTTZZ3+6wI4eRZHUeB/V9fFW2H45wvoj1lAa+pdOpSyIq3tykcWs=
+                  procedure_id : 1711109137005880847
+                  type_code : 14
+                  code : |1-
+                   // ============================================================================
+                   // @brief Recherche l'indice correspondant à une clé primaire dans la table en fonction de l'ID primaire.
+                   //
+                   // @author
+                   // Charly CanDo
+                   //
+                   // @date
+                   // 2024-12-26
+                   //
+                   // @version
+                   // 1.0
+                   //
+                   // @details
+                   // Cette procédure permet de rechercher un indice dans la colonne `COL_IDPrimaire` 
+                   // de la table en utilisant la clé primaire spécifiée (`sIDPrimaire`). La recherche 
+                   // utilise le mode `rechercheIdentique` pour effectuer une comparaison exacte des valeurs. 
+                   // Si aucun indice correspondant n'est trouvé, la procédure renvoie -1.
+                   //
+                   // @param sIDPrimaire (chaîne)
+                   // - La clé primaire à rechercher dans la colonne `COL_IDPrimaire` de la table.
+                   //
+                   // @return (entier)
+                   // - L'indice correspondant à la clé primaire dans la table, si trouvé.
+                   // - `-1` si aucune correspondance n'est trouvée.
+                   //
+                   // @error Gestion des erreurs :
+                   // - Si une erreur survient, telle que la table non initialisée ou un problème interne,
+                   //   l'erreur est gérée et propagée via la fonction `ErreurPropage`.
+                   //
+                   // @example
+                   //  // Exemple d'utilisation :
+                   //  LOCAL nIndice est un entier
+                   //  nIndice = ChercheIndiceDepuisIDPrimaire("cléPrimaire123")
+                   //
+                   // @note
+                   // - Cette procédure utilise la fonction `TableCherche` pour effectuer la recherche.
+                   // - Assurez-vous que la table est correctement initialisée avant d'utiliser cette procédure.
+                   //
+                   // @license
+                   // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+                   // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+                   // ============================================================================
+                   procédure ChercheIndiceDepuisIDPrimaire(local sIDPrimaire est une chaine) : entier
+                   // Initialise la valeur de retour avec -1, indiquant qu'aucun résultat n'a été trouvé par défaut.
+                       RETOUR = -1
+                   // Effectue une recherche dans la colonne `COL_IDPrimaire` de la table pour trouver un indice correspondant à `sIDPrimaire`.
+                   // La recherche utilise le mode `rechercheIdentique` pour comparer les valeurs exactes.
+                       RENVOYER TableCherche(TABLE.COL_IDPrimaire, sIDPrimaire, rechercheIdentique)
+                   //    
+                   CAS ERREUR:
+                       ErreurPropage
+                  type : 458752
+                -
+                  name : SupprimeDepuisIDPrimaire
+                  internal_properties : CQAAAAkAAADfFFyD84A61pqF2H1V6A2Yp9BIDX7VEKIWDmPLXZPR5GK9/Mo5Zho3bF5EyLIkrgBjnyuohnq0gZKG837CjPaCvR9gTTZZ3+6wI4eRZHUeB/V9fFW2H45wvoj1lAa+pdOpSyIq3tykcWs=
+                  procedure_id : 1711109137005946383
+                  type_code : 14
+                  code : |1-
+                   // ============================================================================
+                   // @brief Supprime un élément de la table en fonction de son identifiant primaire.
+                   //
+                   // @author
+                   // Charly CanDo
+                   //
+                   // @date
+                   // 2025-01-18
+                   //
+                   // @version
+                   // 1.0
+                   //
+                   // @details
+                   // Cette procédure permet de supprimer un élément d'une table en recherchant son indice 
+                   // à l'aide de son identifiant primaire (`sIDPrimaire`). Si l'élément est trouvé, il est 
+                   // supprimé de la table. Si l'identifiant est introuvable, la procédure retourne immédiatement.
+                   // En cas d'erreur, celle-ci est propagée pour un traitement ultérieur.
+                   //
+                   // @param sIDPrimaire (chaîne)
+                   // - L'identifiant primaire de l'élément à supprimer.
+                   //
+                   // @return (booléen)
+                   // - `Vrai` : Si l'élément a été trouvé et supprimé avec succès.
+                   // - `Faux` : Si l'identifiant primaire est introuvable ou en cas d'erreur.
+                   //
+                   // @error Gestion des erreurs :
+                   // - Si une erreur se produit lors de la recherche ou de la suppression, celle-ci est propagée.
+                   //
+                   // @example
+                   // // Exemple d'utilisation :
+                   // SI SupprimeDepuisIDPrimaire("12345") ALORS
+                   //    Info("L'élément a été supprimé avec succès.")
+                   // SINON
+                   //    Erreur("Échec de la suppression. Identifiant introuvable.")
+                   // FIN
+                   //
+                   // @note
+                   // - Cette procédure est utile pour gérer des tables avec des identifiants uniques.
+                   // - Si l'identifiant n'est pas trouvé, aucune action n'est effectuée.
+                   //
+                   // @license
+                   // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+                   // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+                   // ============================================================================
+                   procédure SupprimeDepuisIDPrimaire(LOCAL sIDPrimaire est une chaîne) : boolean
+                   
+                   // Initialise la valeur de retour à Faux pour indiquer un échec potentiel.
+                       RETOUR = Faux
+                   
+                   // Recherche l'indice correspondant à l'identifiant primaire dans la table.
+                       nI est un entier = ChercheIndiceDepuisIDPrimaire(sIDPrimaire)
+                   
+                   // Vérifie si l'indice est valide. Si non, retourne immédiatement.
+                       SI nI = -1 ALORS RETOUR
+                   
+                   // Supprime l'élément correspondant à l'indice trouvé dans la table.
+                       TableSupprime(TABLE, nI)
+                   
+                   // Retourne Vrai pour indiquer que la suppression a réussi.
+                       RENVOYER Vrai
+                   
+                   // En cas d'erreur, propage les détails pour un traitement ultérieur.
+                   CAS ERREUR:
+                       ErreurPropage
+                  type : 458752
+               procedure_templates : []
+               property_templates : []
+           procedure_templates :
+            -
+              name : OnSelect
+              internal_properties : CQAAAAkAAAAJhEkHVw9xP56DNHB7cHD6SYTA+tmd/bp0VlplusLVpvMvef34XSztSlRxEODxQpP3/f2ps0bkzVw09jsfBW38caXDHpB+yPN3QSlpcCdUxkEIWbwSRp3VSB60fgclp6ERCA3+gOJ6/w==
+              procedure_id : 1797175745165502074
+              type_code : 14
+              code : |1-
+               // ============================================================================
+               // @brief Exécute le traitement de sélection d'une ligne.
+               //
+               // @details Cette procédure est appelée lorsqu'une ligne est sélectionnée dans une table. 
+               //          Elle effectue le traitement associé et retourne toujours Vrai, sauf en cas d'erreur où
+               //          l'erreur est propagée.
+               //
+               // @author Charly CanDo
+               // @date 2025-02-26
+               // @version 1.0
+               //
+               // @param nIndice (entier)
+               // - Indice de la ligne sélectionnée.
+               //
+               // @return (booléen)
+               // - Vrai si l'exécution du traitement est réussie.
+               //
+               // @error Gestion des erreurs :
+               // - En cas d'erreur, `ErreurPropage` est appelée.
+               //
+               // @example
+               //  // Exemple d'utilisation :
+               //  AJAXExécute(ajaxEnvoieValeurChamps +ajaxActualiseChamps, OnSelect, TABLE)
+               //
+               // @note
+               // - Cette procédure est destinée à être utilisée comme gestionnaire d'événement de sélection.
+               // - Elle peut être surchargée pour adapter le traitement en fonction du contexte.
+               //
+               // @license
+               // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+               // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+               // ============================================================================
+               procédure OnSelect(nIndice est un entier <utile>): boolean
+               //
+               	RETOUR = Faux
+               //
+               	RENVOYER Vrai
+               //
+               CAS ERREUR:
+                   ErreurPropage 
+              type : 458752
+           property_templates : []
+       type : 43
+       code_elements :
+        internal_properties : CQAAAAkAAACmc8PMDA/hygrIqk+6uxw92zLRekcoiMrKW/XKzMdHI4kZ+DutkpfdkIGYvjEDrVqZf9+IJZdhyi6ppQ==
+        type_code : 93
+        alias : C86
+        p_codes :
+         -
+           code : |1-
+            
+           type : 851968
+         -
+           code : |1-
+            //Exécute le traitement défini dans le modèle
+            ExécuteAncêtre
+           type : 851980
+         -
+           code : |1-
+            //Exécute le traitement défini dans le modèle
+            ExécuteAncêtre
+           type : 852019
+         -
+           code : |1-
+            //Exécute le traitement défini dans le modèle
+            ExécuteAncêtre
+           type : 852018
+         -
+           code : |1-
+            //Exécute le traitement défini dans le modèle
+            ExécuteAncêtre
+           type : 852298
+           role : N
+         -
+           code : |1-
+            //Exécute le traitement défini dans le modèle
+            ExécuteAncêtre
+           type : 851999
+           role : N
+         -
+           code : |1-
+            //Exécute le traitement défini dans le modèle
+            ExécuteAncêtre
+           type : 852202
+         -
+           type : 852227
+           enabled : false
+         -
+           type : 1310979
+           enabled : false
+         -
+           type : 852228
+           role : N
+           enabled : false
+        procedures :
+         -
+           name : WLR_DemandeMiseAJour
+           internal_properties : CQAAAAkAAADfFFyD84A61pqF2H1V6A2Yp9BIDX7VEKIWDmPLXZPR5GK9/Mo5Zho3bF5EyLIkrgBjnyuohnq0gZKG837CjPaCvR9gTTZZ3+6wI4eRZHUeB/V9fFW2H45wvoj1lAa+pdOpSyIq3tykcWs=
+           procedure_id : 1711107323298690431
+           type_code : 14
+           code : |1-
+            procédure WLR_DemandeMiseAJour(*) : boolean
+            //
+            	RETOUR = Faux
+            //
+            	RENVOYER Vrai
+            //
+            CAS ERREUR:
+                ErreurPropage 
+           type : 458752
+         -
+           name : WLR_SourceVersPage
+           internal_properties : CQAAAAkAAADfFFyD84A61pqF2H1V6A2Yp9BIDX7VEKIWDmPLXZPR5GK9/Mo5Zho3bF5EyLIkrgBjnyuohnq0gZKG837CjPaCvR9gTTZZ3+6wI4eRZHUeB/V9fFW2H45wvoj1lAa+pdOpSyIq3tykcWs=
+           procedure_id : 1711107323298756045
+           type_code : 14
+           code : |1-
+            procédure WLR_SourceVersPage(*)  : boolean
+            //
+            	RETOUR = Faux
+            //
+            	RENVOYER Vrai
+            //
+            CAS ERREUR:
+                ErreurPropage
+           type : 458752
+         -
+           name : WLR_DemandeMiseAJour_Objet
+           internal_properties : CQAAAAkAAABig+epWuYVS65bCedDeQW2QxNsb0uaMzl19Ar0RGqXm0LrxxUeVetQn4dPmZzkTM0knWfJyFH5nuEeQi5inPYIV4t+bIW0i5+q6x9WAfky1jf38v2N+AGlroC6X+HAYxx+yCuNaataE22zn9JnrtJizLxppG4kg0QPH9UNVQ/nFGNBGGNS6FyrlrM1ScqzDQJIuQzu21sqxIDyH7UXrjSOSCAKmG0HIGdUXmTLoef2Dzvf4Q6lXXzQr8hDvTIxvul3bU/eYKoAFUJq5T3x8SmBJbi1biSZuuNV3xQIiTWo9ly92CvoMlgmfY9xaIeSghpa8uFzQj14
+           procedure_id : 1711107323298821660
+           type_code : 14
+           code : |1-
+            // ============================================================================
+            // @brief
+            // Met à jour ou ajoute un objet dans une table à partir d'un identifiant primaire.
+            //
+            // @details
+            // Cette procédure gère l'ajout ou la mise à jour d'un objet dans une table (`TABLE`).
+            // - Effectue une recherche pour trouver l'indice correspondant à l'ID primaire de l'objet.
+            // - Si l'objet n'est pas trouvé dans la table, une nouvelle ligne est ajoutée.
+            // - Parcourt toutes les colonnes de la table et met à jour les valeurs à partir des membres 
+            //   de l'objet. Des préfixes spécifiques (`m_`, `mp_`, `pcl_`) sont utilisés pour mapper 
+            //   les colonnes aux membres correspondants.
+            // - Retourne l'indice de la ligne mise à jour ou ajoutée.
+            //
+            // @note
+            // - La procédure repose sur la méthode `Variable_Existe` pour vérifier si les membres 
+            //   existent dans l'objet.
+            // - La correspondance entre les colonnes de la table et les membres de l'objet est basée 
+            //   sur des conventions de nommage (`COL_` pour les colonnes, `m_`, `mp_`, `pcl_` pour les membres).
+            //
+            // @date
+            // 2025-01-26
+            //
+            // @version
+            // 1.7
+            //
+            // @return (entier)
+            // - **Indice de la ligne** : L'indice de la ligne mise à jour ou ajoutée dans la table.
+            // - **-1** : Si une erreur survient.
+            //
+            // @exception Gestion des exceptions :
+            // - Toute erreur rencontrée lors de l'exécution est propagée via `ErreurPropage`.
+            //
+            // @preconditions
+            // - La table (`TABLE`) doit être correctement initialisée et contenir les colonnes nécessaires.
+            // - `MesParamètres[1]` doit être un objet valide contenant les données à ajouter ou mettre à jour.
+            //
+            // @postconditions
+            // - Une ligne est mise à jour ou ajoutée dans la table avec des données synchronisées depuis l'objet.
+            //
+            // @example
+            // // Exemple d'utilisation
+            // SI WLR_DemandeMiseAJour_Objet() <> -1 ALORS
+            //     Info("Mise à jour ou ajout effectué avec succès.")
+            // SINON
+            //     Erreur("Échec de la mise à jour ou de l'ajout dans la table.")
+            // FINSI
+            //
+            // @license
+            // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+            // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+            // ============================================================================
+            procédure WLR_DemandeMiseAJour_Objet(*) : entier
+            // Initialise la valeur de retour avec -1, indiquant qu'aucun résultat n'a été trouvé par défaut.
+                RETOUR = -1
+                
+            // Recherche dans la table pour obtenir l'indice correspondant à l'ID primaire de l'objet.
+                nI est un entier = TABLE.ChercheIndiceDepuisIDPrimaire(MesParamètres[1]:AttributMappingCléUniqueValeur)
+                
+            // Vérifie si l'indice trouvé est égal à -1 (l'objet n'existe pas encore dans la table).
+                SI nI = -1 ALORS 
+            	// Ajoute une nouvelle ligne à la table pour l'objet.
+                    nI = TableAjouteLigne(TABLE)
+                FIN
+                
+            // Parcourt chaque colonne de la table pour effectuer les mises à jour des données.
+                POUR nColonne = 1 _À_ TableOccurrence(TABLE, toColonne)
+                	
+            	// Récupère la référence du champ correspondant à la colonne actuelle.
+                    xChampColonne est un Champ <- TableEnumèreColonne(TABLE, nColonne)
+                    
+            	// Récupère le nom de la colonne sans le préfixe "COL_" pour générer le nom du membre de l'objet.
+                    sColonne est une chaîne = xChampColonne..NomComplet[[Position(xChampColonne..NomComplet, ".", Taille(xChampColonne..NomComplet), DepuisFin)+1 À]]
+            	
+            	<bloc Préfixes>
+            	// Définit les préfixes utilisés pour mapper les colonnes aux membres de l'objet.
+            	// Les membres peuvent être :
+            	// - **Direct (m_)** : La valeur doit exister dans l'objet ou être calculée de manière dynamique.
+            	// - **Privé (mp_)** : Dans ce cas, une correspondance est recherchée avec un membre `m_` qui doit exister dans l'objet. 
+            	//   Ce membre permet de charger dynamiquement la valeur ou de l'obtenir via une requête SQL.
+            	// - **Objet (pcl_)** : Correspond à une liaison avec un objet enfant.
+            		tabPréfixes est un tableau de chaîne = ["m_", "mp_", "pcl_"]
+            	<FIN>
+            
+            	// Parcourt les préfixes pour trouver une correspondance avec les membres de l'objet.
+            		POUR TOUT sPréfixe DE tabPréfixes
+            
+            		// Génère le nom du membre en remplaçant le préfixe "COL_" par le préfixe actuel.
+            			 sMembre  est une chaîne = Remplace(sColonne, "COL_", sPréfixe)
+            			 
+            		 // Vérifie si le membre correspondant à la colonne existe dans l'objet.
+            	        SI PAS MesParamètres[1].Variable_Existe(sMembre) ALORS CONTINUE
+            	        
+            		// Si le préfixe est "mp_", remplace "mp_" par "m_" pour les mises à jour.
+            			SI sPréfixe = "mp_" ALORS sMembre = Remplace(sColonne, "COL_", "m_")
+            	    	
+            		// #Optimisation : Récupérer la référence 
+            			soit pclObjet <- MesParamètres[1]
+            
+            		// Mise à jour de la table pour la colonne et l'indice courants.
+            	        {"TABLE[[%nI%]]." + sColonne, indChamp} = {"pclObjet:[%sMembre%]"}
+            
+            		// Si la mise à jour est effectuée, sort de la boucle sur les préfixes.
+            			BREAK
+            
+            		// Si aucun préfixe ne correspond, continue la boucle.
+            		CONTINUE:
+            		FIN
+                FIN
+            // Renvoie l'indice de la ligne mise à jour ou ajoutée dans la table.
+                RENVOYER nI
+            //
+            // En cas d'erreur, propage les détails pour un traitement ultérieur.
+            CAS ERREUR:
+                ErreurPropage
+           type : 458752
+         -
+           name : WLR_DemandeMiseAJour_Objets
+           internal_properties : CQAAAAkAAADfeDtZwLL6s3kDxlxbzfzS5tBXAEYXi/YhrXOfOURza4LHElU1mawYcB5lF2vuXM0CVRwpLpwI0G395dBQvYHywPoHfVU/vTYi1XzWmoxZqnU7UkbBi8JO6LwuK6H0DWHjO0tmfxyEDCncBrG15gWRFkk46R1FXzJ9u8DG9rjX6KEs+ZsafGmFHFYI3sIN67PGQQJfJv4vhqfp32Ez0WFgYDY5gccoVlujFT7nMur2TRzLA2jQb3pdN8tnxX0TEBkCLvgtzzCT27ekBtsN+0e3qxWoNq4E16WoEq1T3Ez9rbKJhMEOyPydJW7D2tZEzj4SdNv3eH4RHTB8PsgwZqtLFq9Vr3l/3cayteHlCGFIPBx3DkWKrbaoAity4WdvG8n45RW5wgGnKgp1cyfgpB0YcSXxRw+sL1B4PX2bR0KtU5LofVOnDlyC95AJUIApNQ8OmOq6ODmkV/EIiotMaw==
+           procedure_id : 1711107323298887305
+           type_code : 14
+           code : |1-
+            // ============================================================================
+            // @brief Effectue la mise à jour de tous les objets présents dans une table en 
+            //        supprimant les anciens objets et en les remplaçant par les objets mis à jour.
+            //
+            // @author 
+            // Charly CanDo
+            // 
+            // @date 
+            // 2024-12-27
+            // 
+            // @version 
+            // 1.0
+            //
+            // @details 
+            // Cette procédure met à jour tous les objets dans la table en supprimant les objets 
+            // existants et en les remplaçant par de nouveaux objets présents dans la liste `gpclObjets.m_tab`.
+            // Elle vérifie si une ligne est sélectionnée dans la table et, si c'est le cas, elle récupère l'IDPrimaire 
+            // de la ligne sélectionnée pour tenter de restaurer la sélection après la mise à jour.
+            //
+            // @param Aucun.
+            //
+            // @return 
+            // - `Vrai` si la mise à jour a réussi et les objets ont été correctement mis à jour.
+            // - `Faux` si la mise à jour a échoué.
+            //
+            // @error Gestion des erreurs : 
+            // - En cas d'erreur de propagation, la procédure déclenche `ErreurPropage`.
+            //
+            // @example 
+            //	// Exemple d'utilisation de la procédure WLR_DemandeMiseAJour_Objets
+            //	// Met à jour tous les objets présents dans la liste et les insère dans la table
+            //	TABLE.WLR_DemandeMiseAJour_Objets()
+            //
+            // @note 
+            // - Si une ligne est sélectionnée dans la table, son `IDPrimaire` est récupéré pour tenter de restaurer 
+            //   la sélection après la mise à jour.
+            // - La procédure appelle la fonction `WLR_DemandeMiseAJour_Objet` pour chaque objet de la liste `gpclObjets.m_tab`
+            //   pour effectuer la mise à jour des objets un par un.
+            //
+            // @license 
+            // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+            // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+            // ============================================================================
+            procédure WLR_DemandeMiseAJour_Objets() : booléen
+            // Initialise la valeur de retour avec `Faux` par défaut, indiquant que la mise à jour a échoué.
+            	RETOUR = Faux
+            // Déclare une variable `sIDPrimaire` de type chaîne, utilisée pour stocker l'IDPrimaire de la ligne sélectionné dans la table.
+            	sIDPrimaire est une chaîne
+            // Vérifie si une ligne est sélectionnée dans la table. Si une ligne est sélectionnée, on récupère l'IDPrimaire de la table.
+            	SI TableSelect(TABLE) <> -1 ALORS
+            	// Récupère l'IDPrimaire de la table et le stocke dans la variable `sIDPrimaire`.
+            	    sIDPrimaire = TABLE.COL_IDPrimaire
+            	FIN
+            // Supprime tous les objets présents dans la table avant de commencer la mise à jour.
+            	TableSupprimeTout(TABLE)
+            // Parcourt tous les objets dans la liste `gpclObjets.m_tab` pour les mettre à jour.
+            	POUR TOUT pclObjet DE gpclObjets.m_tab
+            	// Appelle la procédure `WLR_DemandeMiseAJour_Objet` pour mettre à jour chaque objet du tableau.
+            	    WLR_DemandeMiseAJour_Objet(pclObjet)
+            	FIN
+            // Vérifie si un IDPrimaire valide est stocké dans `sIDPrimaire`.
+            	SI sIDPrimaire <> "" ALORS
+            	// Cherche l'indice correspondant à l'IDPrimaire dans la table.
+            	    nI est un entier = TABLE.ChercheIndiceDepuisIDPrimaire(sIDPrimaire)	
+            	// Si l'indice est valide (différent de -1), sélectionne la ligne dans la table.
+            	    SI nI <> -1 ALORS TABLE.SelectPlus(nI)
+            	FIN
+            // Si toutes les mises à jour ont réussi, retourne `Vrai`.
+            	RENVOYER Vrai
+            //
+            CAS ERREUR:
+                ErreurPropage
+           type : 458752
+         -
+           name : WLR_Initialisation
+           internal_properties : CQAAAAkAAADfFFyD84A61pqF2H1V6A2Yp9BIDX7VEKIWDmPLXZPR5GK9/Mo5Zho3bF5EyLIkrgBjnyuohnq0gZKG837CjPaCvR9gTTZZ3+6wI4eRZHUeB/V9fFW2H45wvoj1lAa+pdOpSyIq3tykcWs=
+           procedure_id : 1711107323298952903
+           type_code : 14
+           code : |1-
+            procédure WLR_Initialisation(*)  : boolean
+            //
+            	RETOUR = Faux
+            //
+            	RENVOYER Vrai
+            //
+            CAS ERREUR:
+                ErreurPropage
+           type : 458752
+         -
+           name : WLR_RAZ
+           internal_properties : CQAAAAkAAADfFFyD84A61pqF2H1V6A2Yp9BIDX7VEKIWDmPLXZPR5GK9/Mo5Zho3bF5EyLIkrgBjnyuohnq0gZKG837CjPaCvR9gTTZZ3+6wI4eRZHUeB/V9fFW2H45wvoj1lAa+pdOpSyIq3tykcWs=
+           procedure_id : 1711107323299018533
+           type_code : 14
+           code : |1-
+            procédure WLR_RAZ(*)  : boolean
+            //
+            	RETOUR = Faux
+            //
+            	RENVOYER Vrai
+            //
+            CAS ERREUR:
+                ErreurPropage
+           type : 458752
+        templates :
+         -
+           name : CMOD_Table_Produits
+           identifier : 0x18f0d9d08167a63b
+           code_elements :
+            internal_properties : CQAAAAkAAACbql81RelXnZyZSnaBnqIoMwJ+AB9fI3ga9CJZBiYp5ruLbaGECXDRLuAp7OzFpmO3eYE9GciuY0KqADl9c4e+79uNNI6YusFt91t//oV25H/Ol/7cvBdP9kxiiAkjoZ9v7msQcvCMkQ==
+            type_code : 93
+            alias : C1
+            p_codes :
+             -
+               code : |1-
+                
+               type : 851968
+             -
+               code : |1-
+                //Exécute le traitement défini dans le modèle
+                ExécuteAncêtre
+               type : 851980
+             -
+               code : |1-
+                //Exécute le traitement défini dans le modèle
+                ExécuteAncêtre
+               type : 852019
+             -
+               code : |1-
+                //Exécute le traitement défini dans le modèle
+                ExécuteAncêtre
+               type : 852018
+             -
+               code : |1-
+                //Exécute le traitement défini dans le modèle
+                ExécuteAncêtre
+               type : 852298
+               role : N
+             -
+               code : |1-
+                //Exécute le traitement défini dans le modèle
+                ExécuteAncêtre
+               type : 851999
+               role : N
+             -
+               code : |1-
+                //Exécute le traitement défini dans le modèle
+                ExécuteAncêtre
+               type : 852202
+             -
+               type : 852227
+               enabled : false
+             -
+               type : 1310979
+               enabled : false
+             -
+               type : 852228
+               role : N
+               enabled : false
+            templates :
+             -
+               name : CMOD_Table_Produits
+               identifier : 0x18f0d9d08168a63b
+               code_elements :
+                internal_properties : CQAAAAkAAACy0Cf52zLNW4+Jg9x9wVfUup1cH79vK9f5GgFTCD/HbhMkMmVbLf2IxvNTcPFw5JeEzDudHCnp/Osyh49HTNU9RA/K+hV9kWTZqHvevec9cqGRfXWCYh1PMBk8XkOyVq+u
+                type_code : 93
+                alias : C1
+                p_codes :
+                 -
+                   code : |1-
+                    /*
+                    Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+                    <§cs:10§>
+                    Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+                    you may not use this file except in compliance with the License.<§cs:10§>
+                    You may obtain a copy of the License at<§cs:10§>
+                    <§cs:10§>
+                    http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+                    <§cs:10§>
+                    Unless required by applicable law or agreed to in writing, software<§cs:10§>
+                    distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+                    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+                    See the License for the specific language governing permissions and<§cs:10§>
+                    limitations under the License.<§cs:10§>
+                    */
+                   type : 851968
+                 -
+                   code : |1-
+                    
+                   type : 851980
+                 -
+                   code : |1-
+                    
+                   type : 852019
+                 -
+                   code : |1-
+                    
+                   type : 852018
+                 -
+                   code : |1-
+                    
+                   type : 852298
+                   role : N
+                 -
+                   code : |1-
+                    
+                   type : 851999
+                   role : N
+                 -
+                   code : |1-
+                    PROCÉDURE DemandeMiseAjour(pclObjet est un objet dynamique = null, xProcédure est une procédure = null): boolean
+                    //
+                    	RETOUR = Faux
+                    //
+                    	si pas xProcédure = null ALORS xProcédure()
+                    //
+                    	RENVOYER Vrai
+                    //
+                    CAS ERREUR:
+                    	ToastAfficheErreur
+                   type : 852202
+                 -
+                   type : 852227
+                   enabled : false
+                 -
+                   type : 1310979
+                   enabled : false
+                 -
+                   type : 852228
+                   role : N
+                   enabled : false
+        procedure_templates : []
+        property_templates : []
+    type : 42
+    code_elements :
+     type_code : 92
+     alias : C1
+     p_codes :
+      -
+        code : |1-
+         //
+         	gpclObjet 	est un MProduit
+         	gpclObjets 	est un MProduits
+        type : 851968
+      -
+        code : |1-
+         //Exécute le traitement défini dans le modèle
+         ExécuteAncêtre
+        type : 851980
+      -
+        code : |1-
+         //Exécute le traitement défini dans le modèle
+         ExécuteAncêtre
+        type : 852019
+      -
+        code : |1-
+         //Exécute le traitement défini dans le modèle
+         ExécuteAncêtre
+        type : 852018
+      -
+        code : |1-
+         //Exécute le traitement défini dans le modèle
+         ExécuteAncêtre
+        type : 852298
+        role : N
+      -
+        code : |1-
+         //Exécute le traitement défini dans le modèle
+         ExécuteAncêtre
+        type : 851999
+        role : N
+      -
+        code : |1-
+         //Exécute le traitement défini dans le modèle
+         ExécuteAncêtre
+        type : 852202
+      -
+        type : 852227
+        enabled : false
+      -
+        type : 1310979
+        enabled : false
+      -
+        type : 852228
+        role : N
+        enabled : false
+     templates :
+      -
+        name : WLR_WB_MDLC_Produits_Table
+        identifier : 0x18f0d9d0812fa522
+        code_elements :
+         internal_properties : CQAAAAkAAACy0Cf52zLNW4+Jg9x9wVfUup1cH79vK9f5GgFTCD/HbhMkMmVbLf2IxvNTcPFw5JeEzDudHCnp/Osyh49HTNU9RA/K+hV9kWTZqHvevec9cqGRfXWCYh1PMBk8XkOyVq+u
+         type_code : 92
+         alias : C1
+         p_codes :
+          -
+            code : |1-
+             /*
+             Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+             <§cs:10§>
+             Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+             you may not use this file except in compliance with the License.<§cs:10§>
+             You may obtain a copy of the License at<§cs:10§>
+             <§cs:10§>
+             http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+             <§cs:10§>
+             Unless required by applicable law or agreed to in writing, software<§cs:10§>
+             distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+             WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+             See the License for the specific language governing permissions and<§cs:10§>
+             limitations under the License.<§cs:10§>
+             */
+            type : 851968
+          -
+            code : |1-
+             
+            type : 851980
+          -
+            code : |1-
+             
+            type : 852019
+          -
+            code : |1-
+             
+            type : 852018
+          -
+            code : |1-
+             
+            type : 852298
+            role : N
+          -
+            code : |1-
+             
+            type : 851999
+            role : N
+          -
+            code : |1-
+             PROCÉDURE DemandeMiseAjour(pclObjet est un objet dynamique = null, xProcédure est une procédure = null): boolean
+             //
+             	RETOUR = Faux
+             //
+             	si pas xProcédure = null ALORS xProcédure()
+             //
+             	RENVOYER Vrai
+             //
+             CAS ERREUR:
+             	ToastAfficheErreur
+            type : 852202
+          -
+            type : 852227
+            enabled : false
+          -
+            type : 1310979
+            enabled : false
+          -
+            type : 852228
+            role : N
+            enabled : false
+ type : 1
+ languages :
+  - fr-FR
+ code_elements :
+  type_code : 91
+  p_codes :
+   -
+     type : 852298
+     role : N
+   -
+     type : 851999
+     role : N
+   -
+     type : 852000
+     role : N
+   -
+     internal_properties : CQAAAAkAAADG7EYx945mW2f5mAXBhJRpHpUN1nY1gFZwx72yjzprZY7ceJP4DEtk6zYJd85fkRuDIM6G2QZRRQOaewcmb2fDK6myzP0DRecDJY9oGAcOtIsA7uk3oA==
+     type : 852167
+   -
+     type : 852169
+     role : N
+   -
+     type : 852225
+     role : N
+   -
+     internal_properties : CQAAAAkAAADG7EYx945mW2f5mAXBhJRpHpUN1nY1gFZwx72yjzprZY7ceJP4DEtk6zYJd85fkRuDIM6G2QZRRQOaewcmb2fDK6myzP0DRecDJY9oGAcOtIsA7uk3oA==
+     type : 852227
+   -
+     type : 1310979
+     enabled : false
+   -
+     type : 852228
+     role : N
+  procedures :
+   -
+     name : WLR_DemandeMiseAJour
+     procedure_id : 1711106305373050760
+     type_code : 14
+     code : |1-
+      PROCÉDURE WLR_DemandeMiseAJour(*) : boolean
+      //
+      	RETOUR = Faux
+      //Exécute le traitement défini dans le modèle
+      	ExécuteAncêtre
+      // Réinitialise le champ de recherche plein texte
+      	CMOD_UI_SAI_Recherche_FullText.SAI = ""
+      // Charge tous les objets à partir de la source de données, en utilisant la méthode `Charge_Tout()` de `gpclObjets`.
+      	gpclObjets.Charge_Tout()
+      // Met à jour tous les objets dans la table.
+      	CMOD_Table_Produits.WLR_DemandeMiseAJour_Objets()
+      //
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage 
+     type : 458752
+     template_refs :
+      - 1797175740865226049
+   -
+     name : WLR_Initialisation
+     internal_properties : CQAAAAkAAAAbHFngzpUhzJl7f7BKyAVhCl3qtisCPqsB1zccWXju6INAcJ2xIYkVtG+xYvQwmH2lGb8Z+250fYTA/j64rpKvFYcRH9VjCYhS0jt2zM23L+QOJrjAdM0Vq/mHcZwgRdVe+g==
+     procedure_id : 1711107263164088500
+     type_code : 14
+     code : |1-
+      procédure WLR_Initialisation(*)  : boolean
+      //
+      	RETOUR = Faux
+      //
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : WLR_SourceVersPage
+     internal_properties : CQAAAAkAAAAbHFngzpUhzJl7f7BKyAVhCl3qtisCPqsB1zccWXju6INAcJ2xIYkVtG+xYvQwmH2lGb8Z+250fYTA/j64rpKvFYcRH9VjCYhS0jt2zM23L+QOJrjAdM0Vq/mHcZwgRdVe+g==
+     procedure_id : 1711107263164219744
+     type_code : 14
+     code : |1-
+      procédure WLR_SourceVersPage(*)  : boolean
+      //
+      	RETOUR = Faux
+      //
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : WLR_RAZ
+     internal_properties : CQAAAAkAAAAbHFngzpUhzJl7f7BKyAVhCl3qtisCPqsB1zccWXju6INAcJ2xIYkVtG+xYvQwmH2lGb8Z+250fYTA/j64rpKvFYcRH9VjCYhS0jt2zM23L+QOJrjAdM0Vq/mHcZwgRdVe+g==
+     procedure_id : 1711107263164285389
+     type_code : 14
+     code : |1-
+      procédure WLR_RAZ(*)  : boolean
+      //
+      	RETOUR = Faux
+      //
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+  procedure_templates :
+   -
+     name : WLR_DemandeMiseAJour
+     internal_properties : CQAAAAkAAAD88oGTTcx3gdk/VRbPU+XGVI9WGam5Fd3zoL1D5Icjdu/UqtUvJQFkmn9/EO1o0Od6PqUnjo936uGMuTnJyn+XwoE0HM9bZzrjomU0y+kzZLOjD+MQnFMF+lPm9NkM/NFw
+     procedure_id : 1797175740865226049
+     type_code : 14
+     code : |1-
+      procédure WLR_DemandeMiseAJour(*) : boolean
+      //
+      	RETOUR = Faux
+      //
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage 
+     type : 458752
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACrSO+HaP3R/flDS7nOTqaw3sRWgqOX0gzQfPSYkNUA8V9VplabW5PI0eXzyQLuB+tpS55uFu+8ublvlwLpzE7crlJZsO00uW8d0k7I774vCfpvS5hjRM1e4loxgJi3efMgpTD5VuGMvckGf+j61vf4RrczJCzJx3yGQg0kU0MoM+VrBTfQ1oCbmqrIW/4RTRGt3IahPDXA46wNVOfimtA=
+  original_name : WLR_WB_MDLC_SansNom1
+resources :
+ string_res :
+  identifier : 0x17bf1137674a9305
+  internal_properties : CQAAAAkAAAAxTLnT9jt5auyOn6PENK6N6lZefmfyRSbkwS7z7BvYb3NjKJMLPU3617XA1cz2Y8IJS4Klo4Ctl/mdVPFDtiuTw++yroo=
+webification :
+ internal_properties : CQAAAAkAAACYzxT95H3qP7nIys4LqA==
+custom_note :
+ internal_properties : CQAAAAkAAAC68/W0/adbG0nFCRhrE42B5HRnbDzVHaz86sSQyxlBk7I=

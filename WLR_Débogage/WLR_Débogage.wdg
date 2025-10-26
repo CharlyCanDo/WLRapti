@@ -1,0 +1,353 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : WLR_Débogage
+ major_version : 29
+ minor_version : 0
+ type : 7
+ description : ""
+ subtype : 0
+procedure_set :
+ identifier : 0x1769b180018b1568
+ internal_properties : CQAAAAkAAABGLu41kG7fjQV3iS4F72qmnKaNh5694reolNKIW0iw
+ code_elements :
+  type_code : 31
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may not use this file except in compliance with the License.<§cs:10§>
+      You may obtain a copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law or agreed to in writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+      See the License for the specific language governing permissions and<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+      
+      // Active la programmation défensive en mode test
+      	dbgActiveAssertion(EnModeTest)
+      
+      //
+      	WLR_Débogage_Type est une énumeration
+      	//
+      		WLR_Débogage_Type_Inconnue 	= -1
+      	//
+      		WLR_Débogage_Type_Project	= 1
+      		WLR_Débogage_Type_Audit		= 2
+      		WLR_Débogage_Type_Erreur	= 3
+      		WLR_Débogage_Type_HErreur	= 4
+      		WLR_Débogage_Type_Exception = 5
+      	//
+      		WLR_Débogage_Type_Exe 		= 6
+      		WLR_Débogage_Type_Windows	= 7
+      	FIN
+     type : 720896
+   -
+     code : |1-
+      
+     type : 720898
+  procedures :
+   -
+     name : dbgEcritAudit
+     procedure_id : 1687074698766849384
+     type_code : 15
+     code : |1-
+      // ============================================================================
+      // @brief Écrit un message d'audit dans le journal de débogage.
+      // 
+      // @author 
+      // Charly CanDo
+      // 
+      // @date 
+      // 2024-12-22
+      // 
+      // @version 
+      // 1.0
+      // 
+      // @details 
+      // Cette procédure consigne un message d'audit formaté dans le journal de débogage. 
+      // Le message inclut un titre mis en forme, le contenu du message, et la pile d'exécution pour diagnostic.
+      //
+      // @param _sTitre (chaîne) 
+      // Le titre du message d'audit. Ce titre est mis en forme (gras et souligné).
+      //
+      // @param _sMessage (chaîne) 
+      // Le contenu du message d'audit. Ce message est enrichi d'informations sur la pile d'exécution.
+      //
+      // @return (boolean) 
+      // - Retourne Vrai si l'écriture dans le journal s'est effectuée sans problème.
+      // - Retourne Faux en cas d'erreur.
+      //
+      // @error Gestion des erreurs : 
+      // - Propage toute erreur rencontrée via `CAS ERREUR`.
+      //
+      // @example 
+      //	// Exemple d'utilisation
+      //	dbgEcritAudit("Erreur critique", "Une erreur inattendue s'est produite dans la fonction X.")
+      //
+      // @note 
+      // - Cette procédure utilise `dbgEcritWarningAudit` pour consigner les informations dans le journal.
+      // - Le contenu inclut la pile d'exécution via `dbgInfo(dbgPile)` pour un diagnostic détaillé.
+      //
+      // @license 
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure dbgEcritAudit(_sTitre est une chaine, _sMessage est une chaine) <sans pas à pas >: boolean
+      //
+      	RETOUR = ""
+      //
+      	sMessage est une chaine = gPoliceGras() + gPoliceGras(Faux) + gPoliceSoulignée() + _sTitre + gPoliceSoulignée(Faux) + RC + _sMessage + RC + "Pile : " + RC + dbgInfo(dbgPile)
+      //
+      	dbgEcritWarningAudit(1, sMessage)
+      //
+      	RENVOYER sMessage
+      //
+      CAS ERREUR:
+          ErreurPropage 
+     type : 458752
+   -
+     name : dbgEcritAuditErreur
+     procedure_id : 1687074698766914920
+     type_code : 15
+     code : |1-
+      // ============================================================================
+      // @brief Consigne les informations détaillées d'une erreur dans le journal d'audit.
+      // 
+      // @author 
+      // Charly CanDo
+      // 
+      // @date 
+      // 2024-12-22
+      // 
+      // @version 
+      // 1.0
+      // 
+      // @details 
+      // Cette procédure écrit dans le journal d'audit les informations complètes sur une erreur, 
+      // y compris la pile d'exécution associée.
+      //
+      // @return (boolean) 
+      // - Retourne Vrai si l'erreur a été consignée avec succès dans le journal d'audit.
+      // - Retourne Faux en cas d'erreur.
+      //
+      // @error Gestion des erreurs : 
+      // - Propage toute erreur rencontrée via `CAS ERREUR`.
+      //
+      // @example 
+      //	// Exemple d'utilisation
+      //	CAS ERREUR:
+      //	    dbgEcritAuditErreur
+      //
+      // @note 
+      // - Les informations d'erreur détaillées sont obtenues via `ErreurInfo(errComplet)`.
+      // - La pile d'exécution est ajoutée au journal à l'aide de `dbgInfo(dbgPile)`.
+      // - Cette procédure utilise `dbgEcritWarningAudit` pour enregistrer les informations d'erreur.
+      //
+      // @license 
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure dbgEcritAuditErreur() : chaine
+      //
+      	RETOUR = ""
+      //
+      	sMessage est une chaine = gPoliceGras() + gPoliceGras(Faux) + gPoliceSoulignée() + "Erreur" + gPoliceSoulignée(Faux) + RC + ErreurInfo(errComplet) + RC + "Pile : " + RC + dbgInfo(dbgPile)
+      //
+      	dbgEcritWarningAudit(1, sMessage)
+      //
+      	RENVOYER sMessage
+      //
+      CAS ERREUR:
+          ErreurPropage 
+     type : 458752
+   -
+     name : dbgEcritAuditException
+     procedure_id : 1687074698766980456
+     type_code : 15
+     code : |1-
+      // ============================================================================
+      // @brief Consigne les informations détaillées d'une exception dans le journal d'audit.
+      // 
+      // @author 
+      // Charly CanDo
+      // 
+      // @date 
+      // 2024-12-22
+      // 
+      // @version 
+      // 1.0
+      // 
+      // @details 
+      // Cette procédure écrit dans le journal d'audit les informations complètes sur une exception, 
+      // y compris la pile d'exécution associée.
+      //
+      // @return (boolean) 
+      // - Retourne Vrai si les informations de l'exception ont été consignée avec succès dans le journal d'audit.
+      // - Retourne Faux en cas d'erreur.
+      //
+      // @error Gestion des erreurs : 
+      // - Propage toute erreur rencontrée via `CAS ERREUR`.
+      //
+      // @example 
+      //	// Exemple d'utilisation
+      //	CAS EXCEPTION:
+      //	    dbgEcritAuditException
+      //
+      // @note 
+      // - Les informations sur l'exception sont obtenues via `ExceptionInfo(errComplet)`.
+      // - La pile d'exécution est ajoutée au journal à l'aide de `dbgInfo(dbgPile)`.
+      // - Cette procédure utilise `dbgEcritWarningAudit` pour enregistrer les informations d'exception.
+      //
+      // @license 
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure dbgEcritAuditException() : chaine
+      //
+      	RETOUR = ""
+      //
+      	sMessage est une chaine = gPoliceGras() + gPoliceGras(Faux) + gPoliceSoulignée() + "Exception" + gPoliceSoulignée(Faux) + RC + ExceptionInfo(errComplet) + RC + "Pile : " + RC + dbgInfo(dbgPile)
+      //
+      	dbgEcritWarningAudit(1, sMessage)
+      //
+      	RENVOYER sMessage
+      //
+      CAS ERREUR:
+          ErreurPropage 
+     type : 458752
+   -
+     name : dbgEcritAuditHErreur
+     procedure_id : 1795000141474720749
+     type_code : 15
+     code : |1-
+      procédure dbgEcritAuditHErreur() : chaine
+      //
+      	RETOUR = ""
+      //
+      	sMessage est une chaine = gPoliceGras() + gPoliceGras(Faux) + gPoliceSoulignée() + "HErreur" + gPoliceSoulignée(Faux) + RC + HErreurInfo(hErrComplet) + RC + "Pile : " + RC + dbgInfo(dbgPile)
+      //
+      	dbgEcritWarningAudit(1, sMessage)
+      //
+      	RENVOYER sMessage
+      //
+      CAS ERREUR:
+          ErreurPropage 
+     type : 458752
+   -
+     name : WLR_Débogage_ErreurInfo
+     procedure_id : 1795327109030220383
+     type_code : 15
+     code : |1-
+      procédure WLR_Débogage_ErreurInfo() : JSON
+      //
+      	_ est un json
+      	retour = _
+      //
+      	cWLR_Débogage_ErreurInfo est un oWLR_Débogage_ErreurInfo
+      //
+      	xJSON est un JSON
+      //
+      	xJSON.m_ErreurInfo = cWLR_Débogage_ErreurInfo.SérialiseVersJSON()
+      //
+      	renvoyer xJSON
+      //
+      cas erreur:
+      	erreurpropage
+     type : 458752
+   -
+     name : WLR_Débogage_HErreurInfo
+     procedure_id : 1795344323975134105
+     type_code : 15
+     code : |1-
+      procédure WLR_Débogage_HErreurInfo() : JSON
+      //
+      	_ est un JSON
+      	RETOUR = _
+      //
+      	cWLR_Débogage_hErreurInfo est un oWLR_Débogage_hErreurInfo
+      //
+      	xJSON est un JSON
+      //
+      	xJSON.m_HErreurInfo = cWLR_Débogage_hErreurInfo.SérialiseVersJSON()
+      //
+      	RENVOYER xJSON
+      //
+      CAS ERREUR:
+      	ErreurPropage
+     type : 458752
+   -
+     name : WLR_Débogage_ExceptionInfo
+     procedure_id : 1795345496503052105
+     type_code : 15
+     code : |1-
+      procédure WLR_Débogage_ExceptionInfo() : JSON
+      //
+      	_ est un JSON
+      	RETOUR = _
+      //
+      	cWLR_Débogage_ExceptionInfo est un oWLR_Débogage_ExceptionInfo
+      //
+      	xJSON est un JSON
+      //
+      	xJSON.m_ExceptionInfo = cWLR_Débogage_ExceptionInfo.SérialiseVersJSON()
+      //
+      	RENVOYER xJSON
+      //
+      CAS ERREUR:
+      	ErreurPropage
+     type : 458752
+   -
+     name : WLR_Débogage_Automatique
+     procedure_id : 1795345835805939955
+     type_code : 15
+     code : |1-
+      procédure WLR_Débogage_Automatique() : JSON
+      //
+      	_ est un JSON
+      	RETOUR = _
+      //
+      	cWLR_Débogage_ErreurInfo est un oWLR_Débogage_ErreurInfo
+      	cWLR_Débogage_hErreurInfo est un oWLR_Débogage_hErreurInfo
+      	cWLR_Débogage_ExceptionInfo est un oWLR_Débogage_ExceptionInfo
+      //
+      	xJSON est un JSON
+      //
+      	SI cWLR_Débogage_ErreurInfo.m_errCode _OU_ cWLR_Débogage_ErreurInfo.m_errCodeSystème ALORS
+      		xJSON.m_ErreurInfo = cWLR_Débogage_ErreurInfo.SérialiseVersJSON()
+      	FIN
+      //
+      	SI cWLR_Débogage_hErreurInfo.m_hErrCode _ou_ cWLR_Débogage_hErreurInfo.m_hErrCodeSystème ALORS
+      		xJSON.m_HErreurInfo = cWLR_Débogage_hErreurInfo.SérialiseVersJSON()
+      	FIN
+      //
+      	si cWLR_Débogage_ExceptionInfo.m_errCode _ou_ cWLR_Débogage_ExceptionInfo.m_errCodeSystème ALORS
+      		xJSON.m_ExceptionInfo = cWLR_Débogage_ExceptionInfo.SérialiseVersJSON()
+      	FIN
+      //
+      	RENVOYER xJSON
+      //
+      CAS ERREUR:
+      	ErreurPropage
+      
+      FIN:
+      	Trace(JSONVersChaîne(RETOUR, psdMiseEnForme))
+     type : 458752
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : WLRapti_COL_SansNom1
+resources :
+ string_res :
+  identifier : 0x176836d00057ce08
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

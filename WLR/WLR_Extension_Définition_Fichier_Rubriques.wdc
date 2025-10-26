@@ -1,0 +1,167 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : WLR_Extension_Définition_Fichier_Rubriques
+ major_version : 29
+ minor_version : 0
+ type : 4
+ description : ""
+ subtype : 0
+class :
+ identifier : 0x1782f64a05f4f732
+ internal_properties : CQAAAAkAAAB2/vstTMCJbS/hlxjFxirSqKvCUuv8YxgpWyl7S3iA
+ code_elements :
+  type_code : 10
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may not use this file except in compliance with the License.<§cs:10§>
+      You may obtain a copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law or agreed to in writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+      See the License for the specific language governing permissions and<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+      
+      WLR_Extension_Définition_Fichier_Rubriques est une Classe
+      	hérite de WLR_o
+      public
+      	m_tab est un tableau de WLR_Extension_Définition_Fichier_Rubrique
+      privee
+      	mp_Trie_Colonne est une chaine
+      FIN
+     type : 131072
+   -
+     code : |1-
+      
+     type : 131074
+  procedures :
+   -
+     name : Constructeur
+     procedure_id : 1694187207632746290
+     type_code : 27
+     code : |1-
+      procédure Constructeur()
+     type : 589824
+   -
+     name : Destructeur
+     procedure_id : 1694187207632811826
+     type_code : 28
+     code : |1-
+      procédure Destructeur()
+     type : 655360
+  properties :
+   -
+     name : m_Trie_Colonne
+     identifier : 0x18e9089306235e5c
+     type_code : 103
+     p_codes :
+      -
+        internal_properties : CQAAAAkAAAA3JZutNFV6bT7XodsVW82807Dv8zUNYkTWNFxhDM5CkfvQ+4bPWKp5YzVFO4I+FqQfgJRBWRLlstteVFvzp929dOCDiCZ7czWZAzvB/wnufbyLDzY/Jku6MUlWXbreYEvKZprjh+Gq7qSlLzpOqfmpCS0i3R80tBnxTuPo
+        code : |1-
+         // ============================================================================
+         // @brief
+         // Construit et renvoie la chaîne de tri HFSQL pour les colonnes (rubriques)
+         // marquées comme triables, en respectant le sens de tri déclaré.
+         //
+         // @details
+         // Parcourt `:m_tab` (instances de `WLR_Extension_Définition_Fichier_Rubrique`).
+         // Pour chaque rubrique compatible tableau trié (`m_TableauTrie = Vrai`), concatène
+         // un segment de tri : “+” (croissant) ou “-” (décroissant) suivi de `:m_<Nom>`.
+         // Les rubriques `hNonTrié` sont ignorées. Un type de tri inattendu déclenche
+         // une assertion de mise au point.
+         //
+         // @author
+         // Charly CanDo
+         //
+         // @date
+         // 2025-10-10
+         //
+         // @version
+         // 1.1
+         //
+         // @return
+         // (chaîne) Chaîne de tri composée de segments séparés par « ; » selon la
+         // convention HFSQL, par ex. : "';+:m_ColA;-:m_ColB". Valeur par défaut : "'".
+         //
+         // @error
+         // - Erreurs de logique : `dbgAssertion` si `m_TypeTri` est inattendu.
+         // - Erreurs d’exécution : propagées via `ErreurPropage`.
+         //
+         // @example
+         // TableauTrie(<tab>, m_Trie_Colonne())
+         //
+         // @note
+         // - Utilise `hCroissant`, `hDécroissant`, `hNonTrié`.
+         // - Ne concatène que les rubriques avec `m_TableauTrie = Vrai`.
+         // - Le préfixe `m_` désigne des membres de l’objet.
+         //
+         // @license
+         // Apache License 2.0. Consultez http://www.apache.org/licenses/LICENSE-2.0.
+         // ============================================================================
+         procédure publique m_Trie_Colonne() : chaine
+         // Initialise la chaîne de tri par défaut selon la convention HFSQL (apostrophe simple).
+         	RETOUR = "'"
+         
+         // Si une chaîne de tri n'existe pas, parcourt les rubriques pour crée le tri en fonction des informations de l'analyse.
+         	SI :mp_Trie_Colonne ~= ""
+         
+         	// Déclare une rubrique et parcourt toutes celles définies dans :m_tab.
+         		xWLR_Extension_Définition_Fichier_Rubrique est un WLR_Extension_Définition_Fichier_Rubrique
+         		POUR TOUT xWLR_Extension_Définition_Fichier_Rubrique DE :m_tab
+         		
+         		// Ignore les rubriques non compatibles avec le tri.
+         			SI PAS xWLR_Extension_Définition_Fichier_Rubrique.m_TableauTrie ALORS CONTINUE
+         
+         		// Concatène le tri selon le sens défini pour chaque rubrique.
+         			SELON xWLR_Extension_Définition_Fichier_Rubrique.m_TypeTri
+         			// Tri ascendant : ajoute le signe "+"
+         				CAS hCroissant
+         					:mp_Trie_Colonne += [";"] + "+:m_" + xWLR_Extension_Définition_Fichier_Rubrique.m_Nom
+         			// Tri descendant : ajoute le signe "-"
+         				CAS hDécroissant
+         					:mp_Trie_Colonne += [";"] + "-:m_" + xWLR_Extension_Définition_Fichier_Rubrique.m_Nom
+         			// Aucun tri défini pour cette rubrique.
+         				CAS hNonTrié
+         					CONTINUE
+         			// Type de tri inconnu : déclenche une assertion pour débogage.
+         				AUTRE CAS
+         					dbgAssertion(Faux, "Le type de tri '[%xWLR_Extension_Définition_Fichier_Rubrique.m_TypeTri%]' de la rubrique HFSQL est inconnue.")
+         					retour
+         			FIN
+         		//
+         		CONTINUE:
+         		FIN
+         	FIN
+         
+         // Renvoie la chaîne de tri construite.
+         	RENVOYER :mp_Trie_Colonne
+         	
+         // Propage toute erreur d’exécution survenue.
+         CAS ERREUR:
+         	ErreurPropage
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : Classe1
+resources :
+ string_res :
+  identifier : 0x17740ed7344edcc5
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

@@ -1,0 +1,203 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : oWLR_Débogage_WindowsInfo
+ major_version : 29
+ minor_version : 0
+ type : 4
+ description : ""
+ subtype : 0
+class :
+ identifier : 0x18ea52c8871d4592
+ internal_properties : CQAAAAkAAAB2/vstTMCJbS/hlxjFxirSqKvCUuv8YxgpWyl7S3iA
+ code_elements :
+  type_code : 10
+  p_codes :
+   -
+     code : |1+
+      oWLR_Débogage_WindowsInfo est une Classe
+      	hérite de oWLR_Débogage
+      //
+      PRIVÉE
+      // Version de Windows
+      	mp_sysVersion				est une chaine
+      // Mode d'exécution du programme dans l'environnement en cours 
+      	mp_sysProcesseur			est une chaine
+      // Processeur du poste en cours
+      	mp_sysProcesseurNatif		est une chaine
+      // 	Numéro de compilation de Windows.
+      	mp_sysVersionCompil			est une chaine
+      // Informations spécifiques sur la version de Windows. 
+      	mp_sysVersionInfo			est une chaine
+      // Numéro de version du noyau de Windows.
+      	mp_sysVersionNuméro			est une chaine
+      // Plateforme du système
+      	mp_sysVersionPlateForme		est une chaine
+      fin
+     type : 131072
+   -
+     code : |1-
+      
+     type : 131074
+  procedures :
+   -
+     name : Constructeur
+     procedure_id : 1795338422674408850
+     type_code : 27
+     code : |1-
+      procédure Constructeur()
+      //
+      	oWLR_Débogage:'Constructeur'(WLR_Débogage_Type_Windows)
+      //
+      	:mp_sysVersion				= SysVersionWindows()
+      	:mp_sysProcesseur			= SysVersionWindows(sysProcesseur)
+      	:mp_sysProcesseurNatif		= SysVersionWindows(sysProcesseurNatif)
+      	:mp_sysVersionCompil		= SysVersionWindows(sysVersionCompil)
+      	:mp_sysVersionInfo			= SysVersionWindows(sysVersionInfo)
+      	:mp_sysVersionNuméro		= SysVersionWindows(sysVersionNuméro)
+      	:mp_sysVersionPlateForme	= SysVersionWindows(sysVersionPlateForme)
+      //
+      cas erreur:
+      	erreurpropage
+     type : 589824
+   -
+     name : Destructeur
+     procedure_id : 1795338422674474386
+     type_code : 28
+     code : |1+
+      procédure Destructeur()
+     type : 655360
+   -
+     name : VersJSON
+     procedure_id : 1795340832158438540
+     type_code : 12
+     code : |1-
+      procédure publique globale VersJSON() : JSON
+      //
+      	_ est un json
+      	retour = _
+      //
+      	cWLR_Débogage_WindowsInfo est un oWLR_Débogage_WindowsInfo
+      //
+      	renvoyer cWLR_Débogage_WindowsInfo.SérialiseVersJSON()
+      //
+      cas erreur:
+      	erreurpropage
+     type : 458752
+  properties :
+   -
+     name : m_sysProcesseur
+     identifier : 0x18ea5420872c8581
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_sysProcesseur() : chaîne Unicode
+         	renvoyer :mp_sysProcesseur
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_sysProcesseurNatif
+     identifier : 0x18ea5428872da379
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_sysProcesseurNatif() : chaîne Unicode
+         	renvoyer :mp_sysProcesseurNatif
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_sysVersion
+     identifier : 0x18ea542f872ebee0
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_sysVersion() : chaîne Unicode
+         	renvoyer :mp_sysVersion
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_sysVersionCompil
+     identifier : 0x18ea5435872fd70c
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_sysVersionCompil() : chaîne Unicode
+         	renvoyer :mp_sysVersionCompil
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_sysVersionInfo
+     identifier : 0x18ea543b8730ee1e
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_sysVersionInfo() : chaîne Unicode
+         	renvoyer :mp_sysVersionInfo
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_sysVersionNuméro
+     identifier : 0x18ea544287310947
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_sysVersionNuméro() : chaîne Unicode
+         	renvoyer :mp_sysVersionNuméro
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_sysVersionPlateForme
+     identifier : 0x18ea5448873220b7
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_sysVersionPlateForme() : chaîne Unicode
+         	renvoyer :mp_sysVersionPlateForme
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : Classe1
+resources :
+ string_res :
+  identifier : 0x18ea52bc871a13c4
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

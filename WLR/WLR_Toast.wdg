@@ -1,0 +1,392 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : WLR_Toast
+ major_version : 29
+ minor_version : 0
+ type : 7
+ description : ""
+ subtype : 0
+procedure_set :
+ identifier : 0x1769ab3600d2838d
+ internal_properties : CQAAAAkAAABGLu41kG7fjQV3iS4F72qmnKaNh5694reolNKIW0iw
+ code_elements :
+  type_code : 31
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may not use this file except in compliance with the License.<§cs:10§>
+      You may obtain a copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law or agreed to in writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+      See the License for the specific language governing permissions and<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+     type : 720896
+   -
+     code : |1-
+      
+     type : 720898
+  procedures :
+   -
+     name : ToastAfficheInformation
+     procedure_id : 1687067783857406970
+     type_code : 15
+     code : |1-
+      // ============================================================================
+      // @brief Affiche un message d'information sous forme de toast avec un éventuel contrôle d'audit.
+      // 
+      // @author 
+      // Charly CanDo
+      // 
+      // @date 
+      // 2024-12-22
+      // 
+      // @version 
+      // 1.2
+      // 1.2
+      // 
+      // @details 
+      // Cette procédure affiche un message toast pour informer l'utilisateur. 
+      // Si le mode d'assertion de débogage est actif et que le message n'est pas corrigé, 
+      // un audit est consigné dans le journal via `dbgEcritAudit`.
+      //
+      // @param _bMessageCorriger (boolean) 
+      // Indique si le message a été corrigé (Vrai) ou non (Faux). Si Faux et en mode de débogage, 
+      // un message d'audit est écrit.
+      //
+      // @param _sTitre (chaîne) 
+      // Le titre du message. Si vide, le titre par défaut "Information" est utilisé.
+      //
+      // @param _sMessage (chaîne) 
+      // Le contenu du message à afficher dans le toast.
+      //
+      // @return (boolean) 
+      // - Retourne Vrai si le toast a été affiché avec succès.
+      // - Retourne Faux en cas d'erreur.
+      //
+      // @error Gestion des erreurs : 
+      // - Propage toute erreur rencontrée via `CAS ERREUR`.
+      //
+      // @example 
+      //	// Exemple d'utilisation
+      //	Si le message est en cours de correction 
+      //		ToastAfficheInformation(Faux, "Mise à jour", "Les données ont été mises à jour avec succès. (cependant je ne suis pas encore sûr du message final) ")
+      //	Si le message est optimisé
+      //		ToastAfficheInformation(Vrai "Mise à jour", "Les données ont été mises à jour avec succès.")
+      // @note 
+      // - Le toast est affiché en haut de l'écran, centré horizontalement, avec une durée courte et une couleur bleue foncée.
+      // - En mode de débogage, les messages non corrigés sont audités pour suivi.
+      //
+      // @license 
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure ToastAfficheInformation(_bMessageCorriger est un boolean, local _sTitre est une chaine, local _sMessage est une chaine) <sans pas à pas>: boolean
+      //
+      	RETOUR = Faux
+      //
+      	SI _sTitre ~= "" ALORS _sTitre = "Information"
+      //
+      	SI dbgActiveAssertion _AND_ PAS _bMessageCorriger ALORS 
+      		dbgEcritAudit("Le message suivant n'as pas était corriger", _sMessage)
+      	FIN
+      //
+      	toastaffiche(_sTitre + rc + _sMessage, toastCourt, cvHaut, chCentre, VertFoncé)
+      //
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage 
+     type : 458752
+   -
+     name : ToastAfficheErreur
+     procedure_id : 1687067783857472506
+     type_code : 15
+     code : |1-
+      // ============================================================================
+      // @brief Affiche un message d'Erreur sous forme de toast avec un éventuel contrôle d'audit.
+      // 
+      // @author 
+      // Charly CanDo
+      // 
+      // @date 
+      // 2024-12-22
+      // 
+      // @version 
+      // 1.1
+      // 
+      // @details 
+      // Cette procédure affiche un message toast pour informer l'utilisateur. 
+      // Si le mode d'assertion de débogage est actif et que le message n'est pas corrigé, 
+      // un audit est consigné dans le journal via `dbgEcritAudit`.
+      //
+      // @param _bMessageCorriger (boolean) 
+      // Indique si le message a été corrigé (Vrai) ou non (Faux). Si Faux et en mode de débogage, 
+      // un message d'audit est écrit.
+      //
+      // @param _sTitre (chaîne) 
+      // Le titre du message. Si vide, le titre par défaut "Erreur" est utilisé.
+      //
+      // @param _sMessage (chaîne) 
+      // Le contenu du message à afficher dans le toast.
+      //
+      // @return (boolean) 
+      // - Retourne Vrai si le toast a été affiché avec succès.
+      // - Retourne Faux en cas d'erreur.
+      //
+      // @error Gestion des erreurs : 
+      // - Propage toute erreur rencontrée via `CAS ERREUR`.
+      //
+      // @example 
+      //	// Exemple d'utilisation
+      //	Si le message est en cours de correction 
+      //		ToastAfficheErreur(Faux, "Mise à jour", "Les données ont été mises à jour avec succès. (cependant je ne suis pas encore sûr du message final) ")
+      //	Si le message est optimisé
+      //		ToastAfficheErreur(Vrai "Mise à jour", "Les données ont été mises à jour avec succès.")
+      // @note 
+      // - Le toast est affiché en haut de l'écran, centré horizontalement, avec une durée courte et une couleur bleue foncée.
+      // - En mode de débogage, les messages non corrigés sont audités pour suivi.
+      //
+      // @license 
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure ToastAfficheErreur(_bMessageCorriger est un boolean, local _sTitre est une chaine, local _sMessage est une chaine) <sans pas à pas>: boolean
+      //
+      	RETOUR = Faux
+      //
+      	si _sTitre ~= "" alors _sTitre = "Erreur"
+      //
+      	si dbgActiveAssertion _and_ pas _bMessageCorriger alors 
+      		dbgEcritAudit("Le message suivant n'as pas était corriger", _sMessage)
+      	FIN
+      //
+      	ToastAffiche(_sTitre + RC + _sMessage, toastCourt, cvHaut, chCentre, RougeFoncé)
+      //
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage 
+     type : 458752
+   -
+     name : ToastAfficheErreur
+     procedure_id : 1687067783857472506
+     type_code : 15
+     code : |1-
+      // ============================================================================
+      // @brief Affiche un message d'erreur sous forme de toast et consigne l'erreur dans l'audit si applicable.
+      // 
+      // @author 
+      // Charly CanDo
+      // 
+      // @date 
+      // 2024-12-22
+      // 
+      // @version 
+      // 1.0
+      // 
+      // @details 
+      // Cette procédure affiche un message toast pour signaler une erreur à l'utilisateur. 
+      // Si le mode d'assertion de débogage est actif, l'erreur complète est consignée 
+      // dans le journal d'audit via `dbgEcritAudit`.
+      //
+      // @return (boolean) 
+      // - Retourne Vrai si le toast d'erreur a été affiché avec succès.
+      // - Retourne Faux en cas d'erreur.
+      //
+      // @error Gestion des erreurs : 
+      // - Propage toute erreur rencontrée via `CAS ERREUR`.
+      //
+      // @example 
+      //	// Exemple d'utilisation
+      //
+      //	fOpen(DonneUUID)
+      //
+      //	CAS ERREUR:
+      //		ToastAfficheErreur
+      //
+      // @note 
+      // - Le contenu détaillé de l'erreur est obtenu via `ErreurInfo(errComplet)`.
+      // - En mode débogage, les erreurs sont auditées pour permettre un suivi approfondi.
+      // - Le toast d'erreur utilise `ToastAfficheErreur` pour afficher le message.
+      // 
+      // @license 
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure ToastAfficheErreur() <sans pas à pas>: boolean
+      //
+      	RETOUR = Faux
+      //
+      	sErreurInfoComplet 	est une chaine = ErreurInfo(errComplet)
+      //
+      	SI dbgActiveAssertion ALORS 
+      		dbgEcritAudit("Erreur", sErreurInfoComplet)
+      	FIN
+      //
+      	ToastAfficheErreur(vrai, "Erreur", sErreurInfoComplet)
+      //
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage 
+     type : 458753
+   -
+     name : ToastAfficheWarning
+     procedure_id : 1687067783857538042
+     type_code : 15
+     code : |1-
+      // ============================================================================
+      // @brief Affiche un message d'Warning sous forme de toast avec un éventuel contrôle d'audit.
+      // 
+      // @author 
+      // Charly CanDo
+      // 
+      // @date 
+      // 2024-12-22
+      // 
+      // @version 
+      // 1.1
+      // 
+      // @details 
+      // Cette procédure affiche un message toast pour informer l'utilisateur. 
+      // Si le mode d'assertion de débogage est actif et que le message n'est pas corrigé, 
+      // un audit est consigné dans le journal via `dbgEcritAudit`.
+      //
+      // @param _bMessageCorriger (boolean) 
+      // Indique si le message a été corrigé (Vrai) ou non (Faux). Si Faux et en mode de débogage, 
+      // un message d'audit est écrit.
+      //
+      // @param _sTitre (chaîne) 
+      // Le titre du message. Si vide, le titre par défaut "Warning" est utilisé.
+      //
+      // @param _sMessage (chaîne) 
+      // Le contenu du message à afficher dans le toast.
+      //
+      // @return (boolean) 
+      // - Retourne Vrai si le toast a été affiché avec succès.
+      // - Retourne Faux en cas d'erreur.
+      //
+      // @error Gestion des erreurs : 
+      // - Propage toute erreur rencontrée via `CAS ERREUR`.
+      //
+      // @example 
+      //	// Exemple d'utilisation
+      //	Si le message est en cours de correction 
+      //		ToastAfficheWarning(Faux, "Mise à jour", "Les données ont été mises à jour avec succès. (cependant je ne suis pas encore sûr du message final) ")
+      //	Si le message est optimisé
+      //		ToastAfficheWarning(Vrai "Mise à jour", "Les données ont été mises à jour avec succès.")
+      // @note 
+      // - Le toast est affiché en haut de l'écran, centré horizontalement, avec une durée courte et une couleur bleue foncée.
+      // - En mode de débogage, les messages non corrigés sont audités pour suivi.
+      //
+      // @license 
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure ToastAfficheWarning(_bMessageCorriger est un boolean, local _sTitre est une chaîne, local _sMessage est une chaine) <sans pas à pas>: boolean
+      //
+      	RETOUR = Faux
+      //
+      	SI _sTitre ~= "" ALORS _sTitre = "Warning"
+      //
+      	SI dbgActiveAssertion _AND_ PAS _bMessageCorriger ALORS 
+      		dbgEcritAudit("Le message suivant n'as pas était corriger", _sMessage)
+      	FIN
+      //
+      	ToastAffiche(_sTitre + RC + _sMessage, toastCourt, cvHaut, chCentre, JauneFoncé)
+      //
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage 
+     type : 458752
+   -
+     name : ToastAfficheException
+     procedure_id : 1687071305736718653
+     type_code : 15
+     code : |1-
+      // ============================================================================
+      // @brief Affiche un message d'exception sous forme de toast et consigne l'exception dans l'audit si applicable.
+      // 
+      // @author 
+      // Charly CanDo
+      // 
+      // @date 
+      // 2024-12-22
+      // 
+      // @version 
+      // 1.0
+      // 
+      // @details 
+      // Cette procédure affiche un message toast pour signaler une exception à l'utilisateur. 
+      // Si le mode d'assertion de débogage est actif, les détails de l'exception sont consignée 
+      // dans le journal d'audit via `dbgEcritAudit`.
+      //
+      // @return (boolean) 
+      // - Retourne Vrai si le toast d'exception a été affiché avec succès.
+      // - Retourne Faux en cas d'erreur.
+      //
+      // @error Gestion des erreurs : 
+      // - Propage toute erreur rencontrée via `CAS ERREUR`.
+      //
+      // @example 
+      //	// Exemple d'utilisation ( 1 / 2)
+      //		soit rExeption = 1 / 0
+      //
+      //	CAS EXCEPTION:
+      //		ToastAfficheException
+      //
+      //	// Exemple d'utilisation ( 2 / 2)
+      // 	QUAND EXCEPTION DANS
+      //		soit rExeption = 1 / 0
+      //	FAIRE
+      //		ToastAfficheException
+      //	FIN
+      //
+      // @note 
+      // - Le contenu détaillé de l'exception est obtenu via `ExceptionInfo(errComplet)`.
+      // - En mode débogage, les exceptions sont auditées pour permettre un suivi approfondi.
+      // - Le toast d'exception utilise `ToastAffiche` avec une couleur distinctive pour les exceptions.
+      //
+      // @license 
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure ToastAfficheException() <sans pas à pas>: boolean
+      //
+      	RETOUR = Faux
+      //
+      	sExceptioninfoComplet 	est une chaîne = exceptioninfo(errComplet)
+      //
+      	SI dbgActiveAssertion ALORS 
+      		dbgEcritAudit("Exception", sExceptioninfoComplet)
+      	FIN
+      //
+      	ToastAffiche("Exception" + RC + sExceptioninfoComplet, toastCourt, cvHaut, chCentre, noir)
+      //
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage 
+     type : 458752
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : WLRapti_COL_SansNom1
+resources :
+ string_res :
+  identifier : 0x1768349a004529d0
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

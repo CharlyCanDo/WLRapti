@@ -1,0 +1,81 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : WLR_API_ChatGPT
+ major_version : 29
+ minor_version : 0
+ type : 4
+ description : ""
+ subtype : 0
+class :
+ identifier : 0x18ed1330078c2585
+ internal_properties : CQAAAAkAAAB2/vstTMCJbS/hlxjFxirSqKvCUuv8YxgpWyl7S3iA
+ code_elements :
+  type_code : 10
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may NOT Use This file except IN compliance WITH the License.<§cs:10§>
+      You may obtain À copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law OR agreed TO IN writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS of ANY KIND, either express OR implied.<§cs:10§>
+      See the License FOR the specific language governing permissions AND<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+      
+      WLR_API_ChatGPT est une Classe
+      //
+      	m_WLR_API_HTTP_REST est un WLR_API_HTTP_REST
+      //
+      	m_Model	est une chaine
+      fin
+     type : 131072
+   -
+     code : |1-
+      
+     type : 131074
+  procedures :
+   -
+     name : Constructeur
+     procedure_id : 1796112923396744581
+     type_code : 27
+     code : |1-
+      procédure Constructeur(sModel est une chaine, sOPENAI_API_KEY = WLR_OpenAI.OPENAI_API_KEY)
+      //
+      	:m_Model = sModel
+      //
+      	:m_WLR_API_HTTP_REST.m_HTTPRequête.Entête["Authorization"]	= "Bearer " + sOPENAI_API_KEY
+      //
+      	:m_WLR_API_HTTP_REST.m_HTTPRequête.Méthode 					= httpPost
+      //
+      	:m_WLR_API_HTTP_REST.m_HTTPRequête.ContentType 				= typeMimeJSON
+      //
+      cas erreur:
+      	erreurpropage
+     type : 589824
+   -
+     name : Destructeur
+     procedure_id : 1796112923396810117
+     type_code : 28
+     code : |1-
+      procédure Destructeur()                   
+     type : 655360
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : Classe1
+resources :
+ string_res :
+  identifier : 0x18ed132e07891d77
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

@@ -1,0 +1,799 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : WLR_Objet_Fichier
+ major_version : 29
+ minor_version : 0
+ type : 4
+ description : ""
+ subtype : 0
+class :
+ identifier : 0x177449242f749a0a
+ internal_properties : CQAAAAkAAAB2/vstTMCJbS/hlxjFxirSqKvCUuv8YxgpWyl7S3iA
+ code_elements :
+  internal_properties : CQAAAAkAAAB866eP4Ets4TTLMsshqEz3fUrTsqRNJyKDnG3Fh2I4G2j/gv1+ctrBQKEsIohDsPZ15m8aTDv/o82gJIt8op0fGoBvBA==
+  type_code : 10
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may not use this file except in compliance with the License.<§cs:10§>
+      You may obtain a copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law or agreed to in writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+      See the License for the specific language governing permissions and<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+      
+      WLR_Objet_Fichier est une Classe
+      	herite de WLR_Objet
+      	hérite de WLR_Extension_Définition_Fichier_Hérite
+      fin
+     type : 131072
+   -
+     code : |1-
+      
+     type : 131074
+  procedures :
+   -
+     name : Constructeur
+     procedure_id : 1690056179934665226
+     type_code : 27
+     code : |1-
+      procédure Constructeur()
+      //
+      	WLR_Extension_Définition_Fichier_Hérite:'Constructeur'(MonFichierMappé)
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 589824
+   -
+     name : Destructeur
+     procedure_id : 1690056179934730762
+     type_code : 28
+     code : |1-
+      procédure Destructeur()
+     type : 655360
+   -
+     name : Propriété_Affectation
+     procedure_id : 1690057193549083188
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief
+      // Gère l'affectation dynamique des propriétés d'un objet en fonction de son type.
+      //
+      // @details
+      // Cette procédure effectue l'affectation des propriétés dynamiques d'un objet avec des traitements adaptés :
+      // - Si `xValeur` est une instance, la méthode utilise le mapping complet pour effectuer une affectation dynamique.
+      // - Si un identifiant de liaison est spécifié (`xIDLiaison`), il est utilisé directement ; sinon, la clé primaire de `xValeur` est affectée.
+      //
+      // En cas d'erreur, la méthode capture et propage les détails.
+      //
+      // @auteur
+      // Charly CanDo
+      //
+      // @date
+      // 2025-01-10
+      //
+      // @version
+      // 1.4
+      //
+      // @param
+      // - **xValeur** : La valeur ou l'instance à affecter.
+      // - **xIDLiaison** (*optionnel*) : Identifiant de liaison associé. Par défaut : `Null`.
+      //
+      // @return
+      // - **Vrai** : Si l'affectation s'est réalisée avec succès.
+      // - **Faux** : En cas d'échec.
+      //
+      // @error
+      // - Toute erreur rencontrée lors de l'affectation ou de la récupération des données est propagée.
+      //
+      // @example
+      // // Exemple d'utilisation
+      // SI Propriété_Affectation(ObjetExistant, "12345") ALORS
+      //    Info("L'affectation s'est réalisée avec succès.")
+      // SINON
+      //    Erreur("Une erreur s'est produite lors de l'affectation.")
+      // FIN
+      //
+      // @note
+      // - Cette procédure utilise les propriétés dynamiques de l'objet pour effectuer les affectations.
+      // - La gestion des erreurs garantit la robustesse en cas d'exception.
+      //
+      // @license
+      // Apache License 2.0. Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure protegee Propriété_Affectation(xValeur, xIDLiaison = null) : booléen
+      // Initialise la valeur de retour à Faux, indiquant que l'opération n'a pas encore réussi.
+          RETOUR = Faux
+      
+      // Récupère une chaîne représentant le mapping à partir des informations de débogage.
+          sMapping est une chaîne = dbgInfo(dbgElément, dbgTraitementAppelant)
+      
+      // Réduit la chaîne `sMapping` pour conserver uniquement la portion utile.
+      // Cela permet de cibler précisément la propriété ou l'attribut à affecter.
+          sMapping = sMapping[[Position(sMapping, "pcl", 0, DepuisFin) À]]
+      
+      // Vérifie le type de la variable `xValeur` pour déterminer le comportement.
+      // Si `xValeur` est une instance d'objet, effectue une affectation dynamique complète.
+          SI TypeVar(xValeur) = wlInstance ALORS
+      	// Effectue l'affectation dynamique en utilisant le mapping complet.
+              {":m_[%sMapping%]", indVariable} <- xValeur
+          FIN
+      
+      // Gère l'affectation en fonction de la présence ou non de `xIDLiaison`.
+          SI xIDLiaison = Null ALORS
+      	// Si aucun identifiant de liaison n'est fourni, utilise la clé primaire de l'objet.
+              {":m_[%sMapping[[4 À]]%]_IDPrimaire", indVariable} = xValeur:AttributMappingCléUniqueValeur
+          SINON
+      	// Sinon, l'identifiant fourni (`xIDLiaison`) est utilisé directement.
+              xIDLiaison = xValeur
+          FIN
+      
+      // Retourne Vrai pour indiquer que l'opération s'est réalisée avec succès.
+          RENVOYER Vrai
+      
+      // Gestion des erreurs : capture et propage toute erreur rencontrée.
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : Propriété_Allocation_Dynamique
+     procedure_id : 1690057193549148802
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief Alloue dynamiquement un objet basé sur un élément et un identifiant primaire.
+      //
+      // @details
+      // Cette procédure privée alloue dynamiquement un objet en fonction d'un élément spécifique (`sElément`) 
+      // et d'un identifiant primaire (`xIDPrimaire`). Elle utilise les informations extraites de la définition 
+      // de l'objet pour identifier la classe de l'objet cible, puis effectue l'allocation dynamique 
+      // en passant l'identifiant primaire en paramètre.
+      //
+      // @author
+      // Charly CanDo
+      //
+      // @date
+      // 2024-12-29
+      //
+      // @version
+      // 1.0
+      //
+      // @param sElément [chaîne]
+      // - Nom ou identifiant partiel utilisé pour rechercher le mapping et identifier la classe cible.
+      //
+      // @param xIDPrimaire [?]
+      // - Identifiant primaire utilisé comme paramètre lors de l'allocation de l'objet.
+      //
+      // @return
+      // - Retourne une instance d'un objet de la classe identifiée, allouée dynamiquement.
+      // - Si une erreur survient ou si aucun objet n'est trouvé, la procédure propage une erreur.
+      //
+      // @error Gestion des erreurs :
+      // - Si une erreur survient lors de la récupération de la définition, de la recherche de la classe, 
+      //   ou de l'allocation de l'objet, elle est propagée via le bloc `CAS ERREUR`.
+      //
+      // @example
+      //	// Exemple d'utilisation
+      //
+      //	pclObjet = :PropriétéAllocationDynamique(sMapping, {":m_[%sMapping%]_IDPrimaire", indVariable})
+      //
+      // @note
+      // - La définition associée à l'objet en cours doit être correctement initialisée et accessible.
+      // - La recherche de la classe cible est effectuée en parcourant les variables de la définition.
+      // - Cette procédure est utilisée pour des allocations dynamiques dans des contextes complexes.
+      //
+      // @license
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure privée Propriété_Allocation_Dynamique(sElément est une chaine, xIDPrimaire) : ?
+      // Initialise la valeur de retour à Null pour indiquer qu'aucune donnée valide n'est encore disponible.
+          RETOUR = Null
+      // Récupère la définition associée à l'objet en cours à l'aide de la fonction `RécupèreDéfinition`.
+          xDefinition est une Définition = RécupèreDéfinition(objet)
+      // Recherche le nom de la classe de l'objet en parcourant les variables de la définition.
+      // Utilise `TableauCherche` pour trouver la correspondance dans la colonne "Nom" avec "m_pcl" + sElément.
+      // Extrait ensuite le nom de la classe à partir de la définition obtenue.
+      	sObjetClasse est une chaîne = xDefinition.Variable[TableauCherche(xDefinition.Variable, tcLinéaire, "Nom", "m_pcl" + sElément)].Définition.Nom
+      // Alloue dynamiquement un nouvel objet de la classe trouvée (`sObjetClasse`) 
+      // en utilisant l'identifiant primaire (`xIDPrimaire`) comme paramètre.
+          RENVOYER allouer un sObjetClasse(xIDPrimaire)
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : Propriété_Récupère
+     procedure_id : 1690057193549214385
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief
+      // Récupère ou initialise dynamiquement un objet en fonction d'un mapping et exécute une requête SQL associée.
+      //
+      // @details
+      // Cette procédure suit les étapes suivantes :
+      // 1. **Détermination du mapping** :
+      //    - Extrait dynamiquement le mapping à partir des informations de débogage de l'objet appelant.
+      //    - Vérifie si le mapping correspond à un objet nécessitant une allocation dynamique.
+      //
+      // 2. **Allocation et Initialisation** :
+      //    - Génère dynamiquement un nom d'objet fichier et l'alloue en fonction du mapping.
+      //    - Définit la clé de recherche et construit une requête SQL adaptée.
+      //
+      // 3. **Exécution de la requête SQL** :
+      //    - Prépare et exécute une requête SQL selon le mapping et les paramètres fournis.
+      //    - Trie les objets récupérés pour garantir un accès structuré.
+      //
+      // 4. **Retour et gestion de l'objet** :
+      //    - Si l'objet existe déjà en mémoire avec une clé valide, il est directement retourné.
+      //    - Sinon, il est alloué dynamiquement et initialisé.
+      //
+      // @author
+      // Charly CanDo
+      //
+      // @date
+      // 2025-02-25
+      //
+      // @version
+      // 1.7
+      //
+      // @param
+      // - **pclObjet** (*objet dynamique*) : Référence à l'objet à récupérer ou initialiser dynamiquement.
+      // - **sCléRecherche** (*chaîne*, optionnel) : Clé de recherche utilisée dans la requête SQL (par défaut : `:AttributMappingCléUnique`).
+      //
+      // @return
+      // - **Objet dynamique** : L'objet récupéré ou initialisé en fonction du mapping et de la requête SQL.
+      // - **Null** : Si une erreur survient lors de l'allocation ou de la récupération.
+      //
+      // @error
+      // - Une erreur est propagée si :
+      //   - L'allocation dynamique échoue.
+      //   - Une erreur se produit lors de l'exécution de la requête SQL.
+      //   - Le mapping est invalide ou introuvable.
+      //
+      // @example
+      // // Exemple d'utilisation
+      // pclObjet est un objet dynamique
+      // Résultat est un objet dynamique = Propriété_Récupère(pclObjet)
+      // SI Résultat <> Null ALORS
+      //    Info("Objet récupéré avec succès.")
+      // SINON
+      //    Erreur("Une erreur s'est produite lors de la récupération de l'objet.")
+      // FIN
+      //
+      // @note
+      // - La procédure s'appuie sur un mécanisme de débogage pour déterminer automatiquement le mapping et l'objet cible.
+      // - L'utilisation d'une allocation dynamique permet de charger l'objet à la demande, optimisant la gestion mémoire.
+      //
+      // @license
+      // Apache License 2.0. Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure protégée Propriété_Récupère(pclObjet est un objet dynamique, sCléRecherche est une chaine = :AttributMappingCléUnique) : ?
+      // Initialise la valeur de retour à Null pour indiquer qu'aucune donnée valide n'est encore disponible.
+      	RETOUR = Null
+      // Récupère une chaîne représentant les informations de débogage sur l'objet appelant.
+      	sMapping est une chaîne = dbgInfo(dbgElément, dbgTraitementAppelant)
+      // Extrait la sous-chaîne après la dernière occurrence de "pcl" dans `sMapping`.
+      // Cela détermine dynamiquement le Mapping à partir des informations de débogage.
+      	sMapping = sMapping[[Position(sMapping, "pcl", 0, DepuisFin)+3 À]]
+      // Ici, l'objet doit se terminer par "s" ou "x" pour être considéré comme un élément à instancier..
+      	SI pclObjet = Null _AND_ ChaîneFinitPar(sMapping, ["s", "x"]) ALORS
+      	// Génère dynamiquement le nom de l'objet à partir du mapping.
+      		sObjetNom est une chaîne = "M" + sMapping	
+      	// Alloue dynamiquement un nouvel objet fichier à partir du nom généré.
+      		xObjet est un WLR_Objets_Fichier dynamique = allouer un sObjetNom	
+      	// Crée une clé de recherche pour la requête SQL.
+      		sParamCléRecherche est une chaîne = "param[%:AttributMapping%]_[%:AttributMappingCléUnique%]"
+      	// Définit la requête SQL pour rechercher les valeurs en fonction de la clé unique.
+      		xObjet.m_Requête.m_CodeSQL = [
+      			SELECT 
+      				[%:AttributMappingCléUnique%]
+      			FROM
+      				[%xObjet:AttributMapping%]
+      			WHERE
+      				[%xObjet:AttributMapping%].[%sCléRecherche%] = {[%sParamCléRecherche%]}
+      		]	
+      	// Ajoute les paramètres dynamiques à la requête.
+      		xObjet.m_Requête.m_Paramètres.Ajoute(sParamCléRecherche, :AttributMappingCléUniqueValeur)	
+      	// Active l'allocation dynamique pour la requête.
+      		xObjet.m_Requête.m_AllocationDynamique = Vrai	
+      	// Prépare requête SQL.
+      		xObjet.Requête_Prépare()
+      	// Exécute la requête SQL.
+      		xObjet.Requête_Execute()	
+      	// Trie le tableau d'objet récupérer.
+      		xObjet.Trie()
+      	// Associe l'objet créé à la variable pclObjet.
+      		pclObjet = xObjet
+      	// Cas où l'objet ne correspond pas aux critères d'initialisation dynamique ou s'il est déjà en mémoire.
+      	SINON si pas ChaîneFinitPar(sMapping, ["s", "x"]) _and_ (pclObjet = Null _OU_ pclObjet:AttributMappingCléUniqueValeur <> {":m_[%sMapping%]_[%:AttributMappingCléUnique%]", indVariable}) ALORS
+      	// Initialise dynamiquement l'objet `pclObjet` en fonction du mapping et de l'indirection.
+      		pclObjet = :Propriété_Allocation_Dynamique(sMapping, {":m_[%sMapping%]_[%:AttributMappingCléUnique%]", indVariable})
+      	FIN
+      // L'objet existe déjà en mémoire et correctement initialisé
+      	RENVOYER pclObjet
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : Enregistre
+     procedure_id : 1690061282466511717
+     type_code : 12
+     code : |1-
+      procédure abstraite Enregistre() : boolean
+     type : 458752
+   -
+     name : Enregistre_Trigger_Aprés
+     procedure_id : 1690062175836694173
+     type_code : 12
+     code : |1-
+      procédure protegee Enregistre_Trigger_Aprés() : boolean
+      //
+      	RETOUR = Faux
+      //
+      	:Enregistre_Trigger_Aprés_ParDéfaut()
+      //
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage 
+     type : 458752
+   -
+     name : Enregistre_Trigger_Aprés_ParDéfaut
+     procedure_id : 1690062296095806320
+     type_code : 12
+     code : |1-
+      procédure protégée abstraite Enregistre_Trigger_Aprés_ParDéfaut() : boolean
+     type : 458752
+   -
+     name : Enregistre_Trigger_Avant
+     procedure_id : 1690062360520396812
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief Effectue des opérations préalables à l'enregistrement d'un objet, y compris la gestion des indices.
+      // 
+      // @author 
+      // Charly CanDo
+      // 
+      // @date 
+      // 2024-12-23
+      // 
+      // @version 
+      // 1.0
+      // 
+      // @details 
+      // Cette procédure exécute les opérations nécessaires avant l'enregistrement d'un objet. 
+      // Elle appelle la procédure `Enregistre_Trigger_Avant_Indice` pour gérer les indices de manière cohérente. 
+      // Si toutes les étapes s'exécutent correctement, elle retourne **Vrai**, sinon elle propage une exception.
+      //
+      // @return (boolean) 
+      // - **Vrai** : Si les opérations préalables ont été exécutées avec succès.
+      // - **Faux** : (Non applicable, cette procédure ne gère pas directement des erreurs contrôlées).
+      //
+      // @exception Gestion des exceptions :
+      // - Propage toute exception survenue lors de l'exécution de `Enregistre_Trigger_Avant_Indice` 
+      //   ou d'autres opérations associées.
+      //
+      // @preconditions 
+      // - Les préconditions de `Enregistre_Trigger_Avant_Indice` s'appliquent également à cette procédure.
+      // - L'objet doit être correctement initialisé et conforme aux attentes de l'application.
+      //
+      // @postconditions 
+      // - Les opérations nécessaires avant l'enregistrement sont effectuées.
+      // - Les exceptions sont propagées en cas de problème.
+      //
+      // @example 
+      // // Exemple d'utilisation
+      // SI Enregistre_Trigger_Avant() ALORS
+      //    Info("Préparatifs d'enregistrement effectués avec succès.")
+      // SINON
+      //    Info("Erreur lors des préparatifs d'enregistrement.")
+      // FINSI
+      //
+      // @note 
+      // - Cette procédure dépend fortement de la fonction `Enregistre_Trigger_Avant_Indice` pour la gestion des indices.
+      // - L'appel à `Enregistre_Trigger_Avant_Indice` doit respecter les préconditions et postconditions de cette dernière.
+      //
+      // @license 
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure protegee Enregistre_Trigger_Avant() : boolean
+      //
+      	RETOUR = Faux
+      //
+      	:Enregistre_Trigger_Avant_Indice()
+      //
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage 
+     type : 458752
+   -
+     name : Enregistre_Trigger_Avant_Indice
+     procedure_id : 1690062601038620919
+     type_code : 12
+     code : |1-
+      procédure protégée abstraite Enregistre_Trigger_Avant_Indice() : boolean
+     type : 458752
+   -
+     name : Constructeur_HRAZ
+     procedure_id : 1690063288340109737
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief
+      // Réinitialise un objet et ses membres avec les valeurs par défaut définies dans l'éditeur d'analyses.
+      //
+      // @details
+      // Cette méthode applique les valeurs par défaut définies dans l'éditeur d'analyses au fichier mappé. 
+      // Après l'application des valeurs par défaut avec `HRAZ`, les membres de l'objet sont synchronisés 
+      // automatiquement avec les rubriques du fichier grâce à `FichierVersMémoire`.
+      //
+      // En cas d'erreur, celle-ci est capturée et propagée pour permettre un traitement approprié.
+      //
+      // @auteur
+      // Charly CanDo
+      //
+      // @date
+      // 2025-01-10
+      //
+      // @version
+      // 1.5
+      //
+      // @return
+      // - **Vrai** : Si la réinitialisation a été effectuée avec succès.
+      // - **Faux** : En cas d'échec.
+      //
+      // @error
+      // - Une erreur est capturée et propagée si une erreur survient lors de l'exécution.
+      //
+      // @example
+      // // Exemple d'utilisation
+      // SI MonObjet.Constructeur_HRAZ() ALORS
+      //    Info("L'objet a été réinitialisé avec succès.")
+      // SINON
+      //    Erreur("Échec de la réinitialisation de l'objet.")
+      // FIN
+      //
+      // @note
+      // - Les valeurs par défaut des rubriques appliquées sont définies explicitement dans l'éditeur d'analyses.
+      // - Cette méthode garantit une synchronisation complète entre les membres de l'objet et les rubriques.
+      //
+      // @license
+      // Apache License 2.0. Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure Constructeur_HRAZ() : boolean
+      // Initialise la valeur de retour à Faux pour indiquer un échec par défaut.
+          RETOUR = Faux
+      
+      // Initialise les valeurs par défaut pour le fichier mappé.
+      // Ces valeurs sont définies dans l'éditeur d'analyses.
+          HRAZ(:AttributMapping)
+      
+      // Synchronise automatiquement les membres de l'objet avec les valeurs des rubriques du fichier.
+          FichierVersMémoire(objet, :AttributMapping)
+      
+      // Retourne Vrai pour indiquer que la réinitialisation s'est déroulée avec succès.
+          RENVOYER Vrai
+      
+      // Gestion des erreurs : capture et propage les erreurs rencontrées.
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : Supprime
+     internal_properties : CQAAAAkAAAC+/Y1ATtmJAO0kmlp79I9M71qX35gmiKFHeBUTSWk80PTyK9721AxenPhrQwNlTDVNVjm0K6b5+zM2j2tydX+k34gIRDZGPB+n51apxy1Pq4y9M5xypVnYRbkjDHIVAsXQyfgCTddl8pWNY8tZqQQoXxjN3oypHyw7n7I94RCoTd/9sazrB/nNqqXGMr1CeIexT82WZAmFezzimmsJuYoaoGebMpFY+rm93XAHTxyZKTPw7l8VhaibUMg=
+     procedure_id : 1690066123169197111
+     type_code : 12
+     code : |1-
+      procédure abstraite Supprime() : boolean
+     type : 458752
+  properties :
+   -
+     name : AttributMapping
+     identifier : 0x177450f63ee725fc
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         // ============================================================================
+         // @brief
+         // Cette procédure retourne la valeur de l'attribut `AttributMapping` d'une 
+         // définition d'objet.
+         //
+         // @details
+         // La procédure initialise une chaîne vide comme valeur par défaut de retour, 
+         // indiquant qu'aucun membre n'a été trouvé. Elle récupère ensuite la définition 
+         // de l'objet via la procédure `RécupèreDéfinition` et retourne la valeur de 
+         // l'attribut `AttributMapping` associé à cette définition.
+         //
+         // @note
+         // En cas d'erreur lors de la récupération de la définition ou de l'attribut, 
+         // l'erreur est propagée via `ErreurPropage`.
+         //
+         // @author
+         // Charly CanDo
+         //
+         // @date
+         // 2025-01-18
+         //
+         // @version
+         // 1.0
+         //
+         // @return
+         // - Une chaîne de caractères correspondant à la valeur de l'attribut 
+         //   `AttributMapping` de la définition de l'objet.
+         // - Une chaîne vide si aucun membre n'a été trouvé.
+         //
+         // @error Gestion des erreurs :
+         // - Toute erreur rencontrée lors de l'exécution est propagée via `ErreurPropage`.
+         //
+         // @example
+         // pclObjet:AttributMapping()
+         //
+         // @license
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         // #GPT 1.1
+         procédure publique AttributMapping() : chaîne
+          // Initialisation de la valeur de retour avec une chaine vide pour indiquer qu'aucun membre n'a été trouvé.
+         	RETOUR = ""
+         // Retourne la valeur de l'attribut mapping de la définition de l'objet.  
+         	RENVOYER MonFichierMappé 
+         //
+         CAS ERREUR:
+             ErreurPropage
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : AttributMappingCléUnique
+     identifier : 0x1774512c3ee8f811
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         // ============================================================================
+         // @brief
+         // Cette procédure retourne la valeur mappée d'un attribut clé unique si elle est définie.
+         //
+         // @details
+         // La procédure vérifie si l'attribut `MaCléUniqueMappée` est renseigné dans l'objet. 
+         // Si ce n'est pas le cas, une assertion est déclenchée et une chaîne vide est retournée. 
+         // Sinon, la valeur de l'attribut `MaCléUniqueMappée` est renvoyée.
+         //
+         // @author
+         // Charly CanDo
+         //
+         // @date
+         // 2025-01-02
+         //
+         // @version
+         // 1.0
+         //
+         // @return
+         // - Une chaîne de caractères correspondant à la valeur mappée de l'attribut clé unique, 
+         //   ou une chaîne vide si l'attribut n'est pas renseigné.
+         //
+         // @error Gestion des erreurs :
+         // - Si une erreur survient lors de la récupération de l'attribut `MaCléUniqueMappée`, 
+         //   l'erreur est propagée via `ErreurPropage`.
+         //
+         // @example
+         // pclObjet:AttributMappingCléUnique()
+         //
+         // @note
+         // Cette procédure déclenche une assertion si l'attribut `MaCléUniqueMappée` n'est pas renseigné.
+         //
+         // @license
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         procédure publique AttributMappingCléUnique() : chaîne
+          // Initialisation de la valeur de retour avec une chaine vide pour indiquer qu'aucun membre n'a été trouvé.
+         	RETOUR = ""
+         // Vérifie si l'attribut 'Mapping' est renseigné.  
+         	SI MaCléUniqueMappée ~= "" ALORS
+         	// Déclenche une assertion en cas d'attribut manquant.
+         		dbgAssertion(Faux, "l'attribut 'MaCléUniqueMappée' n’as pas était renseigner dans l'objet.")
+         		RETOUR
+         	FIN
+         // Valeur de l'attribut d'extension 'Mapping'
+         	RENVOYER MaCléUniqueMappée
+         //
+         CAS ERREUR:
+             ErreurPropage
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : AttributMappingCléUniqueValeur
+     identifier : 0x177451413ee94d36
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         // ============================================================================
+         // @brief
+         // Cette procédure retourne la valeur mappée d'un attribut clé unique sous une 
+         // forme formatée, ou une valeur par défaut en cas d'erreur.
+         //
+         // @details
+         // La procédure initialise une valeur par défaut de retour à -1, indiquant une 
+         // erreur ou une valeur non valide. Si l'attribut `MaCléUniqueMappée` n'est pas 
+         // renseigné, une assertion est déclenchée et la procédure retourne immédiatement. 
+         // Si l'attribut est valide, la procédure retourne une valeur mappée construite 
+         // dynamiquement en ajoutant le préfixe "m_" au contenu de `MaCléUniqueMappée`.
+         //
+         // @note
+         // Cette procédure déclenche une assertion si `MaCléUniqueMappée` n’est pas 
+         // renseigné. En cas d'erreur, l'erreur est propagée.
+         //
+         // @author
+         // Charly CanDo
+         //
+         // @date
+         // 2025-01-18
+         //
+         // @version
+         // 1.0
+         //
+         // @return
+         // - Une chaîne de caractères correspondant à la valeur formatée de l'attribut clé unique.
+         // - Une valeur par défaut (-1) si une erreur ou une condition non valide est rencontrée.
+         //
+         // @error Gestion des erreurs :
+         // - Toute erreur rencontrée lors de l'exécution est propagée via `ErreurPropage`.
+         // - Une assertion est déclenchée si `MaCléUniqueMappée` est vide.
+         //
+         // @example
+         // pclObjet:AttributMappingCléUniqueValeur()
+         //
+         // @license
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         procédure publique AttributMappingCléUniqueValeur() : ?
+         // Initialisation de la valeur de retour par défaut à -1 (indique une erreur ou une valeur non valide).
+         	RETOUR = -1
+         // Vérifie si l'attribut 'Mapping' est renseigné.  
+         	SI MaCléUniqueMappée ~= "" ALORS
+         	// Déclenche une assertion en cas d'attribut manquant.
+         		dbgAssertion(Faux, "l'attribut 'MaCléUniqueMappée' n’as pas était renseigner dans l'objet.")
+         		RETOUR
+         	FIN
+         // Retour la valeur de la clé unique générée dynamiquement en ajoutant "m_" au contenu de `MaCléUniqueMappée`.
+         	RENVOYER {":m_" + MaCléUniqueMappée, indVariable}
+         //
+         CAS ERREUR:
+             ErreurPropage
+        type : 1966080
+      -
+        code : |1-
+         procédure AttributMappingCléUniqueValeur(xValeur)
+         // Vérifie si l'attribut 'Mapping' est renseigné.  
+         	SI MaCléUniqueMappée ~= "" ALORS
+         	// Déclenche une assertion en cas d'attribut manquant.
+         		dbgAssertion(Faux, "l'attribut 'MaCléUniqueMappée' n’as pas était renseigner dans l'objet.")
+         		RETOUR
+         	fin
+         //
+         	{"m_" + MaCléUniqueMappée, indVariable} = xValeur
+         //
+         CAS ERREUR:
+             ErreurPropage
+        type : 2031616
+     template_refs : []
+   -
+     name : NouvelEnregistrement
+     identifier : 0x178c007d1c72f098
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         // ============================================================================
+         // @brief
+         // Cette procédure vérifie si un enregistrement est considéré comme nouveau 
+         // en fonction de la valeur et du type d'un attribut clé unique.
+         //
+         // @details
+         // La procédure effectue deux vérifications principales :
+         // 1. Si l'attribut clé unique est de type UUID (vérifié via `VérifieUUID`), 
+         //    il est comparé aux valeurs `Nil_UUID` et `Nil_UUID_256` pour déterminer 
+         //    s'il s'agit d'un nouvel enregistrement.
+         // 2. Si l'attribut n'est pas de type UUID, sa valeur est évaluée comme étant 
+         //    0 pour déterminer si l'enregistrement est nouveau.
+         //
+         // En cas d'erreur, l'erreur est propagée et la procédure retourne Faux.
+         //
+         // @author
+         // Charly CanDo
+         //
+         // @date
+         // 2025-01-18
+         //
+         // @version
+         // 1.1
+         //
+         // @return
+         // - Vrai : Si l'enregistrement est considéré comme nouveau.
+         // - Faux : Si l'enregistrement n'est pas nouveau ou si une erreur est survenue.
+         //
+         // @error Gestion des erreurs :
+         // - Toute erreur rencontrée lors de l'exécution est propagée via `ErreurPropage`.
+         //
+         // @example
+         // PROCÉDURE PUBLIQUE ExempleUtilisation()
+         //     // Vérification si l'enregistrement est nouveau
+         //     SI NouvelEnregistrement() ALORS
+         //         Trace("L'enregistrement est nouveau.")
+         //     SINON
+         //         Trace("L'enregistrement n'est pas nouveau.")
+         //     FIN
+         // FINPROC
+         //
+         // @note
+         // Cette procédure utilise les constantes `Nil_UUID` et `Nil_UUID_256`, ainsi 
+         // que la fonction `VérifieUUID` pour valider le type de l'attribut clé unique.
+         //
+         // @license
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         procédure publique NouvelEnregistrement() : booléen
+         // Vérifie si un enregistrement est considéré comme nouveau en fonction de la valeur de l'attribut clé unique.
+         
+         // Vérifie si l'attribut clé unique est de type UUID.
+         	SI VérifieUUID(:AttributMappingCléUniqueValeur) ALORS
+         	// Copie la valeur de l'attribut clé unique dans une chaîne pour traitement.
+         		sAttributMappingCléUniqueValeur est une chaîne = :AttributMappingCléUniqueValeur		
+         	// Retourne Vrai si la valeur correspond à Nil_UUID ou Nil_UUID_256.
+         		RENVOYER sAttributMappingCléUniqueValeur _DANS_ (Nil_UUID, Nil_UUID_256)		
+         	SINON	
+         	// Retourne Vrai si la valeur numérique de l'attribut est égale à 0.
+         		RENVOYER (Val(:AttributMappingCléUniqueValeur) = 0)
+         	FIN
+         
+         CAS ERREUR:
+             ErreurPropage
+         // Retourne Faux si une erreur est capturée.
+         	RENVOYER Faux
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : Classe1
+resources :
+ string_res :
+  identifier : 0x177446052e556ad6
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

@@ -1,0 +1,2095 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : WLR_Fichier
+ major_version : 29
+ minor_version : 0
+ type : 4
+ description : ""
+ subtype : 0
+class :
+ identifier : 0x18f0bd383225f46c
+ internal_properties : CQAAAAkAAAB2/vstTMCJbS/hlxjFxirSqKvCUuv8YxgpWyl7S3iA
+ code_elements :
+  type_code : 10
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may NOT Use This file except IN compliance WITH the License.<§cs:10§>
+      You may obtain À copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law OR agreed TO IN writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS of ANY KIND, either express OR implied.<§cs:10§>
+      See the License FOR the specific language governing permissions AND<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+      
+      WLR_Fichier est une Classe
+      	herite de WLR_O
+      //
+      privee
+      //
+      	mp_ID		est un entier
+      //
+      	mp_Chemin 	est une chaine
+      //
+      	mp_Format	est un eWLR_Fichier_Format
+      fin
+     type : 131072
+   -
+     code : |1-
+      
+     type : 131074
+  procedures :
+   -
+     name : Constructeur
+     procedure_id : 1797144300378059884
+     type_code : 27
+     code : |1-
+      procédure Constructeur(sChemin est une chaine)
+      //
+      	:mp_ID = -1
+      //
+      	:m_Chemin = sChemin
+      //
+      	:mp_Format = WLR_Fichier_Format_Inconnue
+      //
+      cas erreur:
+      	erreurpropage
+     type : 589824
+   -
+     name : Constructeur
+     procedure_id : 1797144300378059884
+     type_code : 27
+     code : |1+
+      procédure Constructeur(nID est un entier)
+      //
+      	:mp_ID = nID
+      //
+      //	:m_Chemin = 
+     type : 589825
+   -
+     name : Destructeur
+     procedure_id : 1797144300378125420
+     type_code : 28
+     code : |1-
+      procédure Destructeur()
+     type : 655360
+   -
+     name : Attribut_Contient
+     procedure_id : 1797260588886987527
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief
+      // Vérifie si un attribut spécifique est présent dans la chaîne d’attributs 
+      // associée au fichier courant.
+      //
+      // @details
+      // Cette procédure privée contrôle la présence d’un caractère représentant un 
+      // attribut dans la variable membre `:m_Attribut`.  
+      // Elle utilise la fonction `Position()` pour déterminer si le caractère passé 
+      // en paramètre (`cAttribut`) est contenu dans la chaîne.  
+      // 
+      // Si la position retournée est supérieure à zéro, cela signifie que l’attribut 
+      // existe. Sinon, il n’est pas présent.  
+      // 
+      // En cas d’erreur durant la vérification, celle-ci est propagée via 
+      // `ErreurPropage`.
+      //
+      // @author
+      // Charly CanDo
+      //
+      // @date
+      // 2025-10-16
+      //
+      // @version
+      // 1.0
+      //
+      // @return
+      // - Vrai  : si le caractère spécifié est présent dans la chaîne d’attributs.  
+      // - Faux  : si le caractère n’est pas trouvé ou en cas d’erreur propagée.
+      //
+      // @error Gestion des erreurs :
+      // - Toute erreur survenant lors de la vérification est propagée via `ErreurPropage`.  
+      // - En cas d’erreur, la fonction retourne `Faux`.
+      //
+      // @example
+      // // Exemple : vérifie si l’attribut 'R' (lecture seule) est présent
+      // Traec(:Attribut_Contient("R"))
+      //
+      // @note
+      // - Cette procédure est privée et ne doit être utilisée qu’en interne à la classe.  
+      // - L’attribut est représenté par un caractère unique, par exemple :  
+      //   'R' = Lecture seule, 'H' = Caché, 'S' = Système, etc.  
+      //
+      // @license
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.  
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure privée Attribut_Contient(cAttribut est un caractère) : boolean
+      //
+      	RENVOYER (Position(:m_Attribut, cAttribut) > 0)
+      //
+      CAS ERREUR:
+      	ErreurPropage
+      	renvoyer faux
+     type : 458752
+  properties :
+   -
+     name : m_Chemin_Disque
+     identifier : 0x18f0be5c3228660e
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         // ============================================================================
+         // @brief
+         // Renvoie la lettre ou l’identifiant du disque du chemin complet associé à l’objet courant.
+         //
+         // @details
+         // Cette procédure publique extrait et retourne la partie "disque" du chemin complet 
+         // stocké dans le membre interne `:m_Chemin`.  
+         // 
+         // L’extraction est réalisée à l’aide de la fonction native `fExtraitChemin()` 
+         // avec le paramètre `fDisque`, permettant d’obtenir uniquement la lettre 
+         // de lecteur ou l’identifiant du volume sur lequel le fichier est localisé.  
+         // 
+         // Si le chemin est vide, invalide ou ne contient pas de disque identifiable, 
+         // la procédure retourne une chaîne vide (`""`).  
+         // En cas d’erreur lors de l’extraction ou de l’accès au chemin, 
+         // celle-ci est propagée via `ErreurPropage` afin de garantir la fiabilité 
+         // du système de gestion de chemins et la traçabilité des erreurs.
+         //
+         // @author
+         // Charly CanDo
+         //
+         // @date
+         // 2025-10-16
+         //
+         // @version
+         // 1.0
+         //
+         // @return
+         // - Une chaîne contenant la lettre ou l’identifiant du disque associé au fichier.  
+         // - Une chaîne vide (`""`) en cas d’erreur ou si le chemin ne contient pas de disque.
+         //
+         // @error Gestion des erreurs :
+         // - Chemin vide ou non initialisé.  
+         // - Erreur interne lors de l’extraction via `fExtraitChemin()`.  
+         // - Toute erreur rencontrée est propagée via `ErreurPropage`.  
+         //
+         // @note
+         // - Sous Windows, la valeur retournée correspond généralement à une lettre de lecteur 
+         //   suivie d’un deux-points (ex. : `C:`).  
+         // - Sous Linux, la valeur peut correspondre à un point de montage (ex. : `/mnt/data`).  
+         // - Cette procédure ne modifie pas le chemin complet stocké dans `:m_Chemin`.  
+         // - Compatible avec les chemins absolus et relatifs, selon la configuration de l’objet.  
+         //
+         // @license
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.  
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         procédure publique m_Chemin_Disque() : chaîne
+         // Extrait la partie disque depuis le chemin complet stocké dans :m_Chemin
+         	renvoyer fExtraitChemin(:m_Chemin, fDisque)
+         //
+         cas erreur:
+         	erreurpropage
+         	retour = ""
+        type : 1966080
+      -
+        code : |1-
+         // ============================================================================
+         // @brief
+         // Définit le disque du chemin complet associé à l’objet courant.
+         //
+         // @details
+         // Cette procédure publique met à jour la partie "disque" du chemin complet 
+         // stocké dans le membre interne `:m_Chemin`.  
+         // 
+         // Le chemin complet est reconstruit à partir des éléments suivants :  
+         // - `sDisque`             → nouvelle lettre ou identifiant du disque.  
+         // - `:m_Chemin_Répertoire` → répertoire actuel du fichier.  
+         // - `:m_Chemin_Fichier`    → nom du fichier.  
+         // - `:m_Chemin_Extension`  → extension du fichier (facultative).  
+         // 
+         // L’ensemble est concaténé avec le séparateur de fichiers (`fSep`) pour 
+         // assurer la compatibilité multiplateforme.  
+         // 
+         // Si une extension est définie, celle-ci est automatiquement ajoutée à la fin 
+         // du chemin.  
+         // 
+         // En cas d’erreur (valeur de disque invalide, concaténation incorrecte, ou 
+         // problème d’accès mémoire), celle-ci est propagée via `ErreurPropage` afin 
+         // de garantir la cohérence interne de l’objet fichier.
+         //
+         // @author
+         // Charly CanDo
+         //
+         // @date
+         // 2025-10-16
+         //
+         // @version
+         // 1.0
+         //
+         // @return
+         // Aucun retour.  
+         // La procédure agit directement sur le membre interne `:m_Chemin`.
+         //
+         // @error Gestion des erreurs :
+         // - Valeur de disque invalide ou au format incorrect.  
+         // - Erreur de manipulation de chaînes lors de la reconstruction du chemin.  
+         // - Toute erreur rencontrée est propagée via `ErreurPropage`.  
+         //
+         // @note
+         // - Le paramètre `sDisque` doit correspondre à un identifiant valide 
+         //   (par exemple `C:` sous Windows ou un point de montage sous Linux).  
+         // - L’extension du fichier est automatiquement ajoutée si le membre 
+         //   `:m_Chemin_Extension` contient une valeur non vide.  
+         // - Cette procédure ne crée pas le répertoire ni le fichier ; elle met 
+         //   uniquement à jour la représentation logique du chemin interne.  
+         // - L’utilisation du séparateur `fSep` garantit la compatibilité des chemins 
+         //   entre Windows et Linux.  
+         //
+         // @license
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.  
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         procédure m_Chemin_Disque(sDisque est une chaine)
+         // Reconstruit le chemin complet avec le disque spécifié
+         	:m_Chemin = sDisque + [fsep] + :m_Chemin_Répertoire + [fsep] + :m_Chemin_Fichier
+         // Ajoute l’extension si elle est définie
+         	si pas :m_Chemin_Extension ~= "" ALORS
+         		:m_Chemin += ["."] + :m_Chemin_Extension
+         	FIN
+         //
+         cas erreur:
+         	erreurpropage
+        type : 2031616
+     template_refs : []
+   -
+     name : m_Chemin_Extension
+     identifier : 0x18f0be8732290da8
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         // ============================================================================
+         // @brief
+         // Renvoie l’extension du fichier associé à l’objet courant.
+         //
+         // @details
+         // Cette procédure publique extrait et retourne l’extension du fichier 
+         // à partir du chemin complet contenu dans le membre `:m_Chemin`.  
+         // 
+         // L’extraction est effectuée à l’aide de la fonction native `fExtraitChemin()` 
+         // avec le paramètre `fExtension`, qui renvoie uniquement la partie 
+         // correspondant à l’extension du fichier, sans le point (`.`).  
+         // 
+         // Si le chemin est vide ou invalide, la fonction retourne une chaîne vide.  
+         // En cas d’erreur lors de la lecture ou de l’extraction, l’erreur est propagée 
+         // via `ErreurPropage`, garantissant la cohérence et la traçabilité des opérations.
+         //
+         // @author
+         // Charly CanDo
+         //
+         // @date
+         // 2025-10-16
+         //
+         // @version
+         // 1.0
+         //
+         // @return
+         // - Une chaîne contenant l’extension du fichier (sans point).  
+         // - Une chaîne vide (`""`) si aucune extension n’est présente ou en cas d’erreur.
+         //
+         // @error Gestion des erreurs :
+         // - Chemin vide ou non initialisé.  
+         // - Erreur interne lors de l’extraction via `fExtraitChemin()`.  
+         // - Toute erreur rencontrée est propagée via `ErreurPropage`.  
+         //
+         // @note
+         // - Cette procédure ne modifie pas le membre `:m_Chemin`.  
+         // - L’extension retournée ne contient jamais le caractère `.`.  
+         // - Si le fichier ne possède pas d’extension, une chaîne vide est renvoyée.  
+         // - Compatible avec les chemins relatifs et absolus.  
+         //
+         // @license
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.  
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         procédure publique m_Chemin_Extension() : chaîne
+         //
+         	RENVOYER fExtraitChemin(:m_Chemin, fExtension)
+         //
+         CAS ERREUR:
+         	ErreurPropage
+         	retour = ""
+        type : 1966080
+      -
+        code : |1-
+         procédure m_Chemin_Extension(sExtension est une chaine)
+         // Change l'extension du fichier présent sur le disque.
+         	fChangeExtension(:m_Chemin, sExtension)
+         // Construit le chemin complet sans extension
+         	:m_Chemin = :m_Chemin_Disque + [fSep] + :m_Chemin_Répertoire + [fSep] + :m_Chemin_Fichier
+         // Ajoute l’extension si elle est spécifiée
+         	SI PAS sExtension ~= "" ALORS
+         		:m_Chemin += ["."] + sExtension
+         	FIN
+         //
+         CAS ERREUR:
+         	ErreurPropage
+        type : 2031616
+     template_refs : []
+   -
+     name : m_Chemin_Fichier
+     identifier : 0x18f0be9a322a585d
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         // ============================================================================
+         // @brief
+         // Renvoie le nom du fichier contenu dans le chemin complet associé à l’objet courant.
+         //
+         // @details
+         // Cette procédure publique extrait et retourne la partie "nom de fichier" 
+         // du chemin complet stocké dans le membre `:m_Chemin`.  
+         // 
+         // L’extraction est réalisée à l’aide de la fonction native `fExtraitChemin()` 
+         // avec le paramètre `fFichier`, qui permet d’obtenir uniquement le nom du 
+         // fichier sans le répertoire ni l’extension.  
+         // 
+         // Si le chemin est vide, invalide ou non initialisé, la procédure retourne 
+         // une chaîne vide (`""`).  
+         // En cas d’erreur d’accès ou de lecture du chemin, l’erreur est propagée 
+         // via `ErreurPropage` pour préserver la traçabilité et la cohérence interne 
+         // du système de gestion des fichiers.
+         //
+         // @author
+         // Charly CanDo
+         //
+         // @date
+         // 2025-10-16
+         //
+         // @version
+         // 1.0
+         //
+         // @return
+         // - Une chaîne contenant le nom du fichier extrait du chemin complet.  
+         // - Une chaîne vide (`""`) si aucun fichier n’est défini ou en cas d’erreur.
+         //
+         // @error Gestion des erreurs :
+         // - Chemin vide ou non initialisé.  
+         // - Erreur interne lors de l’extraction via `fExtraitChemin()`.  
+         // - Toute erreur rencontrée est propagée via `ErreurPropage`.  
+         //
+         // @note
+         // - Cette procédure ne modifie pas le membre `:m_Chemin`.  
+         // - Le nom de fichier retourné ne comprend pas l’extension.  
+         // - L’extraction est indépendante du type de chemin (relatif ou absolu).  
+         // - Si l’extension est nécessaire, il convient d’utiliser `m_Chemin_Extension()`.  
+         //
+         // @license
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.  
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         procédure publique m_Chemin_Fichier() : chaîne
+         //
+         	RETOUR = ""
+         // Extrait le nom du fichier depuis le chemin complet enregistré dans :m_Chemin
+         	RENVOYER fExtraitChemin(:m_Chemin, fFichier)
+         //
+         CAS ERREUR:
+         	ErreurPropage
+        type : 1966080
+      -
+        code : |1-
+         // ============================================================================
+         // @brief
+         // Définit le nom de fichier dans le chemin complet associé à l’objet courant.
+         //
+         // @details
+         // Cette procédure publique met à jour le membre `:m_Chemin` en remplaçant 
+         // uniquement la partie "nom de fichier" par celle fournie en paramètre (`sFichier`).  
+         // 
+         // Le nouveau chemin est reconstruit dynamiquement à partir des éléments suivants :  
+         // - `:m_Chemin_Disque`     → la lettre ou l’identifiant du disque.  
+         // - `:m_Chemin_Répertoire` → le répertoire ou sous-répertoire actuel.  
+         // - `sFichier`             → le nouveau nom de fichier.  
+         // - `:m_Chemin_Extension`  → l’extension éventuelle du fichier.  
+         // 
+         // Les parties du chemin sont concaténées à l’aide du séparateur de fichiers 
+         // (`fSep`), en respectant la syntaxe propre au système de fichiers.  
+         // 
+         // Si une extension est définie, elle est automatiquement ajoutée au nom de fichier.  
+         // En cas d’erreur (valeur de paramètre invalide, concaténation incorrecte ou 
+         // erreur interne), celle-ci est propagée via `ErreurPropage`.
+         //
+         // @author
+         // Charly CanDo
+         //
+         // @date
+         // 2025-10-16
+         //
+         // @version
+         // 1.0
+         //
+         // @return
+         // Aucun retour.  
+         // La procédure met à jour directement la valeur du membre interne `:m_Chemin`.
+         //
+         // @error Gestion des erreurs :
+         // - Fichier ou répertoire invalide.  
+         // - Erreur de manipulation de chaîne lors de la construction du chemin.  
+         // - Toute erreur rencontrée est propagée via `ErreurPropage`.  
+         //
+         // @note
+         // - Le paramètre `sFichier` ne doit pas inclure d’extension (celle-ci est 
+         //   ajoutée automatiquement si `:m_Chemin_Extension` est définie).  
+         // - La procédure ne crée pas le fichier sur le disque ; elle met uniquement 
+         //   à jour le chemin logique interne.  
+         // - Le séparateur de répertoires utilisé est défini par la constante `fSep`, 
+         //   assurant la compatibilité entre environnements Windows et Linux.  
+         //
+         // @license
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.  
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         procédure m_Chemin_Fichier(sFichier est une chaine)
+         // Construit le chemin complet avec le fichier spécifié
+         	:m_Chemin = :m_Chemin_Disque + [fSep] + :m_Chemin_Répertoire + [fSep] + sFichier
+         // Ajoute l’extension si elle est définie
+         	SI PAS :m_Chemin_Extension ~= "" ALORS
+         		:m_Chemin += ["."] + :m_Chemin_Extension
+         	FIN
+         //
+         CAS ERREUR:
+         	ErreurPropage
+        type : 2031616
+     template_refs : []
+   -
+     name : m_Chemin_Répertoire
+     identifier : 0x18f0bea5322b83a3
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         // ============================================================================
+         // @brief
+         // Renvoie le répertoire du chemin complet du fichier associé à l’objet courant.
+         //
+         // @details
+         // Cette procédure publique extrait et retourne la partie "répertoire" du chemin 
+         // complet stocké dans le membre `:m_Chemin`.  
+         // 
+         // L’extraction est réalisée à l’aide de la fonction native `fExtraitChemin()` 
+         // de WinDev, avec le paramètre `fRépertoire`, qui permet d’obtenir uniquement 
+         // le chemin du répertoire sans inclure le nom du fichier ni son extension.  
+         // 
+         // Si le chemin est vide, invalide ou non initialisé, la fonction retourne 
+         // une chaîne vide.  
+         // En cas d’erreur (lecture, conversion ou autre anomalie), celle-ci est 
+         // propagée via `ErreurPropage` pour garantir la traçabilité interne 
+         // et la stabilité du système.
+         //
+         // @autor
+         // Charly CanDo
+         //
+         // @date
+         // 2025-10-16
+         //
+         // @version
+         // 1.0
+         //
+         // @return
+         // - Une chaîne contenant le répertoire extrait du chemin complet du fichier.  
+         // - Une chaîne vide (`""`) si le chemin n’est pas défini ou en cas d’erreur.
+         //
+         // @error Gestion des erreurs :
+         // - Chemin vide ou invalide.  
+         // - Erreur interne lors de l’extraction avec `fExtraitChemin()`.  
+         // - Toute erreur rencontrée est propagée via `ErreurPropage`.  
+         //
+         // @note
+         // - Cette procédure ne modifie pas le membre `:m_Chemin`.  
+         // - Le résultat retourné ne contient pas de séparateur final (`\` ou `/`).  
+         // - L’extraction est indépendante du type de chemin (absolu ou relatif).  
+         //
+         // @license
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.  
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         procédure publique m_Chemin_Répertoire() : chaîne
+         // Extrait le répertoire du chemin complet stocké dans :m_Chemin
+         	RENVOYER fExtraitChemin(:m_Chemin, fRépertoire)
+         //
+         CAS ERREUR:
+         	ErreurPropage
+         	retour = ""
+        type : 1966080
+      -
+        code : |1-
+         // ============================================================================
+         // @brief
+         // Définit le répertoire du chemin complet du fichier associé à l’objet courant.
+         //
+         // @details
+         // Cette procédure publique construit le chemin complet du fichier en remplaçant 
+         // la partie répertoire actuelle par celle passée en paramètre (`sRépertoire`).  
+         // 
+         // Le nouveau chemin est reconstruit dynamiquement à partir des membres internes :  
+         // - `:m_Chemin_Disque` : lettre ou identifiant du disque.  
+         // - `sRépertoire`      : répertoire ou sous-répertoire spécifié.  
+         // - `:m_Chemin_Fichier`: nom du fichier.  
+         // - `:m_Chemin_Extension` : extension du fichier (facultative).  
+         // 
+         // L’ensemble est concaténé avec le séparateur de fichiers (`fSep`) 
+         // propre au système d’exploitation.  
+         // 
+         // En cas d’erreur lors de la construction du chemin (valeur invalide, 
+         // absence d’un membre requis, ou erreur interne), l’erreur est propagée 
+         // via `ErreurPropage` afin d’assurer la cohérence du chemin final.
+         //
+         // @author
+         // Charly CanDo
+         //
+         // @date
+         // 2025-10-16
+         //
+         // @version
+         // 1.0
+         //
+         // @return
+         // Aucun retour.  
+         // La procédure agit directement sur le membre `:m_Chemin`.
+         //
+         // @error Gestion des erreurs :
+         // - Erreur de concaténation ou de manipulation de chaîne.  
+         // - Répertoire non valide ou contenant des caractères interdits.  
+         // - Toute erreur rencontrée est propagée via `ErreurPropage`.  
+         //
+         // @note
+         // - Le paramètre `sRépertoire` doit être passé sans séparateur final, 
+         //   celui-ci étant automatiquement ajouté.  
+         // - Si une extension est définie dans `:m_Chemin_Extension`, elle est 
+         //   automatiquement concaténée au nom du fichier.  
+         // - Cette procédure ne crée pas le répertoire sur le disque ; elle met 
+         //   uniquement à jour le chemin logique interne de l’objet.  
+         //
+         // @license
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.  
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         procédure m_Chemin_Répertoire(sRépertoire est une chaine)
+         // Construit le nouveau chemin à partir du disque, du répertoire et du fichier
+         	:m_Chemin = :m_Chemin_Disque + [fSep] + sRépertoire + [fSep] + :m_Chemin_Fichier
+         // Ajoute l’extension si elle est définie
+         	SI PAS :m_Chemin_Extension ~= "" ALORS
+         		:m_Chemin += ["."] + :m_Chemin_Extension
+         	FIN
+         //
+         CAS ERREUR:
+         	ErreurPropage
+        type : 2031616
+     template_refs : []
+   -
+     name : m_DateHeure_Accès
+     identifier : 0x18f0c0603233463b
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         // ============================================================================
+         // @brief
+         // Renvoie la date et l’heure du dernier accès au fichier associé à l’objet courant.
+         //
+         // @details
+         // Cette procédure publique retourne la date et l’heure du dernier accès 
+         // au fichier référencé par le membre `:m_Chemin`.  
+         // 
+         // La valeur est obtenue via la fonction native `fDateHeure()` de WinDev 
+         // en utilisant le mode `fAccès`, qui interroge le système de fichiers 
+         // pour récupérer l’horodatage correspondant à la dernière lecture du fichier.  
+         // 
+         // Cette date correspond à la dernière fois où le fichier a été ouvert 
+         // pour consultation, sans forcément avoir été modifié.  
+         // 
+         // En cas d’erreur (fichier inexistant, accès refusé ou métadonnée non disponible), 
+         // l’erreur est propagée via `ErreurPropage`.  
+         // Si une anomalie est détectée, la fonction renvoie la constante 
+         // `WLR_DATEHEURE_BORNE_BASE` afin de garantir la stabilité de l’exécution.
+         //
+         // @author
+         // Charly CanDo
+         //
+         // @date
+         // 2025-10-16
+         //
+         // @version
+         // 1.0
+         //
+         // @return
+         // - Une valeur de type `DateHeure` correspondant à la date et l’heure 
+         //   du dernier accès au fichier.  
+         // - `WLR_DATEHEURE_BORNE_BASE` en cas d’erreur.
+         //
+         // @error Gestion des erreurs :
+         // - Fichier inexistant ou non accessible.  
+         // - Lecture impossible des métadonnées du système de fichiers.  
+         // - Toute erreur rencontrée est propagée via `ErreurPropage`.  
+         // - En cas d’erreur, la fonction retourne la constante `WLR_DATEHEURE_BORNE_BASE`.  
+         //
+         // @note
+         // - Le mode `fAccès` renvoie la date du dernier accès (lecture) du fichier 
+         //   sans affecter la date de création ni celle de modification.  
+         // - Certains systèmes peuvent désactiver la mise à jour automatique 
+         //   de cette information pour des raisons de performance.  
+         // - La constante `WLR_DATEHEURE_BORNE_BASE` représente la valeur minimale 
+         //   reconnue dans le système de gestion interne WLRapti.  
+         //
+         // @license
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.  
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         procédure publique m_DateHeure_Accès() : dateheure
+         //
+         	renvoyer fDateHeure(:m_Chemin, "", fAccès)
+         //
+         CAS ERREUR:
+         	ErreurPropage
+         	RENVOYER WLR_DateHeure_.WLR_DATEHEURE_BORNE_BASE
+        type : 1966080
+      -
+        code : |1-
+         // ============================================================================
+         // @brief
+         // Modifie la date et l’heure du dernier accès au fichier associé à l’objet courant.
+         //
+         // @details
+         // Cette procédure définit la date et l’heure du dernier accès au fichier 
+         // référencé par le membre `:m_Chemin`, en utilisant la fonction native 
+         // `fDateHeure()` avec le mode `fAccès`.  
+         // 
+         // Le paramètre `dhDateheure` correspond à la nouvelle valeur de date et heure 
+         // qui sera appliquée aux métadonnées du fichier.  
+         // 
+         // Cette opération permet de mettre à jour le champ "dernier accès" 
+         // d’un fichier pour des besoins de synchronisation, de journalisation 
+         // ou de simulation de comportements d’accès.  
+         // 
+         // En cas d’erreur (fichier inexistant, verrouillé, ou non accessible), 
+         // celle-ci est propagée via `ErreurPropage`, garantissant la traçabilité 
+         // des anomalies dans le système de gestion de fichiers.
+         //
+         // @author
+         // Charly CanDo
+         //
+         // @date
+         // 2025-10-16
+         //
+         // @version
+         // 1.0
+         //
+         // @return
+         // Aucun retour.  
+         // La procédure agit directement sur les métadonnées du système de fichiers.
+         //
+         // @error Gestion des erreurs :
+         // - Fichier non trouvé ou non accessible.  
+         // - Erreur d’écriture sur les métadonnées de dernière lecture.  
+         // - Toute erreur rencontrée est propagée via `ErreurPropage`.  
+         //
+         // @note
+         // - Le paramètre `dhDateheure` doit être de type `DateHeure` et valide 
+         //   dans la plage supportée (01/01/0001 à 31/12/9999).  
+         // - Le mode `fAccès` agit uniquement sur la date de dernier accès au fichier 
+         //   sans modifier la date de création ni celle de modification.  
+         // - Certains systèmes de fichiers peuvent ne pas mettre à jour cette information 
+         //   en temps réel pour des raisons de performance.  
+         //
+         // @license
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.  
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         procédure m_DateHeure_Accès(dhDateheure est une dateheure)
+         //
+         	fDateHeure(:m_Chemin, dhDateheure, fAccès)
+         //
+         CAS ERREUR:
+         	ErreurPropage
+        type : 2031616
+     template_refs : []
+   -
+     name : m_DateHeure_Création
+     identifier : 0x18f0c07032348670
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         // ============================================================================
+         // @brief
+         // Renvoie la date et l’heure de création du fichier associé à l’objet courant.
+         //
+         // @details
+         // Cette procédure publique retourne la date et l’heure de création du fichier 
+         // référencé par le membre `:m_Chemin`.  
+         // 
+         // Elle utilise la fonction native `fDateHeure()` de WinDev avec le mode 
+         // `fCréation` afin d’interroger le système de fichiers pour obtenir 
+         // l’horodatage d’origine du fichier.  
+         // 
+         // Cette information correspond à la date à laquelle le fichier a été créé 
+         // sur le disque, quelle que soit la date de dernière modification ou d’accès.  
+         // 
+         // En cas d’erreur (fichier inexistant, accès refusé, métadonnée non disponible, etc.), 
+         // l’erreur est propagée via `ErreurPropage` et la fonction retourne une valeur 
+         // par défaut (`WLR_DATEHEURE_BORNE_BASE`) pour préserver la stabilité du traitement.
+         //
+         // @author
+         // Charly CanDo
+         //
+         // @date
+         // 2025-10-16
+         //
+         // @version
+         // 1.0
+         //
+         // @return
+         // - Une valeur de type `DateHeure` correspondant à la date et l’heure de création du fichier.  
+         // - `WLR_DATEHEURE_BORNE_BASE` en cas d’erreur.
+         //
+         // @error Gestion des erreurs :
+         // - Fichier introuvable, non lisible ou inaccessible.  
+         // - Lecture impossible des métadonnées système.  
+         // - Toute erreur rencontrée est propagée via `ErreurPropage`.  
+         // - En cas d’erreur, la fonction retourne la constante `WLR_DATEHEURE_BORNE_BASE`.  
+         //
+         // @note
+         // - Le mode `fCréation` renvoie l’horodatage d’origine du fichier, enregistré 
+         //   par le système lors de sa première création.  
+         // - Cette procédure ne modifie pas les métadonnées ; elle effectue une lecture seule.  
+         // - La constante `WLR_DATEHEURE_BORNE_BASE` représente la valeur minimale de date 
+         //   reconnue par le système interne WLRapti.  
+         //
+         // @license
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.  
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         procédure publique m_DateHeure_Création() : DateHeure
+         //
+         	RENVOYER fDateHeure(:m_Chemin, "", fCréation)
+         //
+         CAS ERREUR:
+         	ErreurPropage
+         	RENVOYER WLR_DateHeure_.WLR_DATEHEURE_BORNE_BASE
+        type : 1966080
+      -
+        code : |1-
+         // ============================================================================
+         // @brief
+         // Modifie la date et l’heure de création du fichier associé à l’objet courant.
+         //
+         // @details
+         // Cette procédure définit la date et l’heure de création du fichier pointé 
+         // par le membre `:m_Chemin`, en utilisant la fonction native `fDateHeure()` 
+         // avec le mode `fCréation`.  
+         // 
+         // Le paramètre `dhDateheure` spécifie la nouvelle valeur à affecter aux 
+         // métadonnées du fichier.  
+         // 
+         // Cette opération agit directement sur les informations de création du 
+         // fichier dans le système de fichiers (NTFS ou équivalent).  
+         // 
+         // En cas d’erreur (fichier inexistant, verrouillage, droits insuffisants, etc.), 
+         // celle-ci est propagée via `ErreurPropage` afin d’assurer la cohérence du 
+         // traitement et la traçabilité des anomalies.
+         //
+         // @author
+         // Charly CanDo
+         //
+         // @date
+         // 2025-10-16
+         //
+         // @version
+         // 1.0
+         //
+         // @return
+         // Aucun retour.  
+         // La procédure modifie directement la date et l’heure de création du fichier.
+         //
+         // @error Gestion des erreurs :
+         // - Fichier non trouvé ou non accessible.  
+         // - Erreur d’écriture dans les métadonnées du système de fichiers.  
+         // - Toute erreur rencontrée est propagée via `ErreurPropage`.  
+         //
+         // @note
+         // - Le paramètre `dhDateheure` doit être de type `DateHeure` et correspondre 
+         //   à une valeur valide comprise entre le 01/01/0001 à 00h00 et le 31/12/9999 à 23h59.  
+         // - Le mode `fCréation` agit uniquement sur la date de création du fichier, 
+         //   sans affecter les dates de modification ou d’accès.  
+         // - Cette opération peut échouer si le fichier est en lecture seule ou 
+         //   si les droits NTFS ne permettent pas la modification des métadonnées.  
+         //
+         // @license
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.  
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         procédure m_DateHeure_Création(dhDateheure est une dateheure)
+         //
+         	fDateHeure(:m_Chemin, dhDateheure, fCréation)
+         //
+         CAS ERREUR:
+         	ErreurPropage
+        type : 2031616
+     template_refs : []
+   -
+     name : m_DateHeure_Modification
+     identifier : 0x18f0c0803235c30c
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         // ============================================================================
+         // @brief
+         // Renvoie la date et l’heure de dernière modification du fichier associé à l’objet courant.
+         //
+         // @details
+         // Cette procédure publique retourne la date et l’heure de la dernière modification 
+         // du fichier référencé par le membre `:m_Chemin`.  
+         // 
+         // La valeur est obtenue à l’aide de la fonction native `fDateHeure()` de WinDev, 
+         // avec le mode `fModification`, qui interroge le système de fichiers pour 
+         // récupérer l’horodatage réel du fichier.  
+         // 
+         // Cette date correspond à la dernière opération d’écriture ou de modification 
+         // effectuée sur le fichier, telle qu’enregistrée par le système d’exploitation.  
+         // 
+         // En cas d’erreur (fichier inexistant, accès refusé, ou métadonnée inaccessible), 
+         // l’erreur est propagée via `ErreurPropage`, et la fonction retourne une valeur 
+         // par défaut (`WLR_DATEHEURE_BORNE_BASE`) pour garantir la stabilité du programme.
+         //
+         // @author
+         // Charly CanDo
+         //
+         // @date
+         // 2025-10-16
+         //
+         // @version
+         // 1.0
+         //
+         // @return
+         // - Une valeur de type `DateHeure` représentant la date et l’heure de dernière modification du fichier.  
+         // - `WLR_DATEHEURE_BORNE_BASE` en cas d’erreur.
+         //
+         // @error Gestion des erreurs :
+         // - Fichier inexistant ou non accessible.  
+         // - Lecture impossible des métadonnées système.  
+         // - Toute erreur rencontrée est propagée via `ErreurPropage`.  
+         // - En cas d’erreur, la fonction retourne la constante `WLR_DATEHEURE_BORNE_BASE`.  
+         //
+         // @note
+         // - Le mode `fModification` interroge la date réelle de dernière écriture sur le disque.  
+         // - Cette procédure ne modifie pas les métadonnées du fichier.  
+         // - La constante `WLR_DATEHEURE_BORNE_BASE` correspond à la valeur minimale 
+         //   autorisée pour les dates/heure dans le système de gestion interne WLRapti.  
+         //
+         // @license
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.  
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         procédure publique m_DateHeure_Modification() : DateHeure
+         //
+         	RENVOYER fDateHeure(:m_Chemin, "", fModification)
+         //
+         CAS ERREUR:
+         	ErreurPropage
+         	renvoyer wlr_dateheure_.WLR_DATEHEURE_BORNE_BASE
+        type : 1966080
+      -
+        code : |1-
+         // ============================================================================
+         // @brief
+         // Modifie la date et l’heure de dernière modification du fichier associé à l’objet courant.
+         //
+         // @details
+         // Cette procédure assigne une nouvelle date et heure de modification au fichier 
+         // référencé par le membre `:m_Chemin`.  
+         // 
+         // La mise à jour est effectuée via la fonction native `fDateHeure()` de WinDev, 
+         // en spécifiant le mode `fModification`, qui correspond à la date/heure de 
+         // dernière modification physique du fichier sur le disque.  
+         // 
+         // Cette opération permet notamment de synchroniser des fichiers avec une 
+         // horodatation précise ou d’ajuster manuellement leur date de modification.  
+         // 
+         // En cas d’erreur (fichier inexistant, verrouillé, ou accès refusé), 
+         // celle-ci est propagée via `ErreurPropage` afin d’assurer la cohérence 
+         // du système de gestion de fichiers.
+         //
+         // @author
+         // Charly CanDo
+         //
+         // @date
+         // 2025-10-16
+         //
+         // @version
+         // 1.0
+         //
+         // @return
+         // Aucun retour.  
+         // La procédure agit directement sur les métadonnées du fichier.
+         //
+         // @error Gestion des erreurs :
+         // - Fichier introuvable ou non accessible.  
+         // - Erreur d’écriture dans les métadonnées du système de fichiers.  
+         // - Toute erreur rencontrée est propagée via `ErreurPropage`.  
+         //
+         // @note
+         // - Le paramètre `dhDateheure` doit être de type `DateHeure` et contenir une 
+         //   valeur valide dans la plage supportée par WinDev (01/01/0001 → 31/12/9999).  
+         // - Le mode `fModification` affecte uniquement la date de dernière modification, 
+         //   sans altérer la date de création ni d’accès.  
+         // - L’opération peut échouer sur des fichiers en lecture seule ou protégés 
+         //   par des permissions système.  
+         //
+         // @license
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.  
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         procédure m_DateHeure_Modification(dhDateheure est une dateheure)
+         //
+         	fDateHeure(:m_Chemin, dhDateheure, fModification)
+         //
+         CAS ERREUR:
+         	ErreurPropage
+        type : 2031616
+     template_refs : []
+   -
+     name : m_Chemin
+     identifier : 0x18f0c3a73236146d
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         // ============================================================================
+         // @brief
+         // Renvoie le chemin complet du fichier associé à l’objet courant.
+         //
+         // @details
+         // Cette procédure publique retourne la valeur actuelle du membre interne 
+         // `:mp_Chemin`, représentant le chemin complet du fichier.  
+         // 
+         // Ce membre contient le chemin défini préalablement via la procédure 
+         // `m_Chemin(sChemin)` et peut inclure un chemin absolu ou relatif selon 
+         // la logique de l’application.  
+         // 
+         // En cas d’erreur d’accès à la propriété interne ou de corruption de 
+         // l’objet, l’erreur est propagée via `ErreurPropage`.  
+         // Si une erreur est détectée, la fonction retourne une chaîne vide (`""`) 
+         // pour garantir la stabilité de l’exécution.
+         //
+         // @author
+         // Charly CanDo
+         //
+         // @date
+         // 2025-10-16
+         //
+         // @version
+         // 1.0
+         //
+         // @return
+         // - Une chaîne contenant le chemin complet du fichier associé à l’objet.  
+         // - Une chaîne vide (`""`) en cas d’erreur.
+         //
+         // @error Gestion des erreurs :
+         // - Erreur d’accès au membre interne `:mp_Chemin`.  
+         // - Toute erreur survenue est propagée via `ErreurPropage`.  
+         // - En cas d’erreur, la fonction retourne une chaîne vide.  
+         //
+         // @note
+         // - Cette procédure est un accesseur en lecture du membre `:mp_Chemin`.  
+         // - Le chemin retourné peut être relatif ou absolu selon l’utilisation 
+         //   de la procédure d’affectation `m_Chemin(sChemin)`.  
+         // - Aucun contrôle de validité n’est effectué sur le contenu retourné.  
+         //
+         // @license
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.  
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         procédure publique m_Chemin() : chaîne
+         //
+         	renvoyer :mp_Chemin
+         //
+         cas erreur:
+         	erreurpropage
+         	renvoyer ""
+        type : 1966080
+      -
+        code : |1-
+         // ============================================================================
+         // @brief
+         // Définit le chemin complet du fichier associé à l’objet courant.
+         //
+         // @details
+         // Cette procédure publique assigne au membre `:mp_Chemin` le chemin complet 
+         // passé en paramètre (`sChemin`).  
+         // 
+         // Avant l’affectation, une vérification est effectuée afin de s’assurer 
+         // que la longueur du chemin ne dépasse pas la limite maximale autorisée 
+         // par le système de fichiers Windows, soit **260 caractères**.  
+         // 
+         // Si cette limite est dépassée, une erreur est déclenchée via `ErreurDéclenche` 
+         // et la procédure se termine sans modification du chemin.  
+         // 
+         // En cas d’erreur inattendue (lecture, conversion ou autre), l’erreur est 
+         // propagée via `ErreurPropage` pour assurer la traçabilité des anomalies 
+         // et maintenir la cohérence de l’objet fichier.
+         //
+         // @author
+         // Charly CanDo
+         //
+         // @date
+         // 2025-10-16
+         //
+         // @version
+         // 1.0
+         //
+         // @return
+         // Aucun retour.  
+         // La procédure affecte directement la valeur du chemin au membre interne `:mp_Chemin`.
+         //
+         // @error Gestion des erreurs :
+         // - Chemin supérieur à 260 caractères → `ErreurDéclenche(1, ...)`.  
+         // - Toute autre erreur rencontrée est propagée via `ErreurPropage`.  
+         //
+         // @note
+         // - La limite de 260 caractères est imposée par l’API Win32 pour les chemins 
+         //   non qualifiés.  
+         // - L’utilisation d’un préfixe `\\?\` peut lever cette limite sur certaines 
+         //   versions de Windows, mais n’est pas implémentée ici pour des raisons 
+         //   de compatibilité.  
+         // - Cette procédure ne crée pas le fichier ni le répertoire associé ; 
+         //   elle définit uniquement le chemin de référence interne.  
+         //
+         // @license
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.  
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         procédure publique m_Chemin(sChemin est chaîne)
+         //
+         	SI Taille(sChemin) > 260 ALORS
+         		ErreurDéclenche(1, "Le chemin complet '[%sChemin%]' dépasse la limite autorisée de 260 caractères.")
+         		RETOUR
+         	FIN
+         //
+         	:mp_Chemin = sChemin
+         //
+         cas erreur:
+         	erreurpropage
+        type : 2031616
+     template_refs : []
+   -
+     name : m_Format
+     identifier : 0x18f0cded649634c4
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         // ============================================================================
+         // @brief
+         // Détermine et retourne le format d'encodage d’un fichier texte (ANSI, 
+         // UTF-8, UTF-8 BOM, UTF-16, UTF-32).
+         //
+         // @details
+         // Cette procédure lit le début du fichier afin d’identifier la présence d’un BOM 
+         // (Byte Order Mark) permettant de déterminer rapidement le format d’encodage 
+         // (UTF-8, UTF-16 ou UTF-32).  
+         // 
+         // Si aucun BOM n’est détecté, elle analyse le contenu du fichier par blocs 
+         // successifs (jusqu’à 64 Kio) pour distinguer un fichier UTF-8 sans BOM d’un 
+         // fichier en ANSI classique, en vérifiant la validité des 
+         // séquences multi-octets.  
+         // 
+         // En cas d’erreur d’accès ou de lecture du fichier, la procédure propage l’erreur 
+         // via `ErreurPropage`. Si une erreur survient avant détection, le format retourné 
+         // sera `WLR_Fichier_Format_Inconnue`.
+         //
+         // @author
+         // Charly CanDo
+         //
+         // @date
+         // 2025-10-16
+         //
+         // @version
+         // 1.1
+         //
+         // @return
+         // - Une valeur de l’énumération `eWLR_Fichier_Format` correspondant au format 
+         //   détecté :  
+         //     • `WLR_Fichier_Format_UTF_8_BOM`  
+         //     • `WLR_Fichier_Format_UTF_8`  
+         //     • `WLR_Fichier_Format_UTF_16_LE`  
+         //     • `WLR_Fichier_Format_UTF_16_BE`  
+         //     • `WLR_Fichier_Format_UTF_32_LE`  
+         //     • `WLR_Fichier_Format_UTF_32_BE`  
+         //     • `WLR_Fichier_Format_ANSI`  
+         //     • `WLR_Fichier_Format_Inconnue` si non détecté ou vide.
+         //
+         // @error Gestion des erreurs :
+         // - En cas d’échec de lecture (fichier inaccessible, vide ou corrompu).  
+         // - En cas d’erreur interne dans la détection des séquences UTF-8.  
+         // - Toutes les erreurs sont propagées via `ErreurPropage`.
+         //
+         // @example
+         // // Exemple d’utilisation pour déterminer le format d’un fichier texte
+         //	 	MonFichier est un WLR_Fichier("C:\Temp\test.txt")
+         // 		Trace(MonFichier:m_Format..Nom)
+         //
+         // @note
+         // - La procédure lit le fichier par blocs de 64 Kio afin de minimiser la 
+         //   consommation mémoire lors du parcours.  
+         // - En cas d’erreur, le format par défaut retourné reste `WLR_Fichier_Format_Inconnue`.  
+         // - L’analyse se base sur la détection de séquences UTF-8 valides (plages C2–F4 et 80–BF).  
+         //
+         // @license
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.  
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         procédure publique m_Format() : eWLR_Fichier_Format
+         // Par défaut retourne un format de fichier inconnue si le fichier est vide et sans BOM
+         	:mp_Format = WLR_Fichier_Format_Inconnue
+         // Lecture du début du fichier pour détection du BOM (3 premiers octets)
+         	bufBuffer est un buffer = fChargeBuffer(:m_Chemin, 0, 3)
+         // Conversion du buffer en chaîne hexadécimale pour interprétation du BOM
+         	selon BufferVersHexa(bufBuffer)
+         
+         	// Fichier UTF-8 avec BOM
+         		CAS [= WLR_Fichier_Format_Indicateur_UTF_8_BOM
+         			:mp_Format = WLR_Fichier_Format_UTF_8_BOM
+         	// Fichier UTF-16 Big Endian
+         		CAS [= WLR_Fichier_Format_Indicateur_UTF_16_BE
+         			:mp_Format = WLR_Fichier_Format_UTF_16_BE
+         	// Fichier UTF-16 Little Endian
+         		cas [= WLR_Fichier_Format_Indicateur_UTF_16_LE
+         			:mp_Format = WLR_Fichier_Format_UTF_16_LE
+         	// Fichier UTF-32 Big Endian
+         		CAS [= WLR_Fichier_Format_Indicateur_UTF_32_BE
+         			:mp_Format = WLR_Fichier_Format_UTF_32_BE
+         	// Fichier UTF-32 Little Endian
+         		cas [= WLR_Fichier_Format_Indicateur_UTF_32_LE
+         			:mp_Format = WLR_Fichier_Format_UTF_32_LE
+         			
+         	//  Si aucun BOM n’est détecté, on analyse le contenu du fichier (UTF-8 sans BOM ou ANSI)
+         		AUTRE CAS
+         		// Détermination de la taille du fichier
+         			nFichier_Taille est un entier = ftaille(:m_Chemin)
+         		// Vérifie que le fichier n’est pas vide
+         			si nFichier_Taille <> 0 ALORS
+         			// Taille maximale du bloc à lire
+         				nTaille_Bloc_MAX est un entier = 65536 // (64 Kio)
+         			// Position actuelle de lecture dans le fichier
+         				nFichier_Position est un entier
+         			// Parcours du fichier par blocs
+         				tantque nFichier_Position < nFichier_Taille
+         				// Initialisation de la taille du bloc à lire
+         					nTaille_Bloc est un  entier = nTaille_Bloc_MAX
+         				// Ajuste la taille du bloc si on arrive en fin de fichier
+         					si nFichier_Position + nTaille_Bloc > nFichier_Taille ALORS
+         						nTaille_Bloc = nFichier_Taille - nFichier_Position
+         					FIN
+         				// Lecture du bloc et conversion en tableau d’octets hexadécimaux
+         					tabBufferVersHexas est un tableau de chaine
+         					ChaîneVersTableau(Remplace(BufferVersHexa(fChargeBuffer(:m_Chemin, nFichier_Position, nTaille_Bloc)), RC, " "), tabBufferVersHexas, " ")
+         				// Parcours des octets pour détecter la présence de caractères non ASCII
+         					POUR TOUT sHexa, nHexa_Position de tabBufferVersHexas
+         					// Conversion de l’octet hexadécimal en entier
+         						nHexaVersEntier est un entier = HexaVersEntier(sHexa)
+         					// Si l’octet est inférieur à 0x80, il s’agit d’un caractère ASCII standard
+         						si nHexaVersEntier < HexaVersEntier("80") ALORS
+         						// Les octets sont conformes ANSI
+         							:mp_Format = WLR_Fichier_Format_ANSI
+         							continue
+         					// Sinon, on détecte un caractère multi-octets potentiel
+         						sinon
+         						// Initialisation du compteur d’octets restant à lire
+         							nBytesRestant est un entier
+         						//
+         							<bloc Recherche de début de séquence UTF-8>
+         							//
+         								SI nHexaVersEntier >= HexaVersEntier("C2") _AND_ nHexaVersEntier <= HexaVersEntier("DF") ALORS
+         								// L’octet indique un début de séquence UTF-8 à 2 octets
+         									nBytesRestant = 1
+         								SINON SI nHexaVersEntier >= HexaVersEntier("E0") _AND_ nHexaVersEntier <= HexaVersEntier("EF") ALORS
+         								// L’octet indique un début de séquence UTF-8 à 3 octets	
+         									nBytesRestant = 2							
+         								SINON SI nHexaVersEntier >= HexaVersEntier("F0") _AND_ nHexaVersEntier <= HexaVersEntier("F4") ALORS
+         								// L’octet indique un début de séquence UTF-8 à 4 octets
+         									nBytesRestant = 3
+         								FIN
+         							<FIN>
+         						//
+         							<bloc Vérification des octets suivants de la séquence UTF-8>
+         							//									
+         								POUR nBytesRestant_Compteur = 1 _to_ nBytesRestant 
+         								// Vérifie que l’on ne dépasse pas la taille du tableau d’octets
+         									SI (nBytesRestant_Compteur + nHexa_Position > TableauOccurrence(tabBufferVersHexas)) ALORS sortir
+         								// Récupération de l’octet suivant dans la séquence, en entier
+         									nCaractSuivantVersEntier est un entier = HexaVersEntier(tabBufferVersHexas[nBytesRestant_Compteur + nHexa_Position])
+         								// Si l’octet suivant n’est pas dans la plage valide (80–BF), alors c’est du ANSI							
+         									SI nCaractSuivantVersEntier < HexaVersEntier("80") _OU_ nCaractSuivantVersEntier > HexaVersEntier("BF") ALORS									
+         									// Les octets sont conformes ANSI
+         										:mp_Format = WLR_Fichier_Format_ANSI
+         										sortir(2)
+         									SINON
+         									// Les octets sont conformes UTF-8
+         										:mp_Format = WLR_Fichier_Format_UTF_8
+         										SORTIR(2)
+         									FIN
+         								FIN							
+         							<FIN>
+         						FIN
+         					FIN
+         				//
+         				continue:
+         				// Passage au bloc suivant
+         					nFichier_Position += nTaille_Bloc
+         				FIN
+         			FIN
+         	FIN
+         // Retour du format déterminé
+         	renvoyer :mp_Format
+         //
+         cas erreur:
+         	erreurpropage
+         // En cas d’erreur, retourne un format indéterminé
+         	:mp_Format = WLR_Fichier_Format_Inconnue
+         	renvoyer :mp_Format
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_Attribut_R
+     identifier : 0x18f125b98eb32b1b
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         // ============================================================================
+         // @brief
+         // Indique si le fichier est défini comme "lecture seule".
+         //
+         // @details
+         // Cette procédure publique vérifie si le fichier associé à l’objet courant 
+         // possède l’attribut `R`, indiquant qu’il est en lecture seule.  
+         // 
+         // L’attribut `R` empêche toute modification, suppression ou renommage du fichier 
+         // sans suppression préalable de cet indicateur.  
+         // 
+         // La détection repose sur la procédure interne `Attribut_Contient("R")`, 
+         // qui recherche la présence du caractère `R` dans la chaîne d’attributs 
+         // du fichier.  
+         // 
+         // En cas d’erreur lors de la lecture des attributs, l’erreur est propagée 
+         // via `ErreurPropage`, et la fonction retourne `Faux` pour assurer la 
+         // continuité d’exécution du programme.
+         //
+         // @author
+         // Charly CanDo
+         //
+         // @date
+         // 2025-10-16
+         //
+         // @version
+         // 1.0
+         //
+         // @return
+         // - Vrai  : si le fichier possède l’attribut `R` (Lecture seule).  
+         // - Faux  : si l’attribut n’est pas présent ou en cas d’erreur.
+         //
+         // @error Gestion des erreurs :
+         // - Erreur d’accès au fichier ou lecture impossible des attributs.  
+         // - Toute erreur survenue est propagée via `ErreurPropage`.  
+         // - En cas d’erreur, la fonction retourne `Faux`.  
+         //
+         // @note
+         // - L’attribut `R` protège un fichier contre les modifications.  
+         // - Il est généralement défini automatiquement par le système ou 
+         //   par certains programmes lors de la création de fichiers sensibles.  
+         // - Cette procédure ne modifie pas l’état de l’attribut ; elle ne fait 
+         //   qu’en vérifier la présence.  
+         //
+         // @license
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.  
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         procédure publique m_Attribut_R() : boolean
+         //
+         	RENVOYER :Attribut_Contient("R")
+         //
+         CAS ERREUR:
+         	ErreurPropage
+         	RENVOYER Faux
+        type : 1966080
+      -
+        code : |1-
+         // ============================================================================
+         // @brief
+         // Active ou désactive l’attribut "lecture seule" du fichier associé à l’objet courant.
+         //
+         // @details
+         // Cette procédure publique permet d’ajouter ou de retirer l’attribut `R` 
+         // (Lecture seule) sur le fichier correspondant au membre `:m_Chemin`.  
+         // 
+         // L’attribut `R` indique que le fichier ne peut pas être modifié, renommé 
+         // ou supprimé sans modification préalable de cet attribut.  
+         // 
+         // Si le paramètre `bActif` vaut :  
+         // - **Vrai**  → l’attribut `R` est ajouté à la chaîne d’attributs.  
+         // - **Faux**  → l’attribut `R` est retiré de la chaîne `:m_Attribut`.  
+         // 
+         // En cas d’erreur lors de la mise à jour, celle-ci est propagée via 
+         // `ErreurPropage`, garantissant la traçabilité et la cohérence interne 
+         // du système de gestion de fichiers.
+         //
+         // @author
+         // Charly CanDo
+         //
+         // @date
+         // 2025-10-16
+         //
+         // @version
+         // 1.0
+         //
+         // @return
+         // Aucun retour.  
+         // La procédure agit directement sur la chaîne d’attributs du fichier.
+         //
+         // @error Gestion des erreurs :
+         // - Erreur lors de la mise à jour ou de la suppression de l’attribut.  
+         // - Toute erreur rencontrée est propagée via `ErreurPropage`.  
+         //
+         // @note
+         // - L’attribut `R` est défini par le système d’exploitation pour protéger 
+         //   un fichier contre toute modification accidentelle.  
+         // - Cet attribut n’empêche pas la lecture du fichier mais bloque 
+         //   son écriture.  
+         // - La suppression de cet attribut permet de rendre le fichier à nouveau modifiable.  
+         //
+         // @license
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.  
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         procédure publique m_Attribut_R(bActif est un boolean)
+         //
+         	:m_Attribut = bActif ? "R" SINON Remplace(:m_Attribut, "R", "")
+         //
+         CAS ERREUR:
+         	ErreurPropage
+        type : 2031616
+     template_refs : []
+   -
+     name : m_Attribut_H
+     identifier : 0x18f125d28eb48d9e
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         // ============================================================================
+         // @brief
+         // Indique si le fichier est défini comme "caché" dans le système de fichiers.
+         //
+         // @details
+         // Cette procédure publique vérifie si le fichier associé à l’objet courant 
+         // possède l’attribut `H`, indiquant qu’il est caché dans l’explorateur Windows.  
+         // 
+         // Les fichiers marqués comme cachés sont invisibles par défaut dans 
+         // l’explorateur, sauf si l’option "Afficher les fichiers cachés" est activée 
+         // dans la configuration du système.  
+         // 
+         // La vérification est effectuée à l’aide de la procédure interne 
+         // `Attribut_Contient("H")`, qui recherche la présence du caractère `H` 
+         // dans la chaîne d’attributs du fichier.  
+         // 
+         // En cas d’erreur lors de la lecture, celle-ci est propagée via `ErreurPropage` 
+         // et la fonction retourne `Faux` par sécurité.
+         //
+         // @author
+         // Charly CanDo
+         //
+         // @date
+         // 2025-10-16
+         //
+         // @version
+         // 1.0
+         //
+         // @return
+         // - Vrai  : si le fichier possède l’attribut `H` (caché).  
+         // - Faux  : si le fichier n’a pas cet attribut ou en cas d’erreur.
+         //
+         // @error Gestion des erreurs :
+         // - Erreur d’accès ou lecture impossible des attributs du fichier.  
+         // - Toute erreur survenue est propagée via `ErreurPropage`.  
+         // - En cas d’erreur, la fonction retourne `Faux`.  
+         //
+         // @note
+         // - L’attribut `H` permet de masquer un fichier dans l’explorateur Windows.  
+         // - Cet attribut peut être défini manuellement par l’utilisateur ou par le 
+         //   système d’exploitation.  
+         // - Cette procédure ne modifie pas l’attribut, elle en effectue uniquement 
+         //   la lecture.  
+         //
+         // @license
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.  
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         procédure publique m_Attribut_H() : boolean
+         //
+         	RENVOYER :Attribut_Contient("H")
+         //
+         CAS ERREUR:
+         	ErreurPropage
+         	RENVOYER Faux
+        type : 1966080
+      -
+        code : |1-
+         // ============================================================================
+         // @brief
+         // Active ou désactive l’attribut "caché" du fichier associé à l’objet courant.
+         //
+         // @details
+         // Cette procédure publique permet d’ajouter ou de retirer l’attribut `H` 
+         // (Caché) sur le fichier correspondant au membre `:m_Chemin`.  
+         // 
+         // L’attribut `H` indique que le fichier est masqué dans l’explorateur Windows.  
+         // Les fichiers cachés ne sont visibles que si l’option d’affichage 
+         // "Afficher les fichiers cachés" est activée dans les paramètres du système.  
+         // 
+         // Si le paramètre `bActif` vaut :  
+         // - **Vrai**  → l’attribut `H` est ajouté à la chaîne d’attributs.  
+         // - **Faux**  → l’attribut `H` est retiré de la chaîne `:m_Attribut`.  
+         // 
+         // En cas d’erreur lors de la modification, celle-ci est propagée via 
+         // `ErreurPropage` pour assurer une gestion cohérente des erreurs au sein du système.
+         //
+         // @author
+         // Charly CanDo
+         //
+         // @date
+         // 2025-10-16
+         //
+         // @version
+         // 1.0
+         //
+         // @return
+         // Aucun retour.  
+         // La procédure agit directement sur la chaîne d’attributs du fichier.
+         //
+         // @error Gestion des erreurs :
+         // - Erreur lors de la mise à jour de la chaîne d’attributs.  
+         // - Toute erreur survenue est propagée via `ErreurPropage`.  
+         //
+         // @note
+         // - L’attribut `H` est appliqué par le système ou par l’utilisateur pour 
+         //   masquer un fichier dans l’explorateur Windows.  
+         // - Un fichier caché reste accessible par son chemin complet même s’il n’est 
+         //   pas visible.  
+         // - Cette procédure ne modifie que la chaîne d’attributs logique, pas les 
+         //   autorisations NTFS associées.  
+         //
+         // @license
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.  
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         procédure publique m_Attribut_H(bActif est un boolean)
+         //
+         	:m_Attribut = bActif ? "H" SINON Remplace(:m_Attribut, "H", "")
+         //
+         CAS ERREUR:
+         	ErreurPropage
+        type : 2031616
+     template_refs : []
+   -
+     name : m_Attribut_S
+     identifier : 0x18f125de8eb5b942
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         // ============================================================================
+         // @brief
+         // Indique si le fichier est défini comme fichier système Windows.
+         //
+         // @details
+         // Cette procédure publique vérifie si le fichier associé à l’objet courant 
+         // possède l’attribut `S`, indiquant qu’il s’agit d’un fichier système.  
+         // 
+         // Les fichiers marqués comme "système" sont généralement utilisés par 
+         // le système d’exploitation Windows pour son fonctionnement interne.  
+         // Ces fichiers sont souvent protégés et masqués par défaut dans l’explorateur 
+         // de fichiers.  
+         // 
+         // La vérification repose sur la procédure interne `Attribut_Contient("S")`, 
+         // qui recherche la présence du caractère `S` dans la chaîne des attributs 
+         // du fichier.  
+         // 
+         // En cas d’erreur lors de la lecture, celle-ci est propagée via `ErreurPropage`, 
+         // et la fonction retourne `Faux` par sécurité.
+         //
+         // @author
+         // Charly CanDo
+         //
+         // @date
+         // 2025-10-16
+         //
+         // @version
+         // 1.0
+         //
+         // @return
+         // - Vrai  : si le fichier possède l’attribut `S` (Système).  
+         // - Faux  : si le fichier n’a pas cet attribut ou en cas d’erreur.
+         //
+         // @error Gestion des erreurs :
+         // - Erreur d’accès au fichier ou lecture impossible de la chaîne d’attributs.  
+         // - Toute erreur survenue est propagée via `ErreurPropage`.  
+         // - En cas d’erreur, la fonction retourne `Faux`.
+         //
+         // @note
+         // - L’attribut `S` est réservé aux fichiers critiques du système d’exploitation.  
+         // - Ce marquage est appliqué automatiquement par Windows lors de l’installation 
+         //   ou la mise à jour de certains composants.  
+         // - Cette procédure ne modifie pas les attributs du fichier, elle ne fait 
+         //   qu’en effectuer la lecture.  
+         //
+         // @license
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.  
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         procédure publique m_Attribut_S() : boolean
+         //
+         	RENVOYER :Attribut_Contient("S")
+         //
+         CAS ERREUR:
+         	ErreurPropage
+         	RENVOYER Faux
+        type : 1966080
+      -
+        code : |1-
+         // ============================================================================
+         // @brief
+         // Active ou désactive l’attribut "système" du fichier associé à l’objet courant.
+         //
+         // @details
+         // Cette procédure publique permet d’ajouter ou de retirer l’attribut `S` 
+         // (Système) sur le fichier référencé par le membre `:m_Chemin`.  
+         // 
+         // L’attribut `S` identifie un fichier comme étant un fichier système 
+         // utilisé par le système d’exploitation Windows.  
+         // Ce type de fichier est généralement protégé et ne doit pas être modifié 
+         // ou supprimé par l’utilisateur sans précaution.  
+         // 
+         // Si le paramètre `bActif` vaut :  
+         // - **Vrai**  → l’attribut `S` est ajouté à la chaîne d’attributs.  
+         // - **Faux**  → l’attribut `S` est retiré de la chaîne `:m_Attribut`.  
+         // 
+         // En cas d’erreur durant la modification, celle-ci est propagée via `ErreurPropage`.  
+         //
+         // @author
+         // Charly CanDo
+         //
+         // @date
+         // 2025-10-16
+         //
+         // @version
+         // 1.0
+         //
+         // @return
+         // Aucun retour.  
+         // La procédure agit directement sur la chaîne d’attributs du fichier.
+         //
+         // @error Gestion des erreurs :
+         // - Erreur lors de la mise à jour de la chaîne d’attributs.  
+         // - Toute erreur survenue est propagée via `ErreurPropage`.  
+         //
+         // @note
+         // - L’attribut `S` est réservé aux fichiers système essentiels à Windows.  
+         // - La suppression ou la modification de cet attribut peut rendre un système 
+         //   instable s’il est appliqué sur des fichiers critiques.  
+         // - Cette procédure n’altère pas les permissions NTFS ; elle ne gère que 
+         //   les attributs de type FAT/NTFS standards.  
+         //
+         // @license
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.  
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         procédure publique m_Attribut_S(bActif est un boolean)
+         //
+         	:m_Attribut = bActif ? "S" SINON Remplace(:m_Attribut, "S", "")
+         //
+         CAS ERREUR:
+         	ErreurPropage
+        type : 2031616
+     template_refs : []
+   -
+     name : m_Attribut_A
+     identifier : 0x18f125ea8eb6e8fd
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         // ============================================================================
+         // @brief
+         // Indique si le fichier est marqué avec l’attribut "archive".
+         //
+         // @details
+         // Cette procédure publique vérifie si le fichier associé à l’objet courant 
+         // possède l’attribut `A`, indiquant que le fichier est marqué pour être archivé.  
+         // 
+         // Cet attribut est utilisé par certains logiciels de sauvegarde pour 
+         // déterminer quels fichiers ont été créés ou modifiés depuis la dernière 
+         // opération d’archivage.  
+         // 
+         // La vérification repose sur la procédure interne `Attribut_Contient("A")`, 
+         // qui recherche la présence de cet indicateur dans la chaîne d’attributs 
+         // du fichier.  
+         // 
+         // En cas d’erreur lors de la lecture des attributs, celle-ci est propagée 
+         // via `ErreurPropage`, et la fonction retourne `Faux`.
+         //
+         // @author
+         // Charly CanDo
+         //
+         // @date
+         // 2025-10-16
+         //
+         // @version
+         // 1.0
+         //
+         // @return
+         // - Vrai  : si le fichier est marqué comme archivable (`A`).  
+         // - Faux  : si l’attribut n’est pas présent ou en cas d’erreur.
+         //
+         // @error Gestion des erreurs :
+         // - Erreur d’accès ou de lecture des attributs du fichier.  
+         // - Toute erreur survenue est propagée via `ErreurPropage`.  
+         // - En cas d’erreur, la fonction retourne `Faux`.
+         //
+         // @note
+         // - L’attribut `A` est automatiquement ajouté par le système lors de la 
+         //   création ou la modification d’un fichier.  
+         // - Les programmes de sauvegarde incrémentale réinitialisent souvent cet 
+         //   attribut après la copie du fichier.  
+         // - Cette procédure ne modifie pas l’attribut, elle en effectue uniquement 
+         //   la lecture.  
+         //
+         // @license
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.  
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         procédure publique m_Attribut_A() : boolean
+         //
+         	RENVOYER :Attribut_Contient("A")
+         //
+         CAS ERREUR:
+         	ErreurPropage
+         	RENVOYER Faux
+        type : 1966080
+      -
+        code : |1-
+         // ============================================================================
+         // @brief
+         // Active ou désactive l’attribut "archive" du fichier associé à l’objet courant.
+         //
+         // @details
+         // Cette procédure publique permet d’activer ou de retirer l’attribut `A` 
+         // (Archive) sur le fichier correspondant au membre `:m_Chemin`.  
+         // 
+         // L’attribut `A` indique que le fichier est marqué pour être archivé.  
+         // Certains programmes de sauvegarde utilisent cet indicateur pour identifier 
+         // les fichiers modifiés depuis la dernière sauvegarde.  
+         // 
+         // Si le paramètre `bActif` vaut :  
+         // - **Vrai**  → l’attribut `A` est ajouté.  
+         // - **Faux**  → l’attribut `A` est retiré de la chaîne `:m_Attribut`.  
+         // 
+         // En cas d’erreur, celle-ci est propagée via `ErreurPropage`.
+         //
+         // @author
+         // Charly CanDo
+         //
+         // @date
+         // 2025-10-16
+         //
+         // @version
+         // 1.0
+         //
+         // @return
+         // Aucun retour.  
+         // La procédure agit directement sur la chaîne d’attributs du fichier.
+         //
+         // @error Gestion des erreurs :
+         // - Erreur lors de la modification ou de la mise à jour de la chaîne d’attributs.  
+         // - Toute erreur est propagée via `ErreurPropage`.  
+         //
+         // @note
+         // - L’attribut `A` est automatiquement défini par Windows lorsque le fichier 
+         //   est créé ou modifié.  
+         // - Cet attribut est souvent utilisé par les systèmes de sauvegarde incrémentale 
+         //   pour identifier les fichiers nécessitant une nouvelle copie.  
+         // - Si le paramètre `bActif` est Faux, la suppression de l’attribut s’effectue 
+         //   par remplacement direct dans la chaîne `:m_Attribut`.  
+         //
+         // @license
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.  
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         procédure publique m_Attribut_A(bActif est un boolean)
+         //
+         	:m_Attribut = bActif ? "A" sinon remplace(:m_Attribut, "A", "")
+         //
+         cas erreur:
+         	ErreurPropage
+        type : 2031616
+     template_refs : []
+   -
+     name : m_Attribut_D
+     identifier : 0x18f126078eb759e7
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         // ============================================================================
+         // @brief
+         // Indique si le fichier correspond à un répertoire ou un sous-répertoire.
+         //
+         // @details
+         // Cette procédure publique vérifie si le fichier associé à l’objet courant 
+         // possède l’attribut `D`, indiquant qu’il s’agit d’un répertoire ou d’un 
+         // sous-répertoire.  
+         // 
+         // La détection repose sur la procédure interne `Attribut_Contient("D")`, 
+         // qui recherche la présence du caractère correspondant dans la chaîne 
+         // d’attributs du fichier.  
+         // 
+         // Si une erreur survient lors de la lecture des attributs, celle-ci est 
+         // propagée via `ErreurPropage`, et la procédure retourne `Faux` afin 
+         // d’assurer la continuité d’exécution.
+         //
+         // @author
+         // Charly CanDo
+         //
+         // @date
+         // 2025-10-16
+         //
+         // @version
+         // 1.0
+         //
+         // @return
+         // - Vrai  : si le fichier est un répertoire ou un sous-répertoire.  
+         // - Faux  : si le fichier n’est pas un répertoire ou en cas d’erreur.
+         //
+         // @error Gestion des erreurs :
+         // - Erreur d’accès au fichier ou lecture impossible des attributs.  
+         // - Toute erreur survenue est propagée via `ErreurPropage`.  
+         // - En cas d’erreur, la fonction retourne `Faux`.
+         //
+         // @note
+         // - L’attribut `D` est automatiquement appliqué par le système pour tout 
+         //   dossier ou sous-dossier existant sur le disque.  
+         // - Cet attribut ne peut pas être modifié manuellement par l’utilisateur.  
+         //
+         // @license
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.  
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         //  Répertoire ou sous-répertoire. Le fichier est un répertoire ou un sous-répertoire.
+         procédure publique m_Attribut_D() : boolean
+         //
+         	RENVOYER :Attribut_Contient("D")
+         //
+         CAS ERREUR:
+         	ErreurPropage
+         	RENVOYER Faux
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_Attribut_C
+     identifier : 0x18f126178eb89a7a
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         // ============================================================================
+         // @brief
+         // Indique si le fichier est compressé sur une partition NTFS.
+         //
+         // @details
+         // Cette procédure publique vérifie si le fichier associé à l’objet courant 
+         // possède l’attribut `C`, indiquant que le fichier est compressé.  
+         // 
+         // Sur les partitions NTFS, cet attribut signifie que le fichier a été 
+         // automatiquement compressé lors de sa copie ou de sa création sur le volume.  
+         // 
+         // La détection s’effectue via la procédure interne `Attribut_Contient("C")`, 
+         // qui recherche la présence de l’attribut dans la chaîne d’attributs du fichier.  
+         // 
+         // En cas d’erreur lors de la lecture des attributs, celle-ci est propagée 
+         // via `ErreurPropage`, et la fonction retourne `Faux` par sécurité.
+         //
+         // @author
+         // Charly CanDo
+         //
+         // @date
+         // 2025-10-16
+         //
+         // @version
+         // 1.0
+         //
+         // @return
+         // - Vrai  : si le fichier est compressé sur une partition NTFS.  
+         // - Faux  : si le fichier n’est pas compressé ou en cas d’erreur.
+         //
+         // @error Gestion des erreurs :
+         // - Erreur d’accès au fichier ou lecture impossible des attributs.  
+         // - Toute erreur survenue est propagée via `ErreurPropage`.  
+         // - En cas d’erreur, la fonction retourne `Faux`.
+         //
+         // @note
+         // - L’attribut `C` est spécifique aux partitions NTFS sous Windows NT, 2000 
+         //   et versions ultérieures.  
+         // - Cet attribut est généralement appliqué automatiquement par le système 
+         //   lors de la copie de fichiers sur un volume compressé NTFS.  
+         //
+         // @license
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.  
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         procédure publique m_Attribut_C() : boolean
+         //
+         	renvoyer :Attribut_Contient("C")
+         //
+         cas erreur:
+         	erreurpropage
+         	renvoyer faux
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_Attribut
+     identifier : 0x18f126e5b96abe40
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         // ============================================================================
+         // @brief
+         // Renvoie la liste des attributs du fichier associé à l’objet courant.
+         //
+         // @details
+         // Cette procédure publique interroge le système de fichiers pour obtenir la 
+         // liste des attributs appliqués au fichier désigné par le membre `:m_Chemin`.  
+         // 
+         // Elle utilise la fonction native `fAttribut()` pour récupérer une chaîne 
+         // contenant les attributs actuellement définis.  
+         // 
+         // Les attributs sont retournés sous forme de combinaison de caractères :  
+         // - `"R"` : Lecture seule  
+         // - `"H"` : Caché  
+         // - `"S"` : Système  
+         // - `"A"` : Archive  
+         // 
+         // Si une erreur survient (fichier inexistant, accès refusé, etc.), celle-ci 
+         // est propagée via `ErreurPropage`. En cas d’erreur, une chaîne vide est 
+         // retournée pour éviter toute interruption d’exécution.
+         //
+         // @author
+         // Charly CanDo
+         //
+         // @date
+         // 2025-10-16
+         //
+         // @version
+         // 1.0
+         //
+         // @return
+         // - Une chaîne contenant la combinaison des attributs du fichier.  
+         // - Une chaîne vide (`""`) en cas d’erreur ou si aucun attribut n’est défini.
+         //
+         // @error Gestion des erreurs :
+         // - Erreur d’accès au fichier (fichier inexistant, verrouillé, non autorisé).  
+         // - Erreur interne à la fonction `fAttribut()`.  
+         // - Toutes les erreurs sont propagées via `ErreurPropage`.
+         //
+         // @note
+         // - Cette procédure ne modifie pas le fichier ; elle interroge uniquement ses attributs.  
+         // - Pour modifier les attributs, utiliser la procédure `m_Attribut(sAttribut)`.  
+         // - Pour tester la présence d’un attribut précis, utiliser `Attribut_Contient()`.  
+         //
+         // @license
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.  
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         procédure publique m_Attribut() : chaine
+         //
+         	renvoyer fAttribut(:m_Chemin)
+         //
+         cas erreur:
+         	erreurpropage
+         	renvoyer ""
+        type : 1966080
+      -
+        code : |1-
+         // ============================================================================
+         // @brief
+         // Modifie les attributs du fichier associé à l’objet courant.
+         //
+         // @details
+         // Cette procédure publique applique les attributs spécifiés au fichier 
+         // référencé par le membre `:m_Chemin`.  
+         // 
+         // Les attributs sont fournis sous forme de chaîne (`sAttribut`) selon la 
+         // convention de la fonction native `fAttribut()` de WinDev.  
+         // 
+         // Les valeurs possibles incluent notamment :  
+         // - `"R"` : Lecture seule  
+         // - `"H"` : Caché  
+         // - `"S"` : Système  
+         // - `"A"` : Archive  
+         // 
+         // Si la modification échoue (fichier inexistant, accès refusé, etc.), 
+         // l’erreur est propagée via `ErreurPropage` pour garantir la traçabilité 
+         // de l’erreur.
+         //
+         // @author
+         // Charly CanDo
+         //
+         // @date
+         // 2025-10-16
+         //
+         // @version
+         // 1.0
+         //
+         // @return
+         // Aucun retour.  
+         // La procédure agit directement sur le fichier défini dans `:m_Chemin`.
+         //
+         // @error Gestion des erreurs :
+         // - Si le fichier n’existe pas ou n’est pas accessible.  
+         // - Si l’attribut fourni est invalide.  
+         // - Toute erreur survenue est propagée via `ErreurPropage`.
+         //
+         // @example
+         // // Exemple : définit le fichier comme lecture seule et caché
+         // MonFichier:m_Chemin = "C:\Temp\test.txt"
+         // MonFichier:m_Attribut("RH")
+         //
+         // @note
+         // - Cette procédure modifie les attributs du fichier sur le disque, 
+         //   pas uniquement en mémoire.  
+         // - Pour vérifier la présence d’un attribut, utiliser `Attribut_Contient()`.  
+         // - Compatible avec les mêmes attributs que la fonction native `fAttribut()`.
+         //
+         // @license
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.  
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         procédure publique m_Attribut(sAttribut est une chaine)
+         //
+         	fAttribut(:m_Chemin, sAttribut)
+         //
+         cas erreur:
+         	erreurpropage
+        type : 2031616
+     template_refs : []
+   -
+     name : m_Chemin_Répertoire_Complet
+     identifier : 0x18f8e4b45f18e23b
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         // ============================================================================
+         // @brief
+         // Renvoie le chemin « disque + répertoire » du fichier associé à l’objet courant.
+         //
+         // @details
+         // La procédure extrait depuis le membre `:m_Chemin` la partie « répertoire complet »,
+         // incluant la lettre/identifiant de disque et l’arborescence des dossiers,
+         // sans le nom de fichier ni son extension. L’extraction est effectuée via
+         // `fExtraitChemin(:m_Chemin, fDisque + fRépertoire)`.
+         //
+         // @author
+         // Charly CanDo
+         //
+         // @date
+         // 2025-10-22
+         //
+         // @version
+         // 1.0
+         //
+         // @return
+         // - Chaîne contenant le chemin complet du répertoire (disque + répertoires).
+         // - Chaîne vide ("") si le chemin n’est pas défini ou en cas d’erreur.
+         //
+         // @error
+         // - Chemin interne `:m_Chemin` vide ou invalide.
+         // - Échec d’extraction par `fExtraitChemin`.
+         // - Toute erreur est propagée via `ErreurPropage`.
+         //
+         // @preconditions
+         // - Le membre `:m_Chemin` doit être initialisé avec un chemin valide.
+         //
+         // @postconditions
+         // - Aucune modification de l’état interne ; lecture seule du chemin.
+         //
+         // @example
+         // // sRep := MonFichier:m_Chemin_Répertoire_Complet()
+         //
+         // @note
+         // - Le résultat ne contient pas le nom de fichier ni l’extension.
+         // - Le séparateur final n’est pas garanti (dépend de `fExtraitChemin`).
+         // - Concepts WLRapti : Variable = locale à la procédure ; Membre = propriété d’objet (préfixe m_/mp_ selon ton code) ; Attribut = propriété portée par un objet/mapping (BDD).
+         //
+         // @license
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         procédure publique m_Chemin_Répertoire_Complet() : chaîne
+         // Renvoie le répertoire complet (disque + répertoires) du chemin courant
+         	renvoyer fExtraitChemin(:m_Chemin, fDisque + fRépertoire) 
+         //
+         cas erreur:
+         	erreurpropage
+         	renvoyer ""
+        type : 1966080
+     template_refs : []
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : Classe1
+resources :
+ string_res :
+  identifier : 0x18f0bd333222e0a5
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

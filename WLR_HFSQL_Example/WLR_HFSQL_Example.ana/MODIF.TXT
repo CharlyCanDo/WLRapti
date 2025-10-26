@@ -1,0 +1,9 @@
+//MO003-004.TXT ANA00003 TO ANA00004
+WLRFichierC		FIC-	WLRFichierC	Fichier supprimé WLRFichierC
+WLRFichierB		FIC-	WLRFichierB	Fichier supprimé WLRFichierB
+WLRFichierD		FIC-	WLRFichierD	Fichier supprimé WLRFichierD
+WLRFichierA		FIC-	WLRFichierA	Fichier supprimé WLRFichierA
+Contrainte_WLRFichierB_WLRFichierC		DEL	WLRFichierB (IDPrimaire) et WLRFichierC (WLRFichierB_IDPrimaire)	Liaison supprimée entre les fichiers WLRFichierB (IDPrimaire) et WLRFichierC (WLRFichierB_IDPrimaire)
+Contrainte_WLRFichierC_WLRFichierD		DEL	WLRFichierC (IDPrimaire) et WLRFichierD (WLRFichierC_IDPrimaire)	Liaison supprimée entre les fichiers WLRFichierC (IDPrimaire) et WLRFichierD (WLRFichierC_IDPrimaire)
+Contrainte_WLRFichierB_WLRFichierD		DEL	WLRFichierB (IDPrimaire) et WLRFichierD (WLRFichierB_IDPrimaire)	Liaison supprimée entre les fichiers WLRFichierB (IDPrimaire) et WLRFichierD (WLRFichierB_IDPrimaire)
+Contrainte_WLRFichierA_WLRFichierB		DEL	WLRFichierA (IDPrimaire) et WLRFichierB (WLRFichierA_IDPrimaire)	Liaison supprimée entre les fichiers WLRFichierA (IDPrimaire) et WLRFichierB (WLRFichierA_IDPrimaire)

@@ -1,0 +1,270 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : WLRapti
+ major_version : 29
+ minor_version : 0
+ type : 4097
+ description : "Exploration de la programmation en WLanguage avec WinDev, WebDev, et HFSQL dans un environnement PCSCloud. Démo de concepts avancés, partage de code sous licence Apache via GDSDrive, et solutions pratiques pour développeurs exigeants. Prépare-toi à optimiser tes projets et à maîtriser ces outils"
+ subtype : 0
+project :
+ identifier : 0x0
+ internal_properties : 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
+ configurations :
+  -
+    name : Développement_Charly
+    identifier : 0x4766e8b90011c0c5
+    internal_properties : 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
+    configuration_id : 15670474421189178667
+    type : 2
+    generation_directory : .\Exe\Développement_Charly
+    generation_name : WLRapti.wdl
+    version : {}
+    language : 1
+    64bits : true
+    code_elements :
+     type_code : 159
+     p_codes :
+      -
+        code : |1-
+         
+        type : 196635
+      -
+        code : |1-
+         
+        type : 196634
+      -
+        code : |1-
+         
+        type : 196636
+  -
+    name : WLRapti
+    identifier : 0x4766eacf0035e51f
+    internal_properties : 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
+    configuration_id : 18353582500473592592
+    type : 2
+    generation_directory : .\Exe\WLRapti
+    generation_name : WLRapti.wdl
+    version : {}
+    language : 1
+    64bits : true
+    code_elements :
+     type_code : 159
+     p_codes : []
+  -
+    name : WLRapti_ANSI
+    identifier : 0x48f0da950139a4d5
+    internal_properties : CQAAAAkAAADIh+RRNnNEnJF7IWcYE8yOJ21zfKw5cs08+P5G3RZWMjQFgcDkRutwAaG2OZQv7MHY+cGgH2kDdgmQQQ8ocsewEtVMTVUSwe9gBytr/T09GpQh24xQdoQWlCje2I5EtJSyj58RU9tDJY0BTVNPpeUkrvEN4TLaVFABT90D0vlILHoNRqsW3a/dyPkl8Ka+JrZrCHBkcjSVkRQde4GlFC9fS5GG+ZlP9qTYEEq171FMBO4XNGO5zUQBXSaMda2LqmVOF7PthP/+QurlIY1x2EZCO6UR278EH9aOp0DZUjuKcwstbPgIzid3methXedenEIzvbvZwd3L7uXosF+yl25Sw1Emin0VxqhEYVdK3tn/TlKtt/8PIHbYPB8IjkvguxKv+HQPVUJAfk3sqBSJ08od9OsywapgnsDlna8Hp0f4FOfvtWVEjrBFhOPSWeKbvntHutj8m70Slezmsj+GXoGV7EJFyZJhyBP4GYnhPsF+ZFUVMqCxly+JYXYPBTzX2hhUB9iDQltvTMI/OF5mWJqS5oVdy7pdfGir1RV+O0M89hVvdrtG2bQQKeShV3XEQNuUPWHL3U+gsogxlLdFwi8E3jJWp1z6H9c9gx3TCU9t9RSrb1QdLTr2yNh5g0mgdPmCyImZBd4HuMhJgNubZAjAgC6M0qz2Cvh5RCDyBGLAEVxPHoGNOKnFv1S+vURjTOve6zdNSlc6d3vNB90oacG4z+qecSir3XxOZ7RBjg0ncbSJjJRVXbGisB7U2wexbxU+PElTDCoUmZ2w3ALqMYx6iWTJRuHqarKYrL6hr9I+UezkCZlXZu6pkNzLG9ZbWVeTBj3iTMmjd8XD8KpiRI3ncGMv+DNE6GtHENLi47Q9TxSDNkVWhi4r1RuF+utHiJbSoYXqWDKPK4OBAKXYAQGNTgmPkFU0HhsKDfNw0i9v6+nYAQbJCr8SKILx+Y+WE615CTdgVafPo1B8brIY4ZdzYvvBwfhgTSEbXGGUPJEBMrz344F+7KBaSKu8OsqV7vmjNNBFP+127m10qDZ84lZcU5wpvwbcc/BT2bR2O8N650Cvdw4KnQWK4L2VSIWw2s2EIpzMfW5u6YfTBmugMEGcUCuSMNeM
+    configuration_id : 13227678872608493630
+    type : 2
+    generation_directory : .\Exe\WLRapti_ANSI
+    generation_name : WLRapti_ANSI.wdl
+    version : {}
+    language : 1
+    64bits : true
+    code_elements :
+     type_code : 159
+     p_codes : []
+ elements :
+  identifier : 0x4766e8b90010c0c5
+  elements :
+   -
+     name : PAGE_Abracadabra
+     identifier : 0x4766ebd5003ee5b8
+     internal_properties : CQAAAAkAAAD0A0XK1G4jBs9KkU12p69f26/0s3bhwtRAex40w7doXDuWxA8ZdCB+H5ve7Xv9Lec5oWJbCmuEOaYyHXQPYgXZUwf8EgOzSVf4meLYHs9MJCvJuiXg5spRpdIQ
+     physical_name : .\PAGE_Abracadabra.wwh
+     type : 65538
+     report :
+      fr-FR : FR\Développement\Charly
+   -
+     name : WLR_REQ_Abracadabra
+     identifier : 0x47950d4f00b5d66b
+     internal_properties : CQAAAAkAAACjn5uPPGlBWngkYmBcbC7Bqcp0lJo8IyNyouBt2K9vSfclBEJ8RKuuSfzm0lKOal6mrg==
+     physical_name : .\WLR_REQ_Abracadabra.WDR
+     type : 5
+  other_elements : []
+  array_of_analysis :
+   -
+     analysis : .\WLRapti.ana\WLRapti.wda
+  uml_model : .\Modèle WLRapti.uml
+  net_assemblies : []
+  uwp_api : []
+  external_components : []
+  internal_components :
+   -
+     physical_name : .\WLR\WLR.wci
+   -
+     physical_name : .\WLR_Débogage\WLR_Débogage.wci
+   -
+     physical_name : .\WLR_HFSQL\WLR_HFSQL.wci
+   -
+     physical_name : .\WLR_Webdev\WLR_Webdev.wci
+   -
+     physical_name : .\WLR_Webdev_Test\WLR_Webdev_Test.wci
+   -
+     physical_name : .\WLR_Parametrage\WLR_Parametrage.wci
+   -
+     physical_name : .\WLR_UI\WLR_UI.wci
+   -
+     physical_name : .\WLR_UI_Webdev\WLR_UI_Webdev.wci
+   -
+     physical_name : .\WLR_Abracadabra\WLR_Abracadabra.wci
+   -
+     physical_name : .\WLR_Test\WLR_Test.wci
+   -
+     physical_name : .\WLR_HFSQL_Example\WLR_HFSQL_Example.wci
+   -
+     physical_name : .\WLR_HFSQL_Example_RAD\WLR_HFSQL_Example_RAD.wci
+   -
+     physical_name : .\WLR_HFSQL_Example_RAD_WB\WLR_HFSQL_Example_RAD_WB.wci
+   -
+     physical_name : .\WLR_API_ChatGPT\WLR_API_ChatGPT.wci
+   -
+     physical_name : .\WLR_API\WLR_API.wci
+   -
+     physical_name : .\WLR_Fichier\WLR_Fichier.wci
+   -
+     physical_name : .\WLR_DateHeure\WLR_DateHeure.wci
+ data_directory : <RepExeOuRepDonneesCommun>
+ wb_skin : 250 Phoenix
+ wb_color_palette : GreyNix
+ languages :
+  - fr-FR
+ site_map :
+  roots : []
+  orphans :
+   -
+     name : PAGE_Abracadabra
+     parameters : []
+     title : {}
+     description : {}
+   -
+     name : WLR_PAGE_API_ChatGPT
+     parameters : []
+     title :
+      fr-FR : API ChatGPT
+     description :
+      fr-FR : API ChatGPT
+   -
+     name : WLR_PAGE_API_ChatGPT_v1
+     parameters : []
+     title :
+      fr-FR : ChatGPT v1
+     description :
+      fr-FR : ChatGPT v1
+   -
+     name : WLR_PAGE_Abracadabra_PI_Parametrage
+     parameters : []
+     title :
+      fr-FR : Example de paramètrage
+     description :
+      fr-FR : Example de paramètrage
+   -
+     name : WLR_PAGE_Clients
+     parameters : []
+     title :
+      fr-FR : Client
+     description :
+      fr-FR : Client
+   -
+     name : WLR_PAGE_Debogage
+     parameters : []
+     title :
+      fr-FR : Débogage
+     description :
+      fr-FR : Débogage
+   -
+     name : WLR_PAGE_Fichier
+     parameters : []
+     title :
+      fr-FR : Fichier
+     description :
+      fr-FR : Fichier
+   -
+     name : WLR_PAGE_Fichier_Configuration_JSON
+     parameters : []
+     title :
+      fr-FR : Fichier configuration
+     description :
+      fr-FR : Fichier configuration
+   -
+     name : WLR_Toast_PAGE_Test
+     parameters : []
+     title :
+      fr-FR : Page de test des fonctions Toast
+     description :
+      fr-FR : Page de test des fonctions Toast
+ url_rewriting :
+  internal_properties : CQAAAAkAAADkPzcUdUUS7wCiun+MCjqYH70RJdzkSv/nRvXZ3ENdikMa6bcHtsAH
+ code_elements :
+  internal_properties : CQAAAAkAAABseimUYz4VdXZ8hGsGFqoxLDfDcHkNZdBf0iQg2FQcqmw5VrO2lryVMt3efm9RagPlXJBReauIsX3ZdB8=
+  type_code : 0
+  p_codes :
+   -
+     code : |1-
+      /*
+      	Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      	<§cs:10§>
+      	Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      	you may not use this file except in compliance with the License.<§cs:10§>
+      	You may obtain a copy of the License at<§cs:10§>
+      	<§cs:10§>
+      	http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      	<§cs:10§>
+      	Unless required by applicable law or agreed to in writing, software<§cs:10§>
+      	distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      	WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+      	See the License for the specific language governing permissions and<§cs:10§>
+      	limitations under the License.<§cs:10§>
+      */
+      //
+      	<bloc Exception>
+      		QUAND EXCEPTION DANS		
+      		FAIRE		
+      		//
+      			WLR_Débogage_ExceptionInfo()
+      			retour
+      		FIN
+      	<FIN>
+      //	
+      	Commande_EnModeTest_Initialisation_Dataset
+      //
+      cas erreur:
+      //
+      	WLR_Débogage_Automatique()
+     type : 196608
+   -
+     code : |1-
+      
+     type : 196610
+   -
+     type : 196627
+     enabled : false
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+rad :
+ internal_properties : CQAAAAkAAABhIL0UXeZmxDJxY3Xy0Q==
+project_explorer :
+ explorer_type : project
+ children :
+  -
+    explorer_type : pages
+    children :
+     -
+       name : Développement
+       explorer_type : custom_folder
+       children :
+        -
+          name : Charly
+          explorer_type : custom_folder
+          children :
+           -
+             name : PAGE_Abracadabra
+             explorer_type : element
+             type : 65538
+resources :
+ string_res :
+  identifier : 0x0
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAAAd98VSJfHHqE3P0QHwrwdhn7ig8dWBR6valpUTgnAMTVXiDg==

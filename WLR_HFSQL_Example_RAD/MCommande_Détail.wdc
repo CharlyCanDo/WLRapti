@@ -1,0 +1,178 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : MCommande_Détail
+ major_version : 29
+ minor_version : 0
+ type : 4
+ description : ""
+ subtype : 0
+class :
+ identifier : 0x1786bcf009baff51
+ internal_properties : CQAAAAkAAAB2/vstTMCJbS/hlxjFxirSqKvCUuv8YxgpWyl7S3iA
+ code_elements :
+  type_code : 10
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may not use this file except in compliance with the License.<§cs:10§>
+      You may obtain a copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law or agreed to in writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+      See the License for the specific language governing permissions and<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+      
+      MCommande_Détail est une Classe, mapping = Commande_Détail
+      	hérite de WLR_Objet_Fichier_HFSQL
+      //
+      	<MAPPING>
+      	m_IDPrimaire				est un entier sur 8 octets				<mapping=IDPrimaire, clé unique>
+      	m_Commande_IDPrimaire		est un entier sur 8 octets				<mapping=Commande_IDPrimaire>
+      	m_Produit_IDPrimaire		est un entier sur 8 octets				<mapping=Produit_IDPrimaire>
+      	m_Quantité					est un entier sans signe sur 4 octets	<mapping=Quantité>
+      	m_Horodatage_Création		est une dateheure						<mapping=Horodatage_Création>
+      	m_Horodatage_Modification	est une dateheure						<mapping=Horodatage_Modification>
+      	<FIN>
+      //
+      privee
+      	m_pclCommande 	est un MCommande 	dynamique
+      	m_pclProduit	est un MProduit		dynamique
+      fin
+     type : 131072
+   -
+     code : |1-
+      
+     type : 131074
+  procedures :
+   -
+     name : Constructeur
+     procedure_id : 1695250048893058897
+     type_code : 27
+     code : |1-
+      procédure Constructeur(bHRAZ est un boolean = Vrai)
+      // Vérifie si la réinitialisation des valeurs par défaut doit être effectuée.
+          SI bHRAZ ALORS
+          // Appelle la méthode `Constructeur_HRAZ` de la classe parent pour appliquer les valeurs par défaut.
+              WLR_Objet_Fichier_HFSQL:Constructeur_HRAZ()
+          FIN
+      
+      // Gestion des erreurs : capture et propage les erreurs rencontrées.
+      CAS ERREUR:
+          ErreurPropage
+     type : 589824
+   -
+     name : Constructeur
+     procedure_id : 1695250048893058897
+     type_code : 27
+     code : |1-
+      procédure Constructeur(xIDPrimaire)
+      // Appelle le constructeur de la classe parent `WLR_Objet_Fichier_HFSQL` 
+      // en transmettant l'identifiant primaire pour initialiser l'objet.
+          WLR_Objet_Fichier_HFSQL:'Constructeur'(xIDPrimaire)
+      
+      // Gestion des erreurs : capture et propage les erreurs rencontrées.
+      CAS ERREUR:
+          ErreurPropage
+     type : 589825
+   -
+     name : Destructeur
+     procedure_id : 1695250048893124433
+     type_code : 28
+     code : |1-
+      procédure Destructeur()
+     type : 655360
+  properties :
+   -
+     name : pclCommande
+     identifier : 0x1786c4201cd51504
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique pclCommande() : MCommande
+         //
+         	RENVOYER :Propriété_Récupère(:m_pclCommande)
+         //
+         CAS ERREUR:
+         //
+             ErreurPropage()
+         //    
+           	RENVOYER allouer un MCommande  
+        type : 1966080
+      -
+        code : |1-
+         procédure publique pclCommande(Valeur est MCommande dynamique)
+         //
+         	:Propriété_Affectation(Valeur)
+         //
+         CAS ERREUR:
+             ErreurPropage
+        type : 2031616
+     template_refs : []
+   -
+     name : pclProduit
+     identifier : 0x1786c4231cd61ef7
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique pclProduit() : MProduit
+         //
+         	RENVOYER :Propriété_Récupère(:m_pclProduit)
+         //
+         CAS ERREUR:
+         //
+             ErreurPropage()
+         //    
+           	RENVOYER allouer un MProduit  
+        type : 1966080
+      -
+        code : |1-
+         procédure publique pclProduit(Valeur est MProduit dynamique)
+         //
+         	:Propriété_Affectation(Valeur)
+         //
+         CAS ERREUR:
+             ErreurPropage
+        type : 2031616
+     template_refs : []
+   -
+     name : m_Total_Vente
+     identifier : 0x17b602101d802c43
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_Total_Vente() : monétaire
+         //
+         	renvoyer :m_Quantité * :pclProduit.m_Prix_Achat_HT
+         //
+         CAS ERREUR:
+             ErreurPropage
+         	retour = -1
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : Classe1
+resources :
+ string_res :
+  identifier : 0x1786bcec09b7f1b5
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

@@ -1,0 +1,321 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : WLR_Fichier_Configuration
+ major_version : 29
+ minor_version : 0
+ type : 4
+ description : ""
+ subtype : 0
+class :
+ identifier : 0x18f257fcbabf8962
+ internal_properties : CQAAAAkAAAB2/vstTMCJbS/hlxjFxirSqKvCUuv8YxgpWyl7S3iA
+ code_elements :
+  type_code : 10
+  p_codes :
+   -
+     code : |1-
+      WLR_Fichier_Configuration est une Classe, abstraite
+      	herite de wlr_fichier
+      //
+      privee
+      //
+      	m_CrypteStandard_Clé 			est un buffer, Sérialise = faux
+      	m_CrypteStandard_Algorithme 	est un entier, Sérialise = faux
+      	m_CrypteStandard_Mode			est un entier, Sérialise = faux
+      	m_CrypteStandard_Remplissage	est un entier, Sérialise = faux
+      fin
+     type : 131072
+   -
+     code : |1-
+      
+     type : 131074
+  procedures :
+   -
+     name : Constructeur
+     procedure_id : 1797595944250804578
+     type_code : 27
+     code : |1-
+      // ============================================================================
+      // @brief
+      // Initialise une instance de l’objet fichier chiffré avec une clé standard sécurisée.
+      //
+      // @details
+      // Cette procédure constructeur initialise un objet fichier en définissant son chemin
+      // et les paramètres de chiffrement nécessaires pour la sécurisation de son contenu.  
+      // 
+      // Le constructeur hérite du comportement de base de la classe `WLR_Fichier`
+      // et appelle explicitement le constructeur parent pour initialiser le chemin du fichier.  
+      // 
+      // Les paramètres de chiffrement sont ensuite définis comme suit :  
+      // - `:m_CrypteStandard_Clé` : dérivée par hachage SHA-256 du buffer fourni,  
+      //   garantissant une clé de 256 bits quelle que soit la taille du buffer d’entrée.  
+      // - `:m_CrypteStandard_Algorithme` : `crypteAES256` — algorithme AES (Advanced Encryption Standard)
+      //   à 256 bits.  
+      // - `:m_CrypteStandard_Mode` : `crypteCTR` — mode "Counter" (chiffrement basé sur un compteur),
+      //   permettant une forte résistance aux collisions et un accès direct sur blocs.  
+      // - `:m_CrypteStandard_Remplissage` : `cryptePaddingPKCS` — remplissage conforme à la norme PKCS#7,
+      //   garantissant l’alignement sur la taille des blocs AES.  
+      // 
+      // En cas d’erreur (clé invalide, mémoire insuffisante, ou problème d’initialisation),
+      // l’erreur est propagée via `ErreurPropage`, assurant la cohérence de l’objet.
+      //
+      // @author
+      // Charly CanDo
+      //
+      // @date
+      // 2025-10-22
+      //
+      // @version
+      // 1.1
+      //
+      // @return
+      // Aucun retour.  
+      // La procédure initialise directement les paramètres de chiffrement de l’objet.
+      //
+      // @error Gestion des erreurs :
+      // - Erreur lors de l’appel au constructeur parent (`WLR_Fichier:Constructeur`).  
+      // - Clé de chiffrement invalide ou vide.  
+      // - Échec du hachage SHA-256 ou de l’allocation des buffers.  
+      // - Toute erreur rencontrée est propagée via `ErreurPropage`.  
+      //
+      // @preconditions
+      // - Le paramètre `sFichier_Chemin` doit contenir un chemin valide et accessible.  
+      // - Le paramètre `bufCrypteStandard_Clé` doit être un buffer non vide.  
+      //
+      // @postconditions
+      // - L’objet est prêt à chiffrer et déchiffrer des données via `Enregistre()` et `Charge()`.  
+      // - Les propriétés de chiffrement standard sont initialisées avec AES-256 en mode CTR.  
+      //
+      // @note
+      // - Le hachage SHA-256 est utilisé pour homogénéiser la taille de la clé.  
+      // - Le mode CTR (Counter Mode) permet un chiffrement parallèle et non linéaire, 
+      //   recommandé pour les flux de données.  
+      // - Cette surcharge du constructeur est utilisée pour les objets nécessitant 
+      //   un chiffrement fort et reproductible.  
+      //
+      // @license
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.  
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure Constructeur(sFichier_Chemin est une chaîne, bufCrypteStandard_Clé est un Buffer)
+      // Appel du constructeur parent de la classe WLR_Fichier
+      	WLR_Fichier:'Constructeur'(sFichier_Chemin)
+      
+      // Dérive la clé de chiffrement standard via SHA-256
+      	:m_CrypteStandard_Clé = HashChaîne(HA_SHA_256, bufCrypteStandard_Clé)	// Clé sécurisée sur 256 bits
+      
+      // Définit les paramètres standards de chiffrement AES
+      	:m_CrypteStandard_Algorithme 	= crypteAES256			// Advanced Encryption Standard (256 bits)
+      	:m_CrypteStandard_Mode        	= crypteCTR				// Counter Mode - chiffrement basé sur un compteur
+      	:m_CrypteStandard_Remplissage	= cryptePaddingPKCS		// Remplissage conforme PKCS#7
+      
+      //
+      CAS ERREUR:
+      	ErreurPropage
+     type : 589824
+   -
+     name : Destructeur
+     procedure_id : 1797595944250870114
+     type_code : 28
+     code : |1-
+      procédure Destructeur()
+     type : 655360
+   -
+     name : Enregistre
+     procedure_id : 1797597206972598167
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief
+      // Enregistre le contenu de l’objet fichier sur le disque avec chiffrement standard.
+      //
+      // @details
+      // Cette procédure publique assure la persistance du contenu de l’objet 
+      // en le sauvegardant sous forme de texte chiffré dans le fichier dont le chemin 
+      // est défini par le membre `:m_Chemin`.  
+      // 
+      // Les étapes principales sont les suivantes :  
+      // 1. Vérification et création du répertoire cible via `fRepExiste()` et `fRepCrée()` 
+      //    si nécessaire.  
+      // 2. Conversion du contenu (`:m_Contenu`) en buffer mémoire.  
+      // 3. Chiffrement du buffer via la méthode standard `CrypteStandard()` 
+      //    en utilisant la clé, l’algorithme, le mode et le remplissage définis 
+      //    dans les membres :  
+      //    - `:m_CrypteStandard_Clé`  
+      //    - `:m_CrypteStandard_Algorithme`  
+      //    - `:m_CrypteStandard_Mode`  
+      //    - `:m_CrypteStandard_Remplissage`  
+      // 4. Conversion du buffer chiffré en chaîne hexadécimale via `BufferVersHexa()` 
+      //    avant sauvegarde sur disque avec `fSauveTexte()`.  
+      // 
+      // En cas d’erreur (création du répertoire, accès disque, chiffrement ou écriture), 
+      // l’erreur est propagée via `ErreurPropage`.  
+      // Si le processus se déroule sans incident, la procédure retourne `Vrai`.
+      //
+      // @author
+      // Charly CanDo
+      //
+      // @date
+      // 2025-10-22
+      //
+      // @version
+      // 1.0
+      //
+      // @return
+      // - Vrai  : si le contenu a été correctement enregistré.  
+      // - Faux  : si l’enregistrement n’a pas pu être effectué ou en cas d’erreur.
+      //
+      // @error Gestion des erreurs :
+      // - Échec de création du répertoire cible.  
+      // - Erreur d’accès disque ou de permission d’écriture.  
+      // - Échec de chiffrement ou de conversion du buffer.  
+      // - Toute erreur rencontrée est propagée via `ErreurPropage`.  
+      //
+      // @preconditions
+      // - Le membre `:m_Chemin` doit contenir un chemin valide et accessible.  
+      // - Les paramètres de chiffrement (`:m_CrypteStandard_*`) doivent être initialisés.  
+      // - Le contenu à sauvegarder doit être stocké dans `:m_Contenu`.  
+      //
+      // @postconditions
+      // - Le fichier correspondant à `:m_Chemin` est créé ou remplacé.  
+      // - Le contenu enregistré est chiffré selon les paramètres de l’objet.  
+      //
+      // @note
+      // - Le répertoire cible est créé automatiquement s’il n’existe pas.  
+      // - Le chiffrement est effectué via AES (par défaut `crypteAES128` et `crypteCBC`).  
+      // - Cette procédure assure la cohérence et la traçabilité des écritures 
+      //   en respectant les conventions internes de WLRapti.  
+      //
+      // @license
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.  
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure Enregistre() : boolean
+      // Initialise la valeur de retour
+      	RETOUR = Faux
+      
+      // Vérifie la présence du répertoire cible, le crée si nécessaire
+      	SI PAS fRepExiste(:m_Chemin_Répertoire_Complet) ALORS
+      		fRepCrée(:m_Chemin_Répertoire_Complet)
+      	FIN
+      
+      // Conversion du contenu en buffer pour chiffrement
+      	bufBuffer est un Buffer = {":m_Contenu", indVariable}
+      
+      // Chiffrement du contenu puis sauvegarde sur disque
+      	fSauveTexte(:m_Chemin, BufferVersHexa(
+      		CrypteStandard(
+      			bufBuffer,
+      			:m_CrypteStandard_Clé,
+      			:m_CrypteStandard_Algorithme,
+      			:m_CrypteStandard_Mode,
+      			:m_CrypteStandard_Remplissage
+      		)
+      	))
+      
+      // Si tout s’est bien passé
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+      	ErreurPropage
+     type : 458752
+   -
+     name : Charge
+     procedure_id : 1797600209165070942
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief
+      // Charge le contenu du fichier depuis le disque en appliquant le déchiffrement standard.
+      //
+      // @details
+      // Cette procédure publique lit le fichier spécifié dans le membre `:m_Chemin`,
+      // puis reconstruit le contenu interne de l’objet en procédant à une opération
+      // inverse de celle effectuée par la procédure `Enregistre()`.  
+      // 
+      // Le processus de chargement se déroule selon les étapes suivantes :  
+      // 1. Lecture du fichier sous forme de texte hexadécimal via `fChargeTexte()`.  
+      // 2. Conversion de cette chaîne hexadécimale en buffer binaire via `HexaVersBuffer()`.  
+      // 3. Déchiffrement du buffer à l’aide de `DécrypteStandard()`, en utilisant les 
+      //    paramètres internes de chiffrement :  
+      //    - `:m_CrypteStandard_Clé`  
+      //    - `:m_CrypteStandard_Algorithme`  
+      //    - `:m_CrypteStandard_Mode`  
+      //    - `:m_CrypteStandard_Remplissage`  
+      // 4. Affectation du résultat déchiffré au membre `:m_Contenu`.  
+      // 
+      // Si toutes les étapes se déroulent correctement, la fonction retourne `Vrai`.  
+      // En cas d’erreur (fichier inexistant, corrompu, clé invalide, ou erreur d’accès),
+      // celle-ci est propagée via `ErreurPropage` et la fonction retourne `Faux`.
+      //
+      // @author
+      // Charly CanDo
+      //
+      // @date
+      // 2025-10-22
+      //
+      // @version
+      // 1.0
+      //
+      // @return
+      // - Vrai  : si le contenu a été correctement chargé et déchiffré.  
+      // - Faux  : si une erreur est survenue pendant le chargement.
+      //
+      // @error Gestion des erreurs :
+      // - Fichier introuvable ou non accessible.  
+      // - Erreur de lecture via `fChargeTexte()`.  
+      // - Erreur de conversion hexadécimale (`HexaVersBuffer()`).  
+      // - Erreur de déchiffrement (`DécrypteStandard()`).  
+      // - Toute erreur rencontrée est propagée via `ErreurPropage`.  
+      //
+      // @preconditions
+      // - Le fichier spécifié dans `:m_Chemin` doit exister et être accessible en lecture.  
+      // - Les paramètres de chiffrement doivent correspondre à ceux utilisés lors de l’enregistrement.  
+      //
+      // @postconditions
+      // - Le membre `:m_Contenu` contient la donnée déchiffrée du fichier.  
+      // - Aucun fichier temporaire n’est créé pendant le processus.  
+      //
+      // @note
+      // - Cette procédure est le pendant logique de `Enregistre()`.  
+      // - Le format du fichier doit être conforme à la structure hexadécimale chiffrée 
+      //   générée par la méthode `CrypteStandard()`.  
+      // - En cas de clé erronée ou de contenu modifié, le déchiffrement échoue 
+      //   et l’erreur est remontée via `ErreurPropage`.  
+      //
+      // @license
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.  
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure Charge() : boolean
+      // Initialise la valeur de retour par défaut
+      	RETOUR = Faux
+      
+      // Lecture, déchiffrement et restauration du contenu dans le membre interne
+      	{":m_Contenu", indVariable} = DécrypteStandard(
+      		HexaVersBuffer(fChargeTexte(:m_Chemin)),
+      		:m_CrypteStandard_Clé,
+      		:m_CrypteStandard_Algorithme,
+      		:m_CrypteStandard_Mode,
+      		:m_CrypteStandard_Remplissage
+      	)
+      
+      // Si tout s’est bien passé
+      	RENVOYER Vrai
+      
+      //
+      CAS ERREUR:
+      	ErreurPropage
+     type : 458752
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : Classe1
+resources :
+ string_res :
+  identifier : 0x18f257f8babc7a7e
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

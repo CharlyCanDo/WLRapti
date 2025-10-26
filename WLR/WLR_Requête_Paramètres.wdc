@@ -1,0 +1,495 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : WLR_Requête_Paramètres
+ major_version : 29
+ minor_version : 0
+ type : 4
+ description : ""
+ subtype : 0
+class :
+ identifier : 0x1782f2b2d284ef95
+ internal_properties : CQAAAAkAAAB2/vstTMCJbS/hlxjFxirSqKvCUuv8YxgpWyl7S3iA
+ code_elements :
+  type_code : 10
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may not use this file except in compliance with the License.<§cs:10§>
+      You may obtain a copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law or agreed to in writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+      See the License for the specific language governing permissions and<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+      WLR_Requête_Paramètres est une Classe
+      //
+      Public
+      // Table de paramètres et leurs valeurs associés, qui seront utilisés lors de l'exécution de la requête.
+      	m_tab est un tableau de WLR_Requête_Paramètre
+      fin
+     type : 131072
+   -
+     code : |1-
+      
+     type : 131074
+  procedures :
+   -
+     name : Constructeur
+     procedure_id : 1694183259694821362
+     type_code : 27
+     code : |1-
+      procédure Constructeur()
+     type : 589824
+   -
+     name : Destructeur
+     procedure_id : 1694183259694886898
+     type_code : 28
+     code : |1-
+      procédure Destructeur()
+     type : 655360
+   -
+     name : Ajoute
+     internal_properties : CQAAAAkAAABU36Z1OP9kfMIPSLLouX9YNlqQDYCKy5zIklJfSm4ZjXGSyHJ53JGhEsD6heDWKIBC4fI01n2lmaYZRInfhkwEmKrOgqhB+fQigAotxRzzw/xz7TEgZ/qYTnaWTBS2J54OVyYhp47zr2SQ0GHj2t+o9Hu2KkMqCEkCuosdKYZbPSVnV09jHQ/+M3xAwQuXLoQu40qpkrzHQuMzHJauT2du2/4Zmm98crf9pHp7L7XLQWjjYd7agUGJADXN
+     procedure_id : 1694183259694952434
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief Ajoute un paramètre à un tableau de paramètres de requête HFSQL.
+      // 
+      // @author 
+      // Charly CanDo
+      // 
+      // @date 
+      // 2024-12-24
+      // 
+      // @version 
+      // 1.0
+      // 
+      // @details 
+      // Cette procédure ajoute un paramètre à un tableau de paramètres. Elle vérifie d'abord si un 
+      // paramètre avec le même nom existe déjà dans le tableau. Si c'est le cas, une erreur est déclenchée.
+      // Si le nom du paramètre est unique, le paramètre est ajouté au tableau et l'indice d'ajout est retourné.
+      //
+      // @param cWLR_Requête_Paramètre (WLR_Requête_Paramètre) 
+      // Le paramètre à ajouter au tableau. Ce paramètre contient un nom et une valeur associés.
+      //
+      // @return (entier) 
+      // - L'indice de l'ajout dans le tableau si l'ajout est réussi.
+      // - -1 si une erreur se produit ou si le paramètre avec le même nom existe déjà.
+      //
+      // @error Gestion des erreurs :
+      // - Si un paramètre avec le même nom existe déjà dans le tableau, une erreur est déclenchée avec le message 
+      //   "L’élément '[%cWLR_Requête_Paramètre.m_Nom%] existe déjà dans le tableau."
+      //
+      //
+      // @postconditions 
+      // - Le paramètre est ajouté au tableau si son nom est unique.
+      //
+      // @example 
+      // // Exemple d'utilisation
+      // cParamètre est un WLR_Requête_Paramètre
+      // cParamètre.m_Nom = "NomParamètre"
+      // cParamètre.m_Valeur = "Valeur"
+      // Si Ajoute(cParamètre) <> -1 Alors
+      //    Info("Paramètre ajouté avec succès.")
+      // Sinon
+      //    Info("Échec de l'ajout du paramètre.")
+      // Fin
+      //
+      // @note 
+      // - Cette procédure est utilisée pour gérer dynamiquement les paramètres d'une requête HFSQL.
+      //
+      // @license 
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure Ajoute(cWLR_Requête_Paramètre est un WLR_Requête_Paramètre dynamique)  : entier
+      // Initialise la valeur de retour à -1 pour indiquer un échec par défaut.
+      	RETOUR = -1
+      // Recherche dans le tableau `:m_tab` un élément avec le même nom que celui du paramètre fourni.
+      	nI est un entier = TableauCherche(:m_tab, tcLinéaire, ":m_Nom", cWLR_Requête_Paramètre.m_Nom)
+      // Vérifie si un élément avec le même nom existe déjà dans le tableau.
+      	SI nI <> -1 ALORS
+      	// Déclenche une erreur si le nom du paramètre existe déjà dans le tableau.
+      		ErreurDéclenche(1, "L’élément '[%cWLR_Requête_Paramètre.m_Nom%] existe déjà dans le tableau.")
+      	// Retourne immédiatement en cas d'erreur.
+      		RETOUR
+      	FIN
+      // Ajoute le paramètre fourni au tableau et renvoie l'indice de l'ajout.
+      	RENVOYER TableauAjoute(:m_tab, cWLR_Requête_Paramètre)
+      //+
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : Ajoute
+     internal_properties : CQAAAAkAAAAk77YFKM+UbDIfuIIYiY9IxirgXfBa+4w44kJvun4p/YFimMKp7IGRAlBqVZAm+HASscKEho3ViZZptNmP1ty0aHreklhR6eQSkHo9NSzD8wzD9WGQF8poTrbm3HTuL9Y2f96Zf0Z7N7QgYJHTyu+45GumOjM6GFkSitvNmTYrDRVXR19TbV9OQ0yQsTtH/tSeUzq5goyXkjPDrAbeP3d+y+4Jql9MQoeNNIpr3+UbEVjTUe7KkVGZEAUd
+     procedure_id : 1694183259694952434
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief Ajoute un paramètre à un tableau de requêtes HFSQL en créant directement 
+      // le nom et la valeur.
+      // 
+      // @author 
+      // Charly CanDo
+      // 
+      // @date 
+      // 2024-12-30
+      // 
+      // @version 
+      // 1.1
+      // 
+      // @details 
+      // Cette procédure permet d'ajouter un paramètre au tableau `:m_tab` en créant un objet 
+      // `WLR_Requête_Paramètre` directement avec les valeurs de nom (`sNom`) et de valeur 
+      // (`sValeur`). Une fois l'objet créé, elle appelle la procédure `Ajoute` pour ajouter ce 
+      // paramètre au tableau. Si un paramètre avec le même nom existe déjà, une erreur est déclenchée.
+      //
+      // @param sNom (chaîne)
+      // Le nom du paramètre à ajouter.
+      //
+      // @param sValeur (chaîne)
+      // La valeur du paramètre à ajouter.
+      //
+      // @return (entier) 
+      // - **Indice de l'ajout** : Si le paramètre est ajouté avec succès au tableau.
+      // - **-1** : En cas d'erreur (par exemple, si le paramètre existe déjà).
+      //
+      // @error Gestion des erreurs :
+      // - Déclenche une erreur si un paramètre avec le même nom existe déjà dans le tableau.
+      // - Propage les erreurs survenues lors de l'exécution.
+      //
+      // @preconditions 
+      // - Le tableau `:m_tab` doit être initialisé avant l'appel.
+      // - Les chaînes `sNom` et `sValeur` doivent être correctement définies.
+      //
+      // @postconditions 
+      // - Si l'ajout est réussi, le tableau contient le nouveau paramètre et retourne son indice.
+      //
+      // @example 
+      // // Exemple d'utilisation
+      // SI Ajoute("Param1", "Valeur1") <> -1 ALORS
+      //    Info("Paramètre ajouté avec succès.")
+      // SINON
+      //    Info("Échec de l'ajout du paramètre.")
+      // FIN
+      //
+      // @note 
+      // - Cette procédure simplifie l'ajout d'un paramètre sans avoir besoin d'allouer explicitement 
+      //   un objet `WLR_Requête_Paramètre` avant.
+      // - La logique sous-jacente de vérification des doublons et d'ajout est héritée de la procédure `Ajoute`.
+      //
+      // @license 
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure Ajoute(sNom est une chaine, local sValeur est une chaîne) : entier
+      // Initialise la valeur de retour à -1 pour indiquer un échec par défaut.
+      	RETOUR = -1
+      // Crée un nouvel objet `WLR_Requête_Paramètre` pour représenter le paramètre.
+      	cWLR_Requête_Paramètre est un WLR_Requête_Paramètre
+      //
+      	cWLR_Requête_Paramètre.m_Nom 		= sNom
+      	cWLR_Requête_Paramètre.m_Valeur	= sValeur
+      // Appelle la procédure `Ajoute` pour ajouter l'objet paramètre au tableau de requêtes.
+      	RENVOYER :Ajoute(cWLR_Requête_Paramètre)
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 458753
+   -
+     name : Supprime
+     internal_properties : CQAAAAkAAAC48OIcdzWGBTVKpQzJ+A3/dNtGtFpncgwVNKhoY5IjA3gFvKhABd2N2/3gI6v5qVKMwQ4tiMzbKmhOnn3URmhTQDBiiQXmxNclf+O6xxRQ5dhcnbOja5yvrt+PRyjZNyLQ8ot6LfNhRky2qXBPPJxnh/t6ED7e50ub+dEz/h6aIpQJ2+Hzk7vosmx5hMmK9g6YudLQ2K3ZuEdhhEXz0w1WSoROFCKi8/SYdbVlppnkQLctXTGzNC2u1JtUbw==
+     procedure_id : 1694183259695017970
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief Supprime un paramètre du tableau de paramètres de requête.
+      // 
+      // @author 
+      // Charly CanDo
+      // 
+      // @date 
+      // 2024-12-24
+      // 
+      // @version 
+      // 1.0
+      // 
+      // @details 
+      // Cette procédure permet de supprimer un paramètre spécifié par son nom dans le tableau 
+      // des paramètres de requête. Si le paramètre n'est pas trouvé dans le tableau, une erreur
+      // est déclenchée. La fonction retourne `Vrai` si la suppression est réussie, et `Faux` si 
+      // elle échoue (en cas d'élément inexistant).
+      //
+      // @param cWLR_Requête_Paramètre (WLR_Requête_Paramètre) 
+      // Le paramètre à supprimer, identifié par son nom (`m_Nom`).
+      //
+      // @return (booléen) 
+      // - **Vrai** : Si le paramètre a été trouvé et supprimé avec succès.
+      // - **Faux** : Si le paramètre n'existe pas dans le tableau, après une erreur déclenchée.
+      //
+      // @error Gestion des erreurs :
+      // - Si le paramètre n'existe pas dans le tableau, une erreur est déclenchée avec le message 
+      //   "L’élément '[%cWLR_Requête_Paramètre.m_Nom%] n'existe pas le tableau."
+      //
+      // @postconditions 
+      // - La fonction retourne un booléen indiquant si la suppression du paramètre a été réussie ou non.
+      //
+      // @example 
+      // // Exemple d'utilisation
+      // cParamètre est un WLR_Requête_Paramètre
+      // cParamètre.m_Nom = "NomParamètre"
+      // Si Supprime(cParamètre) Alors
+      //    Info("Paramètre supprimé.")
+      // Sinon
+      //    Info("Paramètre non trouvé.")
+      // Fin
+      //
+      // @note 
+      // - Cette fonction est utilisée pour supprimer un paramètre du tableau de paramètres de requête 
+      //   en fonction de son nom.
+      //
+      // @license 
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure Supprime(cWLR_Requête_Paramètre est un WLR_Requête_Paramètre dynamique) : boolean
+      // Initialise la valeur de retour à 'Faux' pour indiquer un échec par défaut.
+          RETOUR = Faux
+      // Recherche le paramètre dans le tableau par son nom.
+          nI est un entier = TableauCherche(:m_tab, tcLinéaire, ":m_Nom", cWLR_Requête_Paramètre.m_Nom)
+      // Vérifie si le paramètre n'a pas été trouvé dans le tableau.
+          SI nI = -1 ALORS
+      	// Si le paramètre n'existe pas, déclenche une erreur.
+      		ErreurDéclenche(1, "L’élément '[%cWLR_Requête_Paramètre.m_Nom%] n'existe pas le tableau.")        
+      	// Retourne immédiatement en cas d'erreur, le paramètre n'a pas été trouvé.
+              RETOUR
+          FIN
+      // Supprime le paramètre trouvé dans le tableau à la position indiquée par l'indice 'nI'.
+      	TableauSupprime(:m_tab, nI) 
+      // Si le paramètre existe, retourne 'Vrai' pour indiquer que la suppression a réussi.
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : Supprime
+     internal_properties : CQAAAAkAAAAIINJMp8X2VQUaldy5iP0vRIs2ZAq3IhwlxFh4U6KT8wj1rJiwFc3dK03QcxuJmUKcMT4duByL+jieTk1E1tgD0ODSeTW2NOd1z1MKd2QAFWgMTWujyywvHh8vxzjJn8oo+iMyBRuZLnxm2QDfjMwX10vKQA4OF3vLqQHDTq4KkmRZq5FDQ2sY4lxplNma5n5oiSIAqJ3JqHdR9NVDY/1GWpReBDJSoyTIJeU1dqnUsAf9rWGDZF1ehMsEvw==
+     procedure_id : 1694183259695017970
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief Supprime un paramètre du tableau de paramètres de requête en utilisant son nom.
+      // 
+      // @author 
+      // Charly CanDo
+      // 
+      // @date 
+      // 2024-12-24
+      // 
+      // @version 
+      // 1.0
+      // 
+      // @details 
+      // Cette procédure permet de supprimer un paramètre spécifié par son nom. Elle crée un 
+      // objet `WLR_Requête_Paramètre` avec le nom donné, puis appelle la procédure 
+      // `Supprime` pour effectuer la suppression du paramètre dans le tableau.
+      //
+      // @param sNom (chaîne) 
+      // Le nom du paramètre à supprimer du tableau de paramètres de requête.
+      //
+      // @return (booléen) 
+      // - **Vrai** : Si le paramètre a été trouvé et supprimé avec succès.
+      // - **Faux** : Si le paramètre n'existe pas dans le tableau, après une erreur déclenchée.
+      //
+      // @error Gestion des erreurs :
+      // - Si une erreur se produit lors de l'appel de la procédure `Supprime`, elle est propagée.
+      //
+      // @preconditions 
+      // - Le nom du paramètre (`sNom`) doit être valide et exister dans le tableau des paramètres.
+      //
+      // @postconditions 
+      // - La fonction retourne un booléen indiquant si la suppression du paramètre a été réussie ou non.
+      //
+      // @example 
+      // // Exemple d'utilisation
+      // Si Supprime("NomParamètre") Alors
+      //    Info("Paramètre supprimé.")
+      // Sinon
+      //    Info("Paramètre non trouvé.")
+      // Fin
+      //
+      // @note 
+      // - Cette fonction est utilisée pour faciliter la suppression d'un paramètre en utilisant
+      //   uniquement son nom, sans avoir besoin de créer manuellement un objet `WLR_Requête_Paramètre`.
+      //
+      // @license 
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure Supprime(sNom est une chaine)  : boolean
+      // Initialise la valeur de retour à 'Faux' pour indiquer un échec par défaut.
+          RETOUR = Faux
+      // Crée un objet de type WLR_Requête_Paramètre pour représenter le paramètre à supprimer.
+          cWLR_Requête_Paramètre est un WLR_Requête_Paramètre
+      // Affecte le nom spécifié à l'objet `cWLR_Requête_Paramètre` afin de définir le paramètre à supprimer.
+          cWLR_Requête_Paramètre.m_Nom = sNom
+      // Appelle la fonction `Supprime` en passant l'objet `cWLR_Requête_Paramètre` pour procéder à la suppression.
+          RENVOYER :Supprime(cWLR_Requête_Paramètre)
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 458753
+   -
+     name : SupprimeTout
+     internal_properties : CQAAAAkAAABcTND3g58flBqUkEZ2GKYLswGpHNgftA2PJ7OrByNFtx0lglrWy0v9qWbBMXlsvQNaBBkFdy55V42Dd1Si2NSmmNDRBDP6E6WEWLIZgAQ+gSWeHIlOddK85g39cAwAMRyUV318kopBDYFK+5ACaNHUkb6oAKFXtXo8lU89WagByXiebbecJkWZSQFwj2FzTuqmhK7Tnh8ujboF5ebLmq7nRgb5CrCcsiaT3TzM29FltbFOk/CEaGSbp+Gy+G+KX0TX
+     procedure_id : 1694183259695083506
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief Supprime tous les paramètres du tableau de paramètres de requête.
+      // 
+      // @author 
+      // Charly CanDo
+      // 
+      // @date 
+      // 2024-12-24
+      // 
+      // @version 
+      // 1.0
+      // 
+      // @details 
+      // Cette procédure supprime tous les éléments du tableau de paramètres de requête
+      // en appelant la fonction `TableauSupprimeTout` sur le tableau `:m_tab`. Si la suppression
+      // est réussie, la fonction retourne `Vrai`. Si une erreur survient, la gestion de l'erreur
+      // est déclenchée et propagée.
+      //
+      // @return (booléen) 
+      // - **Vrai** : Si tous les paramètres ont été supprimés avec succès.
+      // - **Faux** : Si une erreur s'est produite durant la suppression.
+      //
+      // @error Gestion des erreurs :
+      // - Si une erreur se produit pendant l'exécution, celle-ci est propagée grâce à 
+      //   la fonction `ErreurPropage`.
+      //
+      // @postconditions 
+      // - Tous les éléments du tableau `:m_tab` sont supprimés.
+      // 
+      // @example 
+      // // Exemple d'utilisation
+      // Si SupprimeTout() Alors
+      //    Info("Tous les paramètres ont été supprimés.")
+      // Sinon
+      //    Info("Une erreur s'est produite lors de la suppression.")
+      // Fin
+      //
+      // @note 
+      // - Cette fonction est utilisée pour vider totalement le tableau des paramètres.
+      // 
+      // @license 
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure SupprimeTout()  : boolean
+      //
+      	RETOUR = Faux
+      // Supprime tous les paramètres
+      	tableausupprimetout(:m_tab)
+      //
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage 
+     type : 458752
+   -
+     name : Cherche
+     internal_properties : CQAAAAkAAABjYnLJ+mHBLDH02qaDJ/s4i0DhoXbsAncz/oshe1cIFEhAoUQ4/pJaHC6pfR0r+g4G2o3qdSBPHzkXJBKRSsnGlM4VZ4f2Do8ZYY0lpQxhNX0lX5AG4WHscwX/jLL2Y2jz9mfT6AwSVYg5XfeKpKEUD9xbuJCwvRW0+5LNqt5n76YMSD1qMEJyaQPNEVKlf1wGJhDTH0Y6Zp+zDeiwotMx1xwGR2yVt9SECq8QwdKT090emCXf7h8QxX0=
+     procedure_id : 1694183259695149042
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief Recherche un paramètre dans le tableau en fonction de son nom.
+      // 
+      // @author 
+      // Charly CanDo
+      // 
+      // @date 
+      // 2024-12-24
+      // 
+      // @version 
+      // 1.0
+      // 
+      // @details 
+      // Cette procédure permet de rechercher un paramètre dans le tableau `:m_tab`
+      // en fonction de son nom. Si le paramètre est trouvé, il est retourné. Sinon, la
+      // fonction retourne `Null`.
+      // 
+      // @param sNom (chaîne) 
+      // Le nom du paramètre à rechercher dans le tableau.
+      //
+      // @return (WLR_Requête_Paramètre) 
+      // - Le paramètre trouvé dans le tableau si présent.
+      // - `Null` si le paramètre n'est pas trouvé.
+      //
+      // @error Gestion des erreurs :
+      // - Si une erreur se produit lors de la recherche, l'exception est propagée.
+      //
+      // @postconditions 
+      // - La fonction retourne le paramètre correspondant à `sNom` ou `Null`.
+      //
+      // @example 
+      // // Exemple d'utilisation
+      // cParamètre est une chaîne = "NomParamètre"
+      // cResultat est un WLR_Requête_Paramètre
+      // cResultat = Cherche(cParamètre)
+      // Si cResultat <> Null Alors
+      //    Info("Paramètre trouvé : " + cResultat.m_Nom)
+      // Sinon
+      //    Info("Paramètre non trouvé.")
+      // Fin
+      //
+      // @note 
+      // - Cette fonction est utile pour récupérer un paramètre spécifique dans le tableau,
+      //   basé sur son nom.
+      //
+      // @license 
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure Cherche(sNom est une chaine) : WLR_Requête_Paramètre
+      // Initialise la valeur de retour à 'Null' pour indiquer l'absence du paramètre par défaut.
+          RETOUR = Null
+      // Recherche le paramètre dans le tableau `:m_tab` en fonction de son nom.
+          nI est un entier = TableauCherche(:m_tab, tcLinéaire, ":m_Nom", sNom)
+      // Vérifie si le paramètre a été trouvé dans le tableau.
+          SI nI <> -1 ALORS
+          // Si le paramètre est trouvé, le retourne.
+              RENVOYER :m_tab[nI]
+          FIN
+       // Si aucune erreur, retourne 'Null' par défaut.
+      // 
+      CAS ERREUR:
+      	ErreurPropage
+     type : 458752
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : Classe1
+resources :
+ string_res :
+  identifier : 0x176aa214007ad65f
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

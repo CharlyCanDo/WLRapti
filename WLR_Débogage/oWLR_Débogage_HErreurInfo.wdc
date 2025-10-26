@@ -1,0 +1,666 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : oWLR_Débogage_HErreurInfo
+ major_version : 29
+ minor_version : 0
+ type : 4
+ description : ""
+ subtype : 0
+class :
+ identifier : 0x18e95a69760b08b6
+ internal_properties : CQAAAAkAAAB2/vstTMCJbS/hlxjFxirSqKvCUuv8YxgpWyl7S3iA
+ code_elements :
+  type_code : 10
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may not use this file except in compliance with the License.<§cs:10§>
+      You may obtain a copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law or agreed to in writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+      See the License for the specific language governing permissions and<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+      
+      // https://doc.pcsoft.fr/?3044071
+      oWLR_Débogage_HErreurInfo est une Classe
+      	hérite de oWLR_Débogage
+      //
+      PRIVÉE
+      	<bloc hErr>
+      	// Code d'erreur renvoyé par ADO. Le message correspondant peut être connu avec la constante hErrMessageADO.
+      		mp_hErrADO					est une chaine, serialize = "m_hErrADO"
+      	//  Code d'erreur renvoyé par la base de données. Le message correspondant peut être connu avec la constante hErrMessageBase
+      		mp_hErrBase					est une chaîne, serialize = "m_hErrBase"
+      	// Numéro de la dernière erreur déclenchée par le moteur HFSQL.	
+      		mp_hErrCode					est une entier, serialize = "m_hErrCode"
+      	// 	Numéro de l'erreur système associée (si elle existe)
+      		mp_hErrCodeSystème			est une entier, serialize = "m_hErrCodeSystème"
+      	// Toutes les informations de l'erreur (ligne de l'erreur, traitement en cours, ...).
+      		mp_hErrComplet				est une chaine, serialize = "m_hErrComplet"
+      	// Nom complet du fichier de données (" .FIC") associé à l'erreur.
+      		mp_hErrFIC					est une chaine, serialize = "m_hErrFIC"
+      	// 	Nom logique du fichier de données associé à l'erreur
+      		mp_hErrFichier				est une chaine, serialize = "m_hErrFichier"
+      	// Lors d'une erreur de blocage (la fonction HErreurBlocage renvoie Vrai ou l'erreur 70100), cette constante permet de renvoyer les informations sur le blocage.
+      		mp_hErrInfoBlocage			est une chaine, serialize = "m_hErrInfoBlocage"
+      	// 	Informations sur la couche client utilisée par le Connecteur Natif ayant renvoyé l'erreur.
+      		mp_hErrInfoClient			est une chaine, serialize = "m_hErrInfoClient"
+      	// Informations spécifiques au débogage du problème rencontré. Ces informations ne doivent être affichées et communiquées qu'en cas de demande expresse de PC SOFT.
+      		mp_hErrInfoDebug			est une chaine, serialize = "m_hErrInfoDebug"
+      	// Informations sur le serveur utilisé par le Connecteur Natif ayant renvoyé l'erreur.
+      		mp_hErrInfoServeur			est une chaine, serialize = "m_hErrInfoServeur"
+      	// 	Nom de la liaison associée à l'erreur.
+      		mp_hErrLiaison				est une chaine, serialize = "m_hErrLiaison"
+      	// Liste des fichiers de données HFSQL en erreur.
+      		mp_hErrListeFic				est une chaine, serialize = "m_hErrListeFic"
+      	// Message associé à l'erreur
+      		mp_hErrMessage				est une chaine, serialize = "m_hErrMessage"
+      	// Message correspondant à l'erreur renvoyée par ADO (hErrADO).
+      		mp_hErrMessageADO			est une chaine, serialize = "m_hErrMessageADO"
+      	//  Message correspondant à l'erreur renvoyée par la base de données
+      		mp_hErrMessageBase			est une chaine, serialize = "m_hErrMessageBase"
+      	// Message correspondant à l'erreur renvoyée par le provider d'accès natif
+      		mp_hErrMessageNatif			est une chaine, serialize = "m_hErrMessageNatif"
+      	// Message correspondant à l'erreur renvoyée par le système lors d'une connexion OLE DB
+      		mp_hErrMessageOLEDB			est une chaine, serialize = "m_hErrMessageOLEDB"
+      	// 	Message de l'erreur système associée (si elle existe)
+      		mp_hErrMessageSystème		est une chaine, serialize = "m_hErrMessageSystème"
+      	// 	Nom complet du fichier mémo (".MMO") associé à l'erreur
+      		mp_hErrMMO					est une chaine, serialize = "m_hErrMMO"
+      	// 	Code d'erreur renvoyé par la DLL utilisée pour le Connecteur Natif.
+      		mp_hErrNatif				est une chaine, serialize = "m_hErrNatif"
+      	// 	Nom complet du fichier d'index (" .NDX") associé à l'erreur.
+      		mp_hErrNDX					est une chaine, serialize = "m_hErrNDX"
+      	// 	Numéro de l'enregistrement associé à l'erreur
+      		mp_hErrNumEnr				est une chaine, serialize = "m_hErrNumEnr"
+      	// 	Code d'erreur renvoyé par le système lors d'un accès par une connexion OLE DB.
+      		mp_hErrOLEDB				est une chaine, serialize = "m_hErrOLEDB"
+      	// 	Position de l'erreur SQL dans le code SQL de la requête exécutée par la fonction HExécuteRequêteSQL.
+      		mp_hErrPositionErreurSQL	est une chaine, serialize = "m_hErrPositionErreurSQL"
+      	// 	Nom de la rubrique associée à l'erreur.
+      		mp_hErrRubrique				est une chaine, serialize = "m_hErrRubrique"
+      	// Nom du serveur HFSQL Client/Serveur qui provoque l'erreur.
+      		mp_hErrServeur				est une chaine, serialize = "m_hErrServeur"
+      	// Nom complet du fichier de l'analyse (fichier .WDD) associé à l'erreur
+      		mp_hErrWDD					est une chaine, serialize = "m_hErrWDD"
+      	<fin>
+      //
+      	<bloc hInfoAnalyse>
+      	// Informations sur l'analyse
+      		mp_hInfoAnalyse				est une chaine, serialize = "m_hInfoAnalyse"
+      	// GUID de l'analyse
+      		mp_hInfoAnalyse_GUID		est une chaine, serialize = "m_hInfoAnalyse_GUID"
+      	// Numéro de génération	de l'analyse
+      		mp_hInfoAnalyse_Version		est un  entier, serialize = "m_hInfoAnalyse_Version"
+      	<fin>
+      //
+      	<bloc hErrPile>
+      	// 	Pile des appels WLangage
+      		mp_hErrPile					est une chaine, serialize = "m_hErrPile"
+      	<FIN>
+      FIN
+     type : 131072
+  procedures :
+   -
+     name : Constructeur
+     procedure_id : 1795065335482419382
+     type_code : 27
+     code : |1-
+      procédure Constructeur(sMotDePasse_WDD est une chaîne = "")
+      //
+      	oWLR_Débogage:'Constructeur'(WLR_Débogage_Type_HErreur)
+      //
+      	<bloc hErr>
+      		:mp_hErrADO					= HErreurInfo(hErrADO)
+      		:mp_hErrBase				= HErreurInfo(hErrBase)
+      		:mp_hErrCode				= HErreurInfo(hErrCode)
+      		:mp_hErrCodeSystème			= HErreurInfo(hErrCodeSystème)
+      		:mp_hErrComplet				= HErreurInfo(hErrComplet)
+      		:mp_hErrFIC					= HErreurInfo(hErrFIC)
+      		:mp_hErrFichier				= HErreurInfo(hErrFichier)
+      		:mp_hErrInfoBlocage			= HErreurInfo(hErrInfoBlocage)
+      		:mp_hErrInfoClient			= HErreurInfo(hErrInfoClient)
+      		:mp_hErrInfoDebug			= HErreurInfo(hErrInfoDebug)
+      		:mp_hErrInfoServeur			= HErreurInfo(hErrInfoServeur)
+      		:mp_hErrLiaison				= HErreurInfo(hErrLiaison)
+      		:mp_hErrListeFic			= HErreurInfo(hErrListeFic)
+      		:mp_hErrMessage				= HErreurInfo(hErrMessage)
+      		:mp_hErrMessageADO			= HErreurInfo(hErrMessageADO)
+      		:mp_hErrMessageBase			= HErreurInfo(hErrMessageBase)
+      		:mp_hErrMessageNatif		= HErreurInfo(hErrMessageNatif)
+      		:mp_hErrMessageOLEDB		= HErreurInfo(hErrMessageOLEDB)
+      		:mp_hErrMessageSystème		= HErreurInfo(hErrMessageSystème)
+      		:mp_hErrMMO					= HErreurInfo(hErrMMO)
+      		:mp_hErrNatif				= HErreurInfo(hErrNatif)
+      		:mp_hErrNDX					= HErreurInfo(hErrNDX)
+      		:mp_hErrNumEnr				= HErreurInfo(hErrNumEnr)
+      		:mp_hErrOLEDB				= HErreurInfo(hErrOLEDB)
+      		:mp_hErrPositionErreurSQL	= HErreurInfo(hErrPositionErreurSQL)
+      		:mp_hErrRubrique			= HErreurInfo(hErrRubrique)
+      		:mp_hErrServeur				= HErreurInfo(hErrServeur)
+      		:mp_hErrWDD					= HErreurInfo(hErrWDD)
+      	<fin>
+      //
+      	<bloc hInfoAnalyse>
+      		:mp_hInfoAnalyse			= HInfoAnalyse("", sMotDePasse_WDD)
+      		:mp_hInfoAnalyse_GUID		= ExtraitChaîne(:mp_hInfoAnalyse, 1, RC)
+      		:mp_hInfoAnalyse_Version	= ExtraitChaîne(:mp_hInfoAnalyse, 2, RC)
+      	<FIN>
+      //
+      	<bloc hErrPile>
+      		:mp_hErrPile				= Erreurinfo(errpile)
+      	<FIN>
+      //
+      cas erreur:
+      	erreurpropage
+     type : 589824
+   -
+     name : Destructeur
+     procedure_id : 1795065335482484918
+     type_code : 28
+     code : |1+
+      procédure Destructeur()
+      
+     type : 655360
+  properties :
+   -
+     name : m_hErrADO
+     identifier : 0x18e976b159e08561
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_hErrADO() : chaîne Unicode
+         	renvoyer :mp_hErrADO
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_hErrBase
+     identifier : 0x18e976b859e19fa0
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_hErrBase() : chaîne Unicode
+         	renvoyer :mp_hErrBase
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_hErrCode
+     identifier : 0x18e976bd59e2b27c
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_hErrCode() : entier
+         	renvoyer :mp_hErrCode
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_hErrCodeSystème
+     identifier : 0x18e976c159e3c400
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_hErrCodeSystème() : entier
+         	renvoyer :mp_hErrCodeSystème
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_hErrComplet
+     identifier : 0x18e976c659e4d575
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_hErrComplet() : chaîne Unicode
+         	renvoyer :mp_hErrComplet
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_hErrFIC
+     identifier : 0x18e976cb59e5e8de
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_hErrFIC() : chaîne Unicode
+         	renvoyer :mp_hErrFIC
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_hErrFichier
+     identifier : 0x18e976cf59e6fa04
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_hErrFichier() : chaîne Unicode
+         	renvoyer :mp_hErrFichier
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_hErrInfoBlocage
+     identifier : 0x18e976d459e70d5d
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_hErrInfoBlocage() : chaîne Unicode
+         	renvoyer :mp_hErrInfoBlocage
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_hErrInfoClient
+     identifier : 0x18e976d959e81f7e
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_hErrInfoClient() : chaîne Unicode
+         	renvoyer :mp_hErrInfoClient
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_hErrInfoDebug
+     identifier : 0x18e976dd59e92eef
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_hErrInfoDebug() : chaîne Unicode
+         	renvoyer :mp_hErrInfoDebug
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_hErrInfoServeur
+     identifier : 0x18e976e159ea4035
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_hErrInfoServeur() : chaîne Unicode
+         	renvoyer :mp_hErrInfoServeur
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_hErrLiaison
+     identifier : 0x18e976e659eb5275
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_hErrLiaison() : chaîne Unicode
+         	renvoyer :mp_hErrLiaison
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_hErrListeFic
+     identifier : 0x18e976ea59ec64f3
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_hErrListeFic() : chaîne Unicode
+         	renvoyer :mp_hErrListeFic
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_hErrMessage
+     identifier : 0x18e976f059ed79d3
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_hErrMessage() : chaîne Unicode
+         	renvoyer :mp_hErrMessage
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_hErrMessageADO
+     identifier : 0x18e976fc59eeaba1
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_hErrMessageADO() : chaîne Unicode
+         	renvoyer :mp_hErrMessageADO
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_hErrMessageBase
+     identifier : 0x18e9770059efba85
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_hErrMessageBase() : chaîne Unicode
+         	renvoyer :mp_hErrMessageBase
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_hErrMessageNatif
+     identifier : 0x18e9770559f0cc29
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_hErrMessageNatif() : chaîne Unicode
+         	renvoyer :mp_hErrMessageNatif
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_hErrMessageOLEDB
+     identifier : 0x18e9770a59f1e0bb
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_hErrMessageOLEDB() : chaîne Unicode
+         	renvoyer :mp_hErrMessageOLEDB
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_hErrMessageSystème
+     identifier : 0x18e9770f59f2f50e
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_hErrMessageSystème() : chaîne Unicode
+         	renvoyer :mp_hErrMessageSystème
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_hErrMMO
+     identifier : 0x18e9771459f3072e
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_hErrMMO() : chaîne Unicode
+         	renvoyer :mp_hErrMMO
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_hErrNatif
+     identifier : 0x18e9771959f4194f
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_hErrNatif() : chaîne Unicode
+         	renvoyer :mp_hErrNatif
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_hErrNDX
+     identifier : 0x18e9771d59f52a08
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_hErrNDX() : chaîne Unicode
+         	renvoyer :mp_hErrNDX
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_hErrNumEnr
+     identifier : 0x18e9772259f63fc3
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_hErrNumEnr() : chaîne Unicode
+         	renvoyer :mp_hErrNumEnr
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_hErrOLEDB
+     identifier : 0x18e9772759f7531c
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_hErrOLEDB() : chaîne Unicode
+         	renvoyer :mp_hErrOLEDB
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_hErrPositionErreurSQL
+     identifier : 0x18e9772b59f862ac
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_hErrPositionErreurSQL() : chaîne Unicode
+         	renvoyer :mp_hErrPositionErreurSQL
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_hErrRubrique
+     identifier : 0x18e9772f59f97152
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_hErrRubrique() : chaîne Unicode
+         	renvoyer :mp_hErrRubrique
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_hErrServeur
+     identifier : 0x18e9773659fa8d85
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_hErrServeur() : chaîne Unicode
+         	renvoyer :mp_hErrServeur
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_hErrWDD
+     identifier : 0x18e9773b59fba1c9
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_hErrWDD() : chaîne Unicode
+         	renvoyer :mp_hErrWDD
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_hInfoAnalyse
+     identifier : 0x18ea5c45b26c5388
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_hInfoAnalyse() : chaîne Unicode
+         	renvoyer :mp_hInfoAnalyse
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_hInfoAnalyse_GUID
+     identifier : 0x18ea5c4cb26d7067
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_hInfoAnalyse_GUID() : chaîne Unicode
+         	renvoyer :mp_hInfoAnalyse_GUID
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_hInfoAnalyse_Version
+     identifier : 0x18ea5c55b26e92c4
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_hInfoAnalyse_Version() : entier
+         	renvoyer :mp_hInfoAnalyse_Version
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_hErrPile
+     identifier : 0x18ea5dcfb26f565a
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_hErrPile() : chaîne Unicode
+         	renvoyer :mp_hErrPile
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : Classe1
+resources :
+ string_res :
+  identifier : 0x18e95a637608f405
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

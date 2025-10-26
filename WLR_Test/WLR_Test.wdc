@@ -1,0 +1,933 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : WLR_Test
+ major_version : 29
+ minor_version : 0
+ type : 4
+ description : ""
+ subtype : 0
+class :
+ identifier : 0x1776f1e1021cf1a5
+ internal_properties : CQAAAAkAAAB2/vstTMCJbS/hlxjFxirSqKvCUuv8YxgpWyl7S3iA
+ code_elements :
+  type_code : 10
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may not use this file except in compliance with the License.<§cs:10§>
+      You may obtain a copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law or agreed to in writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+      See the License for the specific language governing permissions and<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+      // ============================================================================
+      // @class WLR_Test
+      //
+      // @brief Classe pour la gestion des tests unitaires.
+      //
+      // @details
+      // La classe `WLR_Test` fournit les outils nécessaires pour organiser, exécuter et analyser
+      // des tests unitaires. Elle inclut des fonctionnalités pour mesurer la durée des traitements,
+      // capturer les différences de mémoire, et enregistrer les résultats des tests dans un répertoire
+      // de travail structuré.
+      //
+      // @author
+      // Charly CanDo
+      //
+      // @date
+      // 2025-01-02
+      //
+      // @version
+      // 1.0
+      //
+      // @members privés
+      // - **mp_Répertoire_Travail [chaîne]** : Répertoire de travail utilisé pour stocker les fichiers 
+      //   générés pendant les tests.
+      // - **m_ChronoIdentitifant [entier]** : Identifiant unique associé au chrono utilisé pour mesurer 
+      //   la durée des traitements.
+      //
+      // @constructor
+      // PROCÉDURE Constructeur(sRépertoire est une chaîne = dbgInfo(dbgElément, dbgTraitementAppelant + dbgTraitementAppelant))
+      // - Initialise le répertoire de travail en combinant le répertoire d'exécution, un sous-dossier
+      //   "Test unitaire", la date du jour, l'heure actuelle, et la valeur du paramètre `sRépertoire`.
+      // - Si une erreur survient lors de l'initialisation, elle est propagée.
+      //
+      // @example
+      //	// Création d'une instance de la classe avec un répertoire personnalisé.
+      //	oTest est un WLR_Test
+      //	oTest:Constructeur("SessionTest")
+      //
+      // @note
+      // - Cette classe est conçue pour être utilisée comme une base pour les tests unitaires.
+      // - Le répertoire de travail est structuré dynamiquement en fonction de la date et de l'heure du test.
+      //
+      // @license
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      WLR_Test est une Classe
+      // Membres privés
+      PRIVÉE
+          // Répertoire de travail utilisé pour stocker les fichiers générés pendant les tests.
+          mp_Répertoire_Travail est une chaîne
+      
+          // Identifiant unique associé au chrono utilisé pour mesurer la durée des traitements.
+          m_ChronoIdentitifant est un entier
+      FIN
+     type : 131072
+   -
+     code : |1-
+      
+     type : 131074
+  procedures :
+   -
+     name : Constructeur
+     procedure_id : 1690804658829652389
+     type_code : 27
+     code : |1-
+      // ============================================================================
+      // @brief Constructeur de l'objet, initialise le répertoire de travail.
+      //
+      // @details
+      // Ce constructeur initialise le répertoire de travail en combinant plusieurs éléments :
+      // le répertoire d'exécution, un sous-dossier nommé "Test unitaire", la date du jour,
+      // l'heure actuelle, et le paramètre `sRépertoire`. En cas d'erreur lors de cette
+      // initialisation, l'erreur est propagée via le bloc `CAS ERREUR`.
+      //
+      // @autor
+      // Charly CanDo
+      //
+      // @date
+      // 2025-01-02
+      //
+      // @version
+      // 1.0
+      //
+      // @param sRépertoire [chaîne]
+      // - Nom ou chemin complémentaire à inclure dans le répertoire de travail. Par défaut, il est
+      //   généré dynamiquement à partir des informations de débogage.
+      //
+      // @error Gestion des erreurs :
+      // - Si une erreur survient pendant l'initialisation du répertoire de travail, elle est propagée 
+      //   via `ErreurPropage`.
+      //
+      // @example
+      //	// Exemple d'utilisation
+      //	oObjet est un TestUnitaire
+      //	oObjet:Constructeur("Session1")
+      //
+      // @note
+      // - Le répertoire est construit dynamiquement avec le format suivant :
+      //   `<RépertoireExécution>/Test unitaire/<AAAA_MM_JJ>/<HH_MM>/<sRépertoire>`.
+      // - Cette procédure utilise `fRepExe` pour obtenir le répertoire d'exécution.
+      //
+      // @license
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure Constructeur(sRépertoire est une chaîne = dbgInfo(dbgElément, dbgTraitementAppelant))
+      // Initialise le répertoire de travail en combinant le répertoire d'exécution, un sous-dossier "Test unitaire",
+      // la date du jour, l'heure actuelle, et la valeur du paramètre sRépertoire.
+          :m_Répertoire_Travail = fRepExe() + [fSep] + "Test unitaire" + [fSep] + DateVersChaîne(DateDuJour(), "AAAA_MM_JJ") + [fSep] + HeureVersChaîne(Maintenant, "HH_MM" + [fSep] + sRépertoire)
+      
+      // En cas d'erreur, la procédure propage l'erreur capturée pour être gérée au niveau supérieur.
+      CAS ERREUR:
+          ErreurPropage
+     type : 589824
+   -
+     name : Destructeur
+     procedure_id : 1690804658829717925
+     type_code : 28
+     code : |1-
+      procédure Destructeur()
+     type : 655360
+   -
+     name : Début_Analyseur
+     internal_properties : CQAAAAkAAAAdDV5KNQve6anIJ1XVGVeONp6K3awdouc8f3u/oGyB/7CosGjgW8iY803RkQBm+049bPpWLuWbSXAvgu2AQeIBY5KQtbtbEG1MveLHouBg1Z8KA6RYQQ6zV73m46aJ5k3JD1Bhw85HjA8Aao/9ckMhjXWSzAG2WKp9WldLQ/rDMDiDGfVth9soQcbEW6HzyX2xUGORUG5ZyPa5UViAczv5pz6Sy5We/CKHDCGovgTsTHul0TsTMdqQ2951JjzbF3z3DhI=
+     procedure_id : 1690807364659481979
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief Initialise l'analyse en cours.
+      //
+      // @details
+      // Cette procédure démarre l'analyse en spécifiant un fichier de profilage. Le chemin 
+      // du fichier est généré dynamiquement à partir du répertoire de travail et de l'élément 
+      // de traitement appelant. En cas de succès, elle retourne `Vrai`. Si une erreur survient, 
+      // elle est propagée via le bloc `CAS ERREUR`.
+      //
+      // @author
+      // Charly CanDo
+      //
+      // @date
+      // 2025-01-02
+      //
+      // @version
+      // 1.0
+      //
+      // @return
+      // - `Vrai` : Si l'analyseur est démarré avec succès.
+      // - `Faux` : Si une erreur survient avant le démarrage.
+      //
+      // @error Gestion des erreurs :
+      // - Si une erreur survient pendant le démarrage de l'analyseur, elle est propagée 
+      //   via `ErreurPropage`.
+      //
+      // @example
+      //	// Exemple d'utilisation
+      //	SI Début_Analyseur() ALORS
+      //		Trace("L'analyse a été initialisée avec succès.")
+      //	SINON
+      //		Trace("Une erreur est survenue lors de l'initialisation de l'analyse.")
+      //	FIN
+      //
+      // @note
+      // - Le fichier de profilage généré porte l'extension `.wpf`.
+      // - Cette procédure doit être suivie par `Fin_Analyseur()` pour compléter l'analyse.
+      //
+      // @license
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure privée Début_Analyseur()  : boolean
+      // Initialise la valeur de retour à `Faux` pour indiquer un échec par défaut.
+          RETOUR = Faux
+      
+      // Démarre l'analyseur en spécifiant le chemin du fichier de profilage.
+      	WL.analyseurDebut(:m_Répertoire_Travail + [fSep] + :dbgInfoElémentTraitementAppelant + ".wpf")<§aad:0§>
+      
+      // Retourne `Vrai` pour indiquer que le traitement a été effectué avec succès.
+          RENVOYER Vrai
+      
+      // En cas d'erreur, la procédure propage l'erreur capturée pour être gérée au niveau supérieur.
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : Fin_Analyseur
+     procedure_id : 1690808090509058983
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief Termine l'analyse en cours.
+      //
+      // @details
+      // Cette procédure met fin à l'analyse en cours en appelant la méthode `WL.Fin_Analyseur()` 
+      // de la bibliothèque WL. En cas de succès, elle retourne `Vrai`. Si une erreur survient, 
+      // elle est propagée via le bloc `CAS ERREUR`.
+      //
+      // @author
+      // Charly CanDo
+      //
+      // @date
+      // 2025-01-02
+      //
+      // @version
+      // 1.0
+      //
+      // @return
+      // - `Vrai` : Si l'analyseur est terminé avec succès.
+      // - `Faux` : Si une erreur survient avant la terminaison.
+      //
+      // @error Gestion des erreurs :
+      // - Si une erreur survient pendant la terminaison de l'analyseur, elle est propagée 
+      //   via `ErreurPropage`.
+      //
+      // @example
+      //	// Exemple d'utilisation
+      //	SI Fin_Analyseur() ALORS
+      //		Trace("L'analyse a été terminée avec succès.")
+      //	SINON
+      //		Trace("Une erreur est survenue lors de la terminaison de l'analyse.")
+      //
+      // @note
+      // - Cette procédure doit être appelée après le traitement ou les tests nécessitant une 
+      //   analyse initialisée par `Début_Analyseur()`.
+      //
+      // @license
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure privee Fin_Analyseur() : boolean
+      // Initialise la valeur de retour à `Faux` pour indiquer un échec par défaut.
+          RETOUR = Faux
+      
+      // Termine l'analyseur en appelant la méthode appropriée de la bibliothèque WL.
+          WL.AnalyseurFin()
+      
+      // Retourne `Vrai` pour indiquer que le traitement a été effectué avec succès.
+          RENVOYER Vrai
+      
+      // En cas d'erreur, la procédure propage l'erreur capturée pour être gérée au niveau supérieur.
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : Début_Test
+     procedure_id : 1690808326732380283
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief Initialise les étapes nécessaires pour le démarrage d'un test.
+      //
+      // @details
+      // Cette procédure prépare le test en démarrant un chrono, en initialisant l'analyseur,
+      // et en activant la capture des différences de mémoire. En cas de succès, elle retourne `Vrai`.
+      // Si une erreur survient, les détails sont capturés et enregistrés dans un message via 
+      // `TestEcritRésultat`.
+      //
+      // @autor
+      // Charly CanDo
+      //
+      // @date
+      // 2025-01-02
+      //
+      // @version
+      // 1.0
+      //
+      // @return
+      // - `Vrai` : Si toutes les étapes d'initialisation sont exécutées avec succès.
+      // - `Faux` : Si une erreur survient pendant l'initialisation.
+      //
+      // @error Gestion des erreurs :
+      // - Si une erreur survient lors de l'une des étapes (chrono, analyseur, ou capture des différences
+      //   de mémoire), les détails sont capturés via `ErreurInfo(errComplet)` et enregistrés.
+      //
+      // @example
+      //	// Exemple d'utilisation
+      //	SI TestDébut() ALORS
+      //		Trace("Le test a été initialisé avec succès.")
+      //	SINON
+      //		Trace("Une erreur est survenue lors de l'initialisation du test.")
+      //
+      // @note
+      // - Cette procédure exécute les étapes suivantes :
+      //   1. Démarrage du chrono via `:Début_Chrono()`.
+      //   2. Initialisation de l'analyseur via `:Début_Analyseur()`.
+      //   3. Activation de la capture des différences de mémoire via `:DiffMémoireDébut()`.
+      //
+      // @license
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure Début_Test() : boolean
+      // Initialise la valeur de retour à `Faux` pour indiquer un échec par défaut.
+          RETOUR = Faux
+      
+      // Démarre le chrono et écrit les informations de début de traitement.
+          :Début_Chrono()
+      
+      // Démarre l'analyseur pour initialiser les données nécessaires.
+          :Début_Analyseur()
+      
+      // Lance la capture des différences de mémoire.
+          :Début_DiffMémoire()
+      
+      // Retourne `Vrai` pour indiquer que le traitement a été effectué avec succès.
+          RENVOYER Vrai
+      
+      // En cas d'erreur, capture les détails de l'erreur et les écrit dans un message pour le suivi.
+      CAS ERREUR:
+          TestEcritRésultat(terErreur, ErreurInfo(errComplet))
+     type : 458752
+   -
+     name : Fin_Test
+     procedure_id : 1690808343912253733
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief Finalise les étapes du test en cours.
+      //
+      // @details
+      // Cette procédure effectue les étapes nécessaires à la finalisation d'un test. Elle
+      // enregistre la durée du traitement, termine la capture des différences de mémoire,
+      // et finalise l'analyse en cours. En cas de succès, elle retourne `Vrai`. Si une erreur
+      // survient, les détails de l'erreur sont capturés et écrits dans un message via
+      // `TestEcritRésultat`.
+      //
+      // @author
+      // Charly CanDo
+      //
+      // @date
+      // 2025-01-02
+      //
+      // @version
+      // 1.0
+      //
+      // @return
+      // - `Vrai` : Si toutes les étapes de finalisation sont effectuées avec succès.
+      // - `Faux` : Si une erreur survient pendant la finalisation.
+      //
+      // @error Gestion des erreurs :
+      // - Si une erreur survient pendant l'une des étapes (durée finale, différences de mémoire, 
+      //   ou analyse), les détails sont capturés via `ErreurInfo(errComplet)` et écrits dans un message.
+      //
+      // @example
+      //	// Exemple d'utilisation
+      //	SI TestFin() ALORS
+      //		Trace("Le test a été finalisé avec succès.")
+      //	SINON
+      //		Trace("Une erreur est survenue lors de la finalisation du test.")
+      //
+      // @note
+      // - Cette procédure exécute les étapes suivantes :
+      //   1. Enregistrement de la durée finale via `:Fin_Chrono()`.
+      //   2. Finalisation des différences de mémoire via `:DiffMémoireFin()`.
+      //   3. Terminaison de l'analyse via `:AnalyseurFin()`.
+      //
+      // @license
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure Fin_Test() : boolean
+      // Initialise la valeur de retour à `Faux` pour indiquer un échec par défaut.
+          RETOUR = Faux
+      
+      // Enregistre la durée finale du traitement et écrit les résultats.
+          :Fin_Chrono()
+      
+      // Termine la capture des différences de mémoire.
+          :Fin_DiffMémoire()
+      
+      // Termine l'analyse en cours.
+          :Fin_Analyseur()
+      
+      // Retourne `Vrai` pour indiquer que le traitement a été effectué avec succès.
+          RENVOYER Vrai
+      
+      // En cas d'erreur, capture les détails de l'erreur et les écrit dans un message pour le suivi.
+      CAS ERREUR:
+          TestEcritRésultat(terErreur, ErreurInfo(errComplet))
+     type : 458752
+   -
+     name : Début_DiffMémoire
+     procedure_id : 1690808511416083079
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief Démarre la capture des différences de mémoire.
+      //
+      // @details
+      // Cette procédure initialise la capture des différences de mémoire pour suivre les
+      // allocations et désallocations de mémoire pendant l'exécution. Elle retourne `Vrai` 
+      // en cas de succès. Si une erreur survient, elle est propagée via le bloc `CAS ERREUR`.
+      //
+      // @author
+      // Charly CanDo
+      //
+      // @date
+      // 2025-01-02
+      //
+      // @version
+      // 1.0
+      //
+      // @return
+      // - `Vrai` : Si la capture des différences de mémoire est démarrée avec succès.
+      // - `Faux` : Si une erreur survient avant le démarrage.
+      //
+      // @error Gestion des erreurs :
+      // - Si une erreur survient pendant le démarrage de la capture des différences de mémoire,
+      //   elle est propagée via `ErreurPropage`.
+      //
+      // @example
+      //	// Exemple d'utilisation
+      //	SI DiffMémoireDébut() ALORS
+      //		Trace("La capture des différences de mémoire a démarré avec succès.")
+      //	SINON
+      //		Trace("Une erreur est survenue lors du démarrage de la capture des différences de mémoire.")
+      //
+      // @note
+      // - Cette procédure est conçue pour surveiller les comportements mémoire pendant
+      //   des sections spécifiques du code.
+      // - Elle doit être suivie par `DiffMémoireFin` pour enregistrer les résultats.
+      //
+      // @license
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure Début_DiffMémoire() : boolean
+      // Initialise la valeur de retour à `Faux` pour indiquer un échec par défaut.
+          RETOUR = Faux
+      
+      // Démarre la capture des différences de mémoire pour le suivi des allocations et désallocations.
+          dbgDébutDiffMémoire()
+      
+      // Retourne `Vrai` pour indiquer que le traitement a été effectué avec succès.
+          RENVOYER Vrai
+      
+      // En cas d'erreur, la procédure propage l'erreur capturée.
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : Fin_DiffMémoire
+     procedure_id : 1690808605905451470
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief Termine la capture des différences de mémoire et enregistre les résultats.
+      //
+      // @details
+      // Cette procédure met fin à la capture des différences de mémoire et écrit les résultats
+      // dans un fichier spécifié. Le chemin du fichier est généré dynamiquement à partir du
+      // répertoire de travail et de l'identifiant de l'élément de traitement appelant.
+      // En cas de succès, la procédure retourne `Vrai`. Si une erreur survient, elle est
+      // propagée via le bloc `CAS ERREUR`.
+      //
+      // @author
+      // Charly CanDo
+      //
+      // @date
+      // 2025-01-02
+      //
+      // @version
+      // 1.0
+      //
+      // @return
+      // - `Vrai` : Si les résultats des différences de mémoire sont enregistrés avec succès.
+      // - `Faux` : Si une erreur survient avant l'enregistrement.
+      //
+      // @error Gestion des erreurs :
+      // - Si une erreur survient pendant l'enregistrement des différences de mémoire, elle est
+      //   propagée via `ErreurPropage`.
+      //
+      // @example
+      //	// Exemple d'utilisation
+      //	SI DiffMémoireFin() ALORS
+      //		Trace("Les différences de mémoire ont été enregistrées avec succès.")
+      //	SINON
+      //		Trace("Une erreur est survenue lors de l'enregistrement des différences de mémoire.")
+      //
+      // @note
+      // - Le fichier de résultats est généré avec l'extension `.wmem`.
+      // - Cette procédure doit être utilisée après `DiffMémoireDébut` pour capturer les
+      //   allocations et désallocations de mémoire.
+      //
+      // @license
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure Fin_DiffMémoire() : boolean
+      // Initialise la valeur de retour à `Faux` pour indiquer un échec par défaut.
+          RETOUR = Faux
+      
+      // Termine la capture des différences de mémoire et écrit les résultats dans le fichier spécifié.
+          dbgFinDiffMémoire(:m_Répertoire_Travail + [fSep] + :dbgInfoElémentTraitementAppelant + ".wmem")
+      
+      // Retourne `Vrai` pour indiquer que le traitement a été effectué avec succès.
+          RENVOYER Vrai
+      
+      // En cas d'erreur, la procédure propage l'erreur capturée.
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : Début_Log
+     procedure_id : 1690811736936749165
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief Active le log d'exécution.
+      //
+      // @details
+      // Cette procédure active le log d'exécution en spécifiant le chemin du fichier de log
+      // ainsi que le niveau de log à utiliser. Le chemin du fichier est généré dynamiquement
+      // à partir du répertoire de travail et de l'identifiant de l'élément de traitement
+      // appelant. En cas de succès, la procédure retourne `Vrai`. Si une erreur survient,
+      // elle est propagée via le bloc `CAS ERREUR`.
+      //
+      // @author
+      // Charly CanDo
+      //
+      // @date
+      // 2025-01-02
+      //
+      // @version
+      // 1.0
+      //
+      // @return
+      // - `Vrai` : Si le log est activé avec succès.
+      // - `Faux` : Si une erreur survient avant l'activation.
+      //
+      // @error Gestion des erreurs :
+      // - Si une erreur survient pendant l'activation du log, elle est propagée via
+      //   `ErreurPropage`.
+      //
+      // @example
+      //	// Exemple d'utilisation
+      //	SI Début_Log() ALORS
+      //		Trace("Le log d'exécution a été activé avec succès.")
+      //	SINON
+      //		Trace("Une erreur est survenue lors de l'activation du log.")
+      //
+      // @note
+      // - Le fichier de log est nommé dynamiquement avec l'extension `.wlog`.
+      // - Le niveau de log utilisé est `LogTout` pour capturer tous les événements.
+      //
+      // @license
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure Début_Log() : boolean
+      // Initialise la valeur de retour à `Faux` pour indiquer un échec par défaut.
+          RETOUR = Faux
+      
+      // Active le log d'exécution en spécifiant le chemin du fichier de log et le niveau de log.
+          dbgActiveLog(:m_Répertoire_Travail + [fSep] + :dbgInfoElémentTraitementAppelant + ".wlog", LogTout)
+      
+      // Retourne `Vrai` pour indiquer que le traitement a été effectué avec succès.
+          RENVOYER Vrai
+      
+      // En cas d'erreur, la procédure propage l'erreur capturée.
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : Fin_Log
+     procedure_id : 1690811779886497661
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief Désactive le log d'exécution.
+      //
+      // @details
+      // Cette procédure met fin au log d'exécution en désactivant l'état du log via
+      // `dbgEtatLog(LogInactif)`. Elle retourne `Vrai` si le traitement a été effectué
+      // avec succès. En cas d'erreur, celle-ci est propagée via le bloc `CAS ERREUR`.
+      //
+      // @author
+      // Charly CanDo
+      //
+      // @date
+      // 2025-01-02
+      //
+      // @version
+      // 1.0
+      //
+      // @return
+      // - `Vrai` : Si le log est désactivé avec succès.
+      // - `Faux` : Si une erreur survient avant la désactivation.
+      //
+      // @error Gestion des erreurs :
+      // - Si une erreur survient pendant la désactivation du log, celle-ci est propagée
+      //   via `ErreurPropage`.
+      //
+      // @example
+      //	// Exemple d'utilisation
+      //	SI Fin_Log() ALORS
+      //		Trace("Le log d'exécution a été désactivé avec succès.")
+      //	SINON
+      //		Trace("Une erreur est survenue lors de la désactivation du log.")
+      //
+      // @note
+      // - Cette procédure désactive le log d'exécution actif en appelant `dbgEtatLog(LogInactif)`.
+      //
+      // @license
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure Fin_Log() : boolean
+      // Initialise la valeur de retour à `Faux` pour indiquer un échec par défaut.
+          RETOUR = Faux
+      
+      // Arrête définitivement le log d'exécution en désactivant l'état du log.
+          dbgEtatLog(LogInactif)
+      
+      // Retourne `Vrai` pour indiquer que le traitement a été effectué avec succès.
+          RENVOYER Vrai
+      
+      // En cas d'erreur, la procédure propage l'erreur capturée.
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : Début_Chrono
+     procedure_id : 1690815220156888548
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief Enregistre l'heure de début du traitement et initialise un chrono.
+      //
+      // @details
+      // Cette procédure enregistre l'heure et la date de début du traitement dans les résultats
+      // de test. Elle génère un identifiant unique pour le chrono, démarre celui-ci, et écrit
+      // un message descriptif indiquant le début du traitement. En cas d'erreur, celle-ci est
+      // propagée via le bloc `CAS ERREUR`.
+      //
+      // @author
+      // Charly CanDo
+      //
+      // @date
+      // 2025-01-02
+      //
+      // @version
+      // 1.0
+      //
+      // @return
+      // - `Vrai` : Si le traitement est effectué avec succès.
+      // - `Faux` : Si une erreur survient avant la fin.
+      //
+      // @error Gestion des erreurs :
+      // - Si une erreur survient lors de l'écriture dans les résultats de test, de la génération
+      //   de l'identifiant ou du démarrage du chrono, l'erreur est propagée via `ErreurPropage`.
+      //
+      // @example
+      //	// Exemple d'utilisation
+      //	SI Début_Chrono() ALORS
+      //		Trace("Le traitement a démarré avec succès.")
+      //	SINON
+      //		Trace("Une erreur est survenue lors de l'enregistrement du début du traitement.")
+      //
+      // @note
+      // - Cette procédure initialise un chrono unique pour mesurer la durée du traitement.
+      // - Le message inclut la date et l'heure actuelles, formatées respectivement avec
+      //   `DateVersChaîne` et `HeureVersChaîne`.
+      // - Les résultats sont écrits dans le contexte de test via `TestEcritRésultat`.
+      //
+      // @license
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure Début_Chrono() : boolean
+      // Initialise la valeur de retour à `Faux` pour indiquer un échec par défaut.
+          RETOUR = Faux
+      
+      // Écrit un message dans les résultats de test pour indiquer le début du traitement.
+      // Le message inclut la date actuelle (formatée en chaîne) et l'heure précise (heures, minutes, secondes, millisecondes).
+          TestEcritRésultat(terInfo, "Le traitement a commencé le " + DateVersChaîne(DateDuJour) + " à " + HeureVersChaîne(Maintenant(), "HH:MM:SS:CC") + " ms")
+      
+      // Génère un identifiant unique pour le chrono utilisé dans l'objet.
+          :m_ChronoIdentitifant = DonneIdentifiant()
+      
+      // Démarre un chrono identifié par :m_ChronoIdentifiant pour mesurer la durée du traitement.
+      	ChronoDébut(:m_ChronoIdentitifant)
+      	
+      // Retourne `Vrai` pour indiquer que le traitement a été effectué avec succès.
+          RENVOYER Vrai
+      
+      // En cas d'erreur, la procédure propage l'erreur capturée pour être gérée au niveau supérieur.
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : Fin_Chrono
+     procedure_id : 1690815245926764673
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief Écrit la durée du traitement dans les résultats de test.
+      //
+      // @details
+      // Cette procédure calcule la durée d'exécution du traitement en utilisant le chrono
+      // identifié par `:m_ChronoIdentifiant`. Elle formate la durée en heures, minutes,
+      // secondes et millisecondes, puis l'écrit dans les résultats de test avec un message
+      // descriptif. En cas d'erreur, celle-ci est propagée via le bloc `CAS ERREUR`.
+      //
+      // @author
+      // Charly CanDo
+      //
+      // @date
+      // 2025-01-02
+      //
+      // @version
+      // 1.0
+      //
+      // @return
+      // - `Vrai` : Si le traitement est effectué avec succès.
+      // - `Faux` : Si une erreur survient avant la fin.
+      //
+      // @error Gestion des erreurs :
+      // - Si une erreur survient pendant le calcul ou l'écriture des résultats, l'erreur est
+      //   propagée via `ErreurPropage`.
+      //
+      // @example
+      //	// Exemple d'utilisation
+      //	SI Fin_Chrono() ALORS
+      //		Trace("La durée du traitement a été enregistrée.")
+      //	SINON
+      //		Trace("Une erreur est survenue lors de l'enregistrement de la durée.")
+      //
+      // @note
+      // - Cette procédure suppose que le chrono identifié par `:m_ChronoIdentifiant` a été
+      //   correctement démarré avec `ChronoDébut`.
+      // - La durée est formatée en "HH:MM:SS:CCC".
+      // - Les résultats sont écrits dans le contexte de test via `TestEcritRésultat`.
+      //
+      // @license
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure Fin_Chrono() : boolean
+      // Initialise la valeur de retour à `Faux` pour indiquer un échec par défaut.
+          RETOUR = Faux
+      
+      // Écrit un message dans les résultats de test pour indiquer la durée du traitement.
+      // Le message inclut la durée formatée (heures, minutes, secondes, millisecondes) calculée
+      // à partir du chrono identifié par :m_ChronoIdentifiant.
+          TestEcritRésultat(terInfo, "Le traitement a duré " + DuréeVersChaîne(ChronoFin(:m_ChronoIdentitifant), "HH:MM:SS:CCC") + " ms")
+      
+      // Retourne `Vrai` pour indiquer que le traitement a été effectué avec succès.
+          RENVOYER Vrai
+      
+      // En cas d'erreur, la procédure propage l'erreur capturée pour être gérée au niveau supérieur.
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : TestEcritRésultatErreur
+     procedure_id : 1691100745408047263
+     type_code : 12
+     code : |1-
+      procédure TestEcritRésultatErreur() : boolean
+      //
+      	RETOUR = Faux
+      //
+      	TestEcritRésultat(terErreur, `Erreur détectée : [%ErreurInfo(errComplet)%].`)
+      //
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage 
+     type : 458752
+  properties :
+   -
+     name : m_Répertoire_Travail
+     identifier : 0x1776f233021f32c0
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_Répertoire_Travail() : chaine
+         	renvoyer :mp_Répertoire_Travail
+        type : 1966080
+      -
+        code : |1-
+         // ============================================================================
+         // @brief Définit et initialise le répertoire de travail.
+         //
+         // @details
+         // Cette procédure assigne une valeur spécifiée au répertoire de travail privé 
+         // `mp_Répertoire_Travail`. Si le répertoire n'existe pas, il est automatiquement créé. 
+         // En cas d'erreur, celle-ci est propagée via le bloc `CAS ERREUR`.
+         //
+         // @author
+         // Charly CanDo
+         //
+         // @date
+         // 2025-01-02
+         //
+         // @version
+         // 1.0
+         //
+         // @param _Répertoire [chaîne]
+         // - Chemin du répertoire de travail à définir et initialiser.
+         //
+         // @error Gestion des erreurs :
+         // - Si une erreur survient lors de la création ou de l'accès au répertoire, elle est 
+         //   propagée via `ErreurPropage`.
+         //
+         // @note
+         // - Si le répertoire n'existe pas, il est créé automatiquement.
+         // - La valeur est assignée à la propriété privée `mp_Répertoire_Travail`.
+         //
+         // @license
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         procédure publique m_Répertoire_Travail(_Répertoire est chaîne)
+         // Assigne la valeur spécifiée (_Répertoire) à la propriété privée mp_Répertoire_Travail.
+             :mp_Répertoire_Travail = _Répertoire
+         
+         // Vérifie si le répertoire spécifié existe. Si ce n'est pas le cas, il est créé.
+             SI PAS fRepExiste(:mp_Répertoire_Travail) ALORS fRepCrée(:mp_Répertoire_Travail)
+                    
+         // En cas d'erreur, la procédure propage l'erreur capturée pour être gérée au niveau supérieur.
+         CAS ERREUR:
+             ErreurPropage
+        type : 2031616
+     template_refs : []
+   -
+     name : dbgInfoElémentTraitementAppelant
+     identifier : 0x1776f49102257367
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         // ============================================================================
+         // @brief Récupère le nom de l'élément de traitement appelant.
+         //
+         // @details
+         // Cette procédure retourne une chaîne représentant le nom de l'élément de traitement 
+         // appelant. Elle utilise la fonction `dbgInfo` pour obtenir des informations de débogage 
+         // et extrait la portion pertinente après le dernier point (`.`). En cas d'erreur, celle-ci 
+         // est propagée via le bloc `CAS ERREUR`.
+         //
+         // @author
+         // Charly CanDo
+         //
+         // @date
+         // 2025-01-02
+         //
+         // @version
+         // 1.0
+         //
+         // @return
+         // - Une chaîne contenant le nom de l'élément de traitement appelant.
+         // - Une chaîne vide en cas d'erreur.
+         //
+         // @error Gestion des erreurs :
+         // - Si une erreur survient pendant le traitement de la chaîne, elle est propagée via 
+         //   `ErreurPropage`.
+         //
+         // @example
+         //	// Exemple d'utilisation
+         //	sNomÉlément est une chaîne
+         //	sNomÉlément = dbgInfoElémentTraitementAppelant()
+         //	Trace("Élément de traitement appelant : " + sNomÉlément)
+         //
+         // @note
+         // - La chaîne de retour est calculée en extrayant la portion après le dernier point (`.`) 
+         //   dans la chaîne obtenue de `dbgInfo`.
+         // - Cette procédure est utilisée pour identifier les éléments lors du débogage.
+         //
+         // @license
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         procédure privée dbgInfoElémentTraitementAppelant() : chaîne
+         // Initialise une chaîne pour stocker les informations sur l'élément de traitement appelant.
+             sElément est une chaîne = dbgInfo(dbgElément, dbgTraitementAppelant + dbgTraitementAppelant + dbgTraitementAppelant)
+         
+         // Extrait la portion de la chaîne après le dernier point "." pour obtenir le nom pertinent.
+             RENVOYER = sElément[[Position(sElément, ".", 0, DepuisFin)+1 À]]
+         
+         // En cas d'erreur, la procédure propage l'erreur capturée pour être gérée au niveau supérieur.
+         CAS ERREUR:
+             ErreurPropage
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : Classe1
+resources :
+ string_res :
+  identifier : 0x1776f1de0219e58f
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

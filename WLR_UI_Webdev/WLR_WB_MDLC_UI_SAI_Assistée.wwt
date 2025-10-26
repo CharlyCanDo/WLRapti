@@ -1,0 +1,511 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : WLR_WB_MDLC_UI_SAI_Assistee
+ major_version : 29
+ minor_version : 0
+ type : 65543
+ description : ""
+ subtype : 0
+page :
+ name : WLR_WB_MDLC_UI_SAI_Assistee
+ identifier : 0x278e98140c9f1b23
+ internal_properties : CQAAAAkAAAAWY29OWqyiLnCKLdPhcY29NHtC6LPQ+ADgxoMMxc66P1HU8g/7wMLEeq+xiJo0pnyCgOqufsoiv4PMT0mrHBLl6YCXTrMCNSTNU6QCbMdrw1qsoCSfZO9OOhQ3/G4ziAhZC4pFe6tyZ8cTFvd89SQrxM7myIqIYM0ZYLFjurhLyByHgjmAlx5L9bCDDuUgewjkjdWXZUx+vcDkDPEXeJT57oTRwHGZxzxJ+kqN4VHi+5rX5WblHg66mSxIj8xsawC1Z1gDC9qg5CxmrXKwXEQysC2aYfEViSKiritq+m/V3R0wT7TufcXizCI5IrUAwvQanr9asF4t1kBJ8yRCOo0tqO9pSoi0QLpax5+F7rC/Oza2cmrv9SHWAWczV7omt2FtGd7e0AWi7TA0IkxVw6Vh2G9iN05YWEviofZnDSTE/GoS7zH/LHQ8XQo0gkvFHpxdxWqJ1sOVjEtgGi3joeZQnUTMmFJlZA6bFOuVIvNZpsdCKZOBDaJ0tvgnGz7hGmfswXgAzZtNqJGCVeMxcU5T5UJhVJ9OYcnRGklLrMJhvuwatbksXKsrSfMVx1HKCs3kpELAl+sf0O0WClcq0ZiYkQifF3SXFavR95Ret5BJqhar13j+9NkvgtwH2jomhJXwNagOleQwQHS/WqXDMwHpheuGauHDUIXjaMswD2kjV8HkCcxvvRxyzewmSNPATbgL0YQmnaKXs7SwWgkdpZ3+bkJsZz32+SR9zDhNSB1Lw2kSvyeW/vMbM7Vd5WFGQNvRRLR0dSgRVQYFwWJhdUVvdLI436sKV3m9vBAzST5kkJtGqO5fvTgYw+zErIDEBniPT7kDdbEeGEgT+C3NL7SIaaCXZr731ybYzi8YX8nkJHnb7hQZEm9ob8u6vZWKojPrLtXU743+PkW5kXjuRHh/74u9WRRmw3X+zKyfeEY6sBTnBPiXPWOBLYm5U8KvHRj9hJ43I0NnknOlMqPjFwbk5CyQ1th1RPOUWya0EG8sGjwipfuaBabPv85gQRam2SJdIGiFwFG8rXV4cyh8Vd8hB6ifFIYInjdWOuNsZMghBxz09C2M2ax3iyuvJWLpZFvf2jQl8ZQWcsujz43rcfdWU1BrXKItl36zGlAwRKpXfw0ygMF3jc9+9H6/zI/+AYDGJtMaEHyaMU6uJu4xDl+yiVaox8CmsHIqbAYaGb2sgtTDHd77A8SFoFS1QaS0Gqc63lh5FWre2k/hMaU7IkJFSFMPnbr8hMjJCgVCXMxMsTtbNATZEEGYBCarY5G9KxCcZcuO1iQO6Ih4F90BnFSU7HuCpjbOIwGhmsmvstowIC/ofryUHFCouskMJAuLJ8HaQKZDrhFMHSX2gk6Xo2US6URBWgjf5ZKmFbf7QPWqi/b7gN+bs/TdREaW8+DwLbecvF701fHvFLNFQdlugQkk4Ce12bQqFy5ppmcgHnI+jzyy2Is6YIXhFd+Eb2MEMauExCWEobm35HvMUA6w37yaNLY9q6kv+vgDkjPRZbluesmDMBQdONwmIHW80GyYqRIjVZ8DNoAIBYKvf3QiNbR0+5tVCSpEiDR9iUM1ui4i8MTy/MjhkZqWeb6b8FQiNX3XV1KI+/ruKTUR3QPs6ufPsy/TeBROs/7Z1iwx4B9rLXSI5gzDWhnbrhg/koOG0rkl9Tfdv7ODXntO/GI5GJ8Msev7IV++pYXEkbBN0sUAI4h7Rm3t/EHsaqeMDy8rgzjrzwsyZgiTssDt8WUh1wjx4wap5hrJNL6MuBncUceYdxz/4NdEZiBA6TNQrCis5KJLbksI/fpeQTlzomlj/weXX1XXHSDwQAFO6Zi/50zNgUJwVIRaqzhp0/7FTNF9PlQFfqGke77zrzNh9Gj2rtCXIPPl7vhfEVTglRXiCa/JlZGCzKqaNdHZM9uEp4hiGAYlvuLyoyT5OBzWhXjlwPsPqncYznBpOOsfXc9pgB/W/d6Nv+gm2X48WDzHrY58g93HadOz/IF4GhGZEGIVcpPikHAS5cqRHA0cbtiiEvxmCP2CkVg//Uo2eKD0DUupgrWrSZDo3oaUnqSe0kdqzgZdJNTVL3JOuo0E98LdGGcDFNkZK21l3g831lXINhq39MtvoWJ4IUwY+iAKFZGqNAkirm4raWTjE6MZQV68qvCHb7uFW6Jb0niMPSmSOqI3nF4/8Bd1JJFirXz3Ohfagd45VmUt48vF5Gi6kIGSoVtlke1WA2D7CkB2RHAHc5FKyQCJETm49kQbYnRp6eXIVexkOBD/NGktUzZa1GZZGR/0MJ7RC3dsYPlc5ZfEeK0W+4MpSn9BkT7GzaHuj+Dc387mQAPs1mOD1XQhVlSMHxhay7rNZCRC4iL1mKYq/FzU9ueui54+qY+cclyz4H/IUOckLq6+fPoGCukLeL0uLZEbReD9Bw/94L9uEigsYQBUtTuE1wFv/F7tDRQA12URhs8BiUV27NF4XFZDaV8Fd+696n4Qh/7vWNyd/o3gn5dWgIzn1Tg7NV8w0DPYqvVtjtn0egWBSurpdQ+3eboMl4F1eWzfW/ncRUyPzjaTZLrSmyinlyZErKpvH5lp84G9nQjL1PJSh/hVm1hLV4czPUX/OCo0mQOneCrh6Axa/y9xMbn5KiiRgxiJ6O8fZCu4lDrymtFI7qj4cLEDpxOxmYiUzhBm9/HybfMyEKLC9bpZjkpXQGy8Yji2M/U6TiWSxkIeWm0foTZvVCZ1J/JrPJ/xTPT6NPxZPETArm/Ew0PNpP9iN/Ud7hg5PDNbS2G8LUvGtM3HT62npb5267iORwTlEUR0byuSO001GhXBjh01S+m4OsaDG/mcNwxLADqg4QOVeQRhGIjWsRjjtTk3fyE6pARmq1RmkT8bit6sVHvxkEu25sKe/6yprzlWeK3k+Z/GYWrGOvMvq6j3AkrWTmWNSZK/UGT0k+RQ9EH2RZxKFOvxIhtIrxgrJSku4AdkFVWrm3VVor2fAFDsxcPUISydKEtQS6f1E/8OQcyGKpNLgmxs093JL5Z3ZZhbZGU5UAl1F3Z2Et5JIxxLSdGmXcbwY4wuKXH0TPzRWYo62NAY0OPRG9BoENJRl71zcAnvfr+oSZ/UY1SCqDLQjhlE45A6LNChDZTBkRzVNAMwjq4rulI8gHTHhtVyI0+FlACSLf5uNs/5bEtQr4tuRJFm8DIvVgjnUhiA1yFPWRmempwFaIMwrA7TvAF5SJEM3818WsKAwUOBrjB08A03xXt4s39mURr5SvV5PIOeZ7I/0gBvlhocN/k9x5Hq8FL6mi6vGSJWXBtjO0wOOiuISU0R15T57tZ6S4VTnePBJaXvE71XDXXG6ZirXTajAx0r1sk5R2kSMUzrlB7rCsorZsTx4TR9uxIHrH+ZH5ewZPklgAgM/JPfKt/0KsZ/AOGwoUD1CddWbtmoK2ULA9uFSBDNUfAtsZ97P2iUk998CRnbb4YgfbSTIpmhKJmJ7ew9G71NYCBnM3RPiu65qCyA5LCMUekcAXHsEdSWll7QRBQGUtGXqNO8T3irUJeYGaK7FDqPTvKtL8UUQ2hL0BVkYkY2xoEfzZiV39dInGwngNFag6mh+YgSDxyWF2Y3NijOPRBLczDAiFV3s0zbjFZDrjBqsA3F8/1zURTDahqnMG4kLLLJIQzPXjC/ZNKo+qpdz26ziwGgoaH+/WRGv9MROtbn6a3fNmLtUgLzRQhodtyzeGeASD3teJG6By3DMizjErhGwei+P6Za/LVtpkAPgFf0Kk671QEFl/lAcK9eHtse5tyf1wlVYlMHKx4zunAeDq4j1Kt5I7X9+rdMQfauOQ7mSi+QlkQJxLtOH+0HqBQauoRADI4uAuHWtxO2v2p8VWySBJsGEUHICE/Ol2u4RgAk8Cw2IEsrnscn36d5xh72s5ZlzUI4i5xJMfS5AU/juz29gEm19G2DJmVm27UnQWXwJJlSrEszj+qba266VfbRdMaD7GpMQKmg8bBnyzqA+IG9uw4RWHjYDWtbzK2md6F5HRiBRmQkmedpt3bRDsmPTJDKiXdJJMrQwWSHl5SqzKNs7FMMqxYOIJZE369wKd2Hn9JP6Luxz9sHUUG7PPr80neMios4e2uIPOmsVXG1La9BHyN4KTTh4Ne1XuY37IIh105BazCTEJmNcpsaLyFhtFd084M1S/Ddv2MKGPYU/P8zE5WU/cUvjAWGpdSILf4VqSlJn8Ei9xS7vXrklRkFbGJwhIiqCAb4yCKquCpURNcNo6Q8uDlQYqoi8t6TntLPsALTe72TqOTK0h5NONrftLK+McdZtih2Jg2CyhgXJ7V5XiticAcV0+dy7Pc9K2MLgjiIsG1vXJGKWqlGnzAFs64n6A1nG4sLWqsC5KCB0G7ivf7j4J9S3K6YwfGTIrP4I+t5VbanHaJ6PekatD7OVhoy0XXeys1L0rgJcG+d1oWOabTLk/dfscUqLrOZlxG61wf7GfPOEhj13BBHsLhVoywZBPPMyB1JEl3kZEKDA/4EBLeI0OA9qr/tXqnXVJK+uCFMgr8jYxK8zJe6n74652jmhA/WIbptIPAQv/strOrEAxjXIlfOamZPpWqa/B6YEclLeliXes+IT5R61k195agg8JlpH4ZVOGJvzhaza2SyWnJph03S7daIANoqMFCWgT2APg1XyF5JzQo1o3b4OHwEi7tRXYOXP+QKAXQa8sDK64bbrjQSWC5m+hyuRiCnZv8vUDLdu4h1HFs6FTuUzFCuunNQ3yKAGAda29VeerZiOyqwOy8fTMOwuj1jywqpx4BDSYLOj9eH0gX366wpClEf+8yKvtX/RSerR8SfOREvVZe9v40Y81xMw5IEOMd/oitS6oWLQ7SGg6JPTiWmrYekL60xIHYqXEeF6ZCwkkKGVvIVzQVAVWNbzBMcQqCMHRvRI0N0SRM5oxOlRr8KA9W+hq3ZcOEB0NjMXlSgTw/UyOb2Y2qUYH/7njCpCn6IfqgYpA1z7JzgBIB+zxy1xBNMYrX8O8DEAoViWRXZ0L14gWjnhaNmHOlTT0AXmdHgKb0U3ZURjaqR6IZtHYUJP8+sNOm8PjfZ9b+g35PMposI1JPd/xTXy/VU5jFfR/STQFlT9oSWHlEptSwV8DLzVIb8Whr3q6LE/GYeKT5risioWRKV1o4xuhD0uwNMXHztWESWE1PIhbw9DxRE4eC5nA45hS+Ib3JtNvYwcL12+NPaMuiviwpj7DC6NfgC48KwmUXXTTH1teAgHAiKE6uYzBib3TD4E1y7aiZ1aWvp01bxtLkf5yb6PNBWIfrkVAVgxw0M+Ija4549eSLW3pmMVVvKr/UCuejTS1ePOxCeuslCWu66rI4fUdt/NIqeT1ITraCj9+NHU2+9bwX5nd7lbFlIwLVcqCwJLYuL3eNcSFhWTnyiV8T2IVmbpv0MLbp5d27Y/DPycnydHSBtPiK5XXdd+t01t78EVF2nOxK6wUYjtgtayEK5vzw9kcql0DKo29YGZh6+A+Q=
+ properties : {}
+ controls :
+  -
+    name : WLR_WB_MDLC_UI_SAI_Assistee
+    identifier : 0x278e98140ca01b23
+    internal_properties : CQAAAAkAAADzFj8suotluLU4if2F00TOq1l5iykPtWSYa2c6hspYwOfOoBPVHdX7mtovN5ucjVjZssFfxRSTajN1/+lkefxExwuHe2DOxdI3tCJWJHak7WYDdTgMSqkYz1ttzO4uP9fc+l0FFYYaZSc9ZjyyagcKx/wRVaZG1d2wEUERugqquuwgiO5BTNoW2XgqWOH52gXmWsrFZS144AUtu3hp3J9UOG8KjJtxc/aX+jeF9fqqWzACivSmZQh2n4FubMsqR8yZgIQerHXQpKtsyVjQz2jcFEeTwGYwBsCiV8IUblaA7grbKuPv3IKtIgVUIn0kKGZhaSt1j25z1WqDNQnY926Vp2ZSgnjeG+AqVLtcUdevwdzZD3YUzp6II03JBD6l7ncTmUgCvhid9iVBhAddOjWxvYiezi55N4cJ9x80F31tDXypbW2xfN/4yCAdpYy9MPKxEgfDMq0ZBjeuWs3IRcN9oVCCe7GGAwxiODuIu/BbWNa7GUY++I/xWLxqW3ogIlpyBShHnN1Awe22GDJ6ueoWTArBxoRizaoYzZ3UMV1ZM7Q2wn1WF3r/bJ82WpYMEB1cLmA8dEC/GzJoLGzy5sS+i1naOG40tmSZR084Q/L3c2h7JcNh3EkxjlVdV68sBO8czxIx1mtVIGLVujryPVzdUuZ0ruaxcX1j/17EPgaONnKw2FaGrE1ZCYXn6hH+6v63vlqHMfYc431Zww8yeIs9KPuOk2hN3dRDJZqsi+jkmQgiB69KxssWRZc2CcXYL1dQxorUinq2zy2OwYObSPlJ/Uoq5Ss5d/V2DxpTv4c7cVp9loujBD0J5DQaNt3nu9QKsNcYW8b3i4qbAbYDz/42hDAakmomFbNL+nSSeDsXv2U15cbYrGIAim9kbMCe20g9Pk+H+0qLRbtScqEp9BhS074rbDiI5o4p8H/ootSitfns6bXrmYa/b6p8m4AvuiJtFFSRtNv3R/9nAXimQTFuPrybBBxY1v24g8MWl1FEfUj97Ic=
+    properties :
+     width : 92
+     height : 32
+    controls :
+     -
+       name : SAI
+       identifier : 0x278e996540874066
+       internal_properties : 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
+       properties :
+        width : 92
+        height : 32
+       type : 2
+       code_elements :
+        type_code : 3
+        alias : C2
+        p_codes :
+         -
+           code : |1-
+            
+           type : 851980
+         -
+           code : |1-
+            si monChamp..etat = Actif alors SaisieAssistéeOuvre(MonChamp)
+           type : 852010
+           role : N
+         -
+           code : |1-
+            
+           type : 852075
+           role : N
+         -
+           code : |1-
+            SI SAI ~= "" ALORS AJAXExécute(ajaxAppelSimple, onchange, "")
+           type : 851983
+           role : N
+         -
+           code : |1-
+            
+           type : 852009
+           role : N
+         -
+           type : 852244
+           role : N
+           enabled : false
+         -
+           type : 852246
+           role : N
+           enabled : false
+         -
+           type : 852245
+           role : N
+           enabled : false
+         -
+           code : |1-
+            // ============================================================================
+            // @brief
+            // Exécute une requête AJAX avec la valeur mémorisée d'une saisie assistée.
+            //
+            // @details
+            // Cette procédure est déclenchée lors de la sélection d'une valeur dans une saisie
+            // assistée. Elle transmet la valeur mémorisée associée à l'objet sélectionné via 
+            // une requête AJAX exécutée par la procédure `AJAXExécute`.
+            //
+            // @author
+            // Charly CanDo
+            //
+            // @date
+            // 2025-01-20
+            //
+            // @version
+            // 1.0
+            //
+            // @param
+            // - **xSaisieAssistee** [SaisieAssistée] : L'objet contenant la valeur sélectionnée.
+            //
+            // @error Gestion des erreurs :
+            // - Aucune erreur spécifique n'est prévue pour cette opération.
+            //
+            // @license
+            // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+            // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+            // ============================================================================
+            PROCEDURE SelectionSaisieAssistee( xSaisieAssistee est une SaisieAssistee )
+            	AJAXExécute(ajaxAppelSimple, OnChange, xSaisieAssistee.valeurMémorisée)
+           type : 1114410
+           role : N
+        procedures :
+         -
+           name : OnChange
+           internal_properties : CQAAAAkAAAAOqWPtQ47Sc7PHTQ6Lcl700dgFPh51styX/6gk3UkYLPkqI8sSC2gXwCJcX+e+tfKOPI6NtopvUN2NZasy8ZL2bsu/vQwnBe9v1kDPgq4oRrhx3FILXj8S5Mfp4n+E2WlwvyXOlmComoSVdWMimplgY/kF
+           procedure_id : 1699334404453395997
+           type_code : 14
+           code : |1-
+            procédure OnChange(xValeur est une chaine <utile>) : boolean
+            //
+            	RETOUR = Faux
+            //
+            	dbgAssertion(Faux, "Cette fonction doit être surchargée pour être utilisée correctement. Veuillez surcharger cette procédure.")
+            //
+            CAS ERREUR:
+                ToastAfficheerreur
+           type : 458752
+        procedure_templates : []
+        property_templates : []
+    type : 42
+    code_elements :
+     type_code : 92
+     alias : C1
+     p_codes :
+      -
+        code : |1-
+         gpclObjets 		est un 	objet dynamique
+         gsMapping_Nom	est une chaine
+        type : 851968
+      -
+        code : |1-
+         //Exécute le traitement défini dans le modèle
+         	ExécuteAncêtre
+         // Permet de paramétrer le filtre et l'ouverture de la saisie assistée.
+         //	SaisieAssistéeParamètre(sai, saTailleMin, 3)
+         //
+         CAS ERREUR:
+         	ToastAfficheErreur
+        type : 851980
+      -
+        code : |1-
+         //Exécute le traitement défini dans le modèle
+         ExécuteAncêtre
+        type : 852019
+      -
+        code : |1-
+         //Exécute le traitement défini dans le modèle
+         ExécuteAncêtre
+        type : 852018
+      -
+        code : |1-
+         //Exécute le traitement défini dans le modèle
+         ExécuteAncêtre
+        type : 852298
+        role : N
+      -
+        code : |1-
+         //Exécute le traitement défini dans le modèle
+         ExécuteAncêtre
+        type : 851999
+        role : N
+      -
+        code : |1-
+         PROCÉDURE DemandeMiseAjour(pclObjet est un objet dynamique = Null, xProcédure est une procédure = Null): boolean
+         //
+         	RETOUR = Faux
+         //Exécute le traitement défini dans le modèle
+         	ExécuteAncêtre(pclObjet)
+         //
+         	RENVOYER Vrai
+         //
+         CAS ERREUR:
+         	ToastAfficheErreur
+        type : 852202
+      -
+        type : 852227
+        enabled : false
+      -
+        type : 1310979
+        enabled : false
+      -
+        type : 852228
+        role : N
+        enabled : false
+     templates :
+      -
+        name : WLR_WB_MDLC_UI_SAI_Assistee
+        identifier : 0x18f0d9d786a4bee4
+        code_elements :
+         internal_properties : CQAAAAkAAACy0Cf52zLNW4+Jg9x9wVfUup1cH79vK9f5GgFTCD/HbhMkMmVbLf2IxvNTcPFw5JeEzDudHCnp/Osyh49HTNU9RA/K+hV9kWTZqHvevec9cqGRfXWCYh1PMBk8XkOyVq+u
+         type_code : 92
+         alias : C1
+         p_codes :
+          -
+            code : |1-
+             /*
+             Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+             <§cs:10§>
+             Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+             you may not use this file except in compliance with the License.<§cs:10§>
+             You may obtain a copy of the License at<§cs:10§>
+             <§cs:10§>
+             http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+             <§cs:10§>
+             Unless required by applicable law or agreed to in writing, software<§cs:10§>
+             distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+             WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+             See the License for the specific language governing permissions and<§cs:10§>
+             limitations under the License.<§cs:10§>
+             */
+            type : 851968
+          -
+            code : |1-
+             
+            type : 851980
+          -
+            code : |1-
+             
+            type : 852019
+          -
+            code : |1-
+             
+            type : 852018
+          -
+            code : |1-
+             
+            type : 852298
+            role : N
+          -
+            code : |1-
+             
+            type : 851999
+            role : N
+          -
+            code : |1-
+             PROCÉDURE DemandeMiseAjour(pclObjet est un objet dynamique = null, xProcédure est une procédure = null): boolean
+             //
+             	RETOUR = Faux
+             //
+             	si pas xProcédure = null ALORS xProcédure()
+             //
+             	RENVOYER Vrai
+             //
+             CAS ERREUR:
+             	ToastAfficheErreur
+            type : 852202
+          -
+            type : 852227
+            enabled : false
+          -
+            type : 1310979
+            enabled : false
+          -
+            type : 852228
+            role : N
+            enabled : false
+ type : 1
+ languages :
+  - fr-FR
+ code_elements :
+  type_code : 91
+  p_codes :
+   -
+     type : 852298
+     role : N
+   -
+     type : 851999
+     role : N
+   -
+     type : 852000
+     role : N
+   -
+     internal_properties : CQAAAAkAAADG7EYx945mW2f5mAXBhJRpHpUN1nY1gFZwx72yjzprZY7ceJP4DEtk6zYJd85fkRuDIM6G2QZRRQOaewcmb2fDK6myzP0DRecDJY9oGAcOtIsA7uk3oA==
+     type : 852167
+   -
+     type : 852169
+     role : N
+   -
+     type : 852225
+     role : N
+   -
+     internal_properties : CQAAAAkAAADG7EYx945mW2f5mAXBhJRpHpUN1nY1gFZwx72yjzprZY7ceJP4DEtk6zYJd85fkRuDIM6G2QZRRQOaewcmb2fDK6myzP0DRecDJY9oGAcOtIsA7uk3oA==
+     type : 852227
+   -
+     type : 1310979
+     enabled : false
+   -
+     type : 852228
+     role : N
+  procedures :
+   -
+     name : WLR_Initialisation
+     procedure_id : 1697461385881016442
+     type_code : 14
+     code : |1-
+      // ============================================================================
+      // @brief Initialise les paramètres nécessaires pour le traitement.
+      //
+      // @details
+      // Cette procédure initialise les paramètres nécessaires au bon fonctionnement
+      // du traitement en effectuant les opérations suivantes :
+      // - Exécute le traitement défini dans le modèle via `ExécuteAncêtre`.
+      // - Référence le tableau dynamique d'objets via `MesParamètres[1]`.
+      // - Définit le nom du membre contenant le texte via `MesParamètres[2]`.
+      //
+      // @version
+      // 1.0
+      //
+      // @date
+      // 2025-01-20
+      //
+      // @return
+      // - **Vrai** : Si l'initialisation s'est déroulée correctement.
+      // - **Faux** : Si une erreur s'est produite.
+      //
+      // @error
+      // - Les erreurs rencontrées sont propagées via `ErreurPropage`.
+      //
+      // @example
+      // SI WLR_Initialisation() ALORS
+      //     Info("Initialisation réussie.")
+      // SINON
+      //     Erreur("Échec de l'initialisation.")
+      // FIN
+      //
+      // @note
+      // - Les paramètres `MesParamètres` doivent être correctement définis avant l'appel.
+      // - `MesParamètres[1]` contient une référence au tableau des objets dynamiques.
+      // - `MesParamètres[2]` correspond au nom du membre utilisé pour le texte.
+      //
+      // @license
+      // Aucune licence spécifique n'est définie pour cette procédure.
+      // ============================================================================
+      PROCÉDURE WLR_Initialisation(*)  : boolean
+      //
+      	RETOUR = Faux
+      //Exécute le traitement défini dans le modèle
+      	ExécuteAncêtre
+      	
+      // Référence sur le tableau d'objets dynamiques
+      	gpclObjets <- MesParamètres[1]
+      	
+      // Nom du membre contenant le texte
+      	gsMapping_Nom = MesParamètres[2]
+      	
+      // Retourne Vrai pour indiquer que l'initialisation a été effectuée avec succès
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+     template_refs :
+      - 1797175771021819745
+   -
+     name : WLR_DemandeMiseAJour
+     procedure_id : 1697461385881081994
+     type_code : 14
+     code : |1-
+      // ============================================================================
+      // @brief Gère la mise à jour assistée des objets.
+      //
+      // @details
+      // Cette procédure initialise et met à jour une saisie assistée en fonction
+      // des objets présents dans un tableau dynamique. Les étapes incluent :
+      // - Suppression de toutes les entrées existantes dans la saisie assistée.
+      // - Parcours de tous les objets dans le tableau `gpclObjets.m_tab`.
+      // - Création et configuration d'objets de type `SaisieAssistée` pour chaque
+      //   objet du tableau, en utilisant les informations clés (libellé et valeur).
+      // - Ajout des objets configurés à la saisie assistée.
+      //
+      // @version
+      // 1.0
+      //
+      // @date
+      // 2025-01-20
+      //
+      // @author
+      // Charly CanDo
+      //
+      // @return
+      // - **Vrai** : Si le traitement s'est déroulé sans erreur.
+      // - **Faux** : Si une erreur s'est produite.
+      //
+      // @error
+      // - Les erreurs rencontrées sont propagées via `ErreurPropage`.
+      //
+      // @example
+      // SI WLR_DemandeMiseAJour() ALORS
+      //     Info("Mise à jour assistée réussie.")
+      // SINON
+      //     Erreur("Échec de la mise à jour assistée.")
+      // FIN
+      //
+      // @note
+      // - Le tableau `gpclObjets.m_tab` doit être initialisé et contenir des objets
+      //   valides avec des clés uniques correctement définies.
+      // - Les paramètres de `SaisieAssistée` dépendent de la structure des objets.
+      //
+      // @license
+      // Aucune licence spécifique n'est définie pour cette procédure.
+      // ============================================================================
+      PROCÉDURE WLR_DemandeMiseAJour(*) : boolean
+      //
+      	RETOUR = Faux
+      	
+      //Exécute le traitement défini dans le modèle
+      	ExécuteAncêtre
+      	
+      // Nettoyage complet des saisies assistées.
+      	SaisieAssistéeSupprimeTout(SAI)
+      	
+      // Parcours de chaque objet dans le tableau dynamique pour configurer la saisie assistée.
+      	pour tout pclObjet de gpclObjets.m_tab
+      	
+      	// Création d'une instance de saisie assistée
+      		xSaisieAssistée est un SaisieAssistée
+      	
+      	// Configuration du libellé en fonction du membre de l'objet choisit
+      		xSaisieAssistée.Libellé 		= {"pclObjet.[%gsMapping_Nom%]", indVariable}
+      	// La valeur mémorisé provient de l'attribut de mapping
+      		xSaisieAssistée.ValeurMémorisée	= pclObjet:AttributMappingCléUniqueValeur
+      	
+      	 // Ajout de l'objet configuré à la saisie assistée
+      		SaisieAssistéeAjoute(SAI, xSaisieAssistée)
+      	FIN
+      	
+      // Retourne Vrai pour indiquer le succès du traitement
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+     template_refs :
+      - 1797175771021885281
+   -
+     name : WLR_SourceVersPage
+     internal_properties : CQAAAAkAAAAbHFngzpUhzJl7f7BKyAVhCl3qtisCPqsB1zccWXju6INAcJ2xIYkVtG+xYvQwmH2lGb8Z+250fYTA/j64rpKvFYcRH9VjCYhS0jt2zM23L+QOJrjAdM0Vq/mHcZwgRdVe+g==
+     procedure_id : 1697461385881147530
+     type_code : 14
+     code : |1-
+      procédure WLR_SourceVersPage(*)  : boolean
+      //
+      	RETOUR = Faux
+      //
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : WLR_RAZ
+     internal_properties : CQAAAAkAAAAbHFngzpUhzJl7f7BKyAVhCl3qtisCPqsB1zccWXju6INAcJ2xIYkVtG+xYvQwmH2lGb8Z+250fYTA/j64rpKvFYcRH9VjCYhS0jt2zM23L+QOJrjAdM0Vq/mHcZwgRdVe+g==
+     procedure_id : 1710845062312686143
+     type_code : 14
+     code : |1-
+      procédure WLR_RAZ(*)  : boolean
+      //
+      	RETOUR = Faux
+      //
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+  procedure_templates :
+   -
+     name : WLR_Initialisation
+     internal_properties : CQAAAAkAAAD88oGTTcx3gdk/VRbPU+XGVI9WGam5Fd3zoL1D5Icjdu/UqtUvJQFkmn9/EO1o0Od6PqUnjo936uGMuTnJyn+XwoE0HM9bZzrjomU0y+kzZLOjD+MQnFMF+lPm9NkM/NFw
+     procedure_id : 1797175771021819745
+     type_code : 14
+     code : |1-
+      procédure WLR_Initialisation(*)  : boolean
+      //
+      	RETOUR = Faux
+      //
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : WLR_DemandeMiseAJour
+     internal_properties : CQAAAAkAAAD88oGTTcx3gdk/VRbPU+XGVI9WGam5Fd3zoL1D5Icjdu/UqtUvJQFkmn9/EO1o0Od6PqUnjo936uGMuTnJyn+XwoE0HM9bZzrjomU0y+kzZLOjD+MQnFMF+lPm9NkM/NFw
+     procedure_id : 1797175771021885281
+     type_code : 14
+     code : |1-
+      procédure WLR_DemandeMiseAJour(*) : boolean
+      //
+      	RETOUR = Faux
+      //
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage 
+     type : 458752
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACsd7ReR09Hvezc3cvlI7qexKcuDEZ17Qc/8yXDEPBANhILm4h3vKm3BS9F7VVjiis5Oq9two/AaRX+Trg+or4eMI7I9R8hTzpwx29q
+  original_name : WLR_WB_MDLC_SansNom1
+resources :
+ string_res :
+  identifier : 0x178e98080d4eefdd
+  internal_properties : CQAAAAkAAACCQsOSNeJiOXYdUH6s60DRNCj7+NPq8x6nI8a3/nqkUVG0HVnG17SvjANbXfk=
+webification :
+ internal_properties : CQAAAAkAAACYzxT95H3qP7nIys4LqA==
+custom_note :
+ internal_properties : CQAAAAkAAAC68/W0/adbG0nFCRhrE42B5HRnbDzVHaz86sSQyxlBk7I=

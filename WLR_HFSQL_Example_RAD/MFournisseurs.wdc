@@ -1,0 +1,131 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : MFournisseurs
+ major_version : 29
+ minor_version : 0
+ type : 4
+ description : ""
+ subtype : 0
+class :
+ identifier : 0x1786c1201ca25d42
+ internal_properties : CQAAAAkAAAB2/vstTMCJbS/hlxjFxirSqKvCUuv8YxgpWyl7S3iA
+ code_elements :
+  type_code : 10
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may not use this file except in compliance with the License.<§cs:10§>
+      You may obtain a copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law or agreed to in writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+      See the License for the specific language governing permissions and<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+      
+      MFournisseurs est une Classe
+      	hérite de WLR_Objets_Fichier_HFSQL
+      //
+      PUBLIC
+      	m_tab est un tableau de MFournisseur
+      PROTÉGÉE
+      	m_objet est un MFournisseur, serialize = faux
+      FIN
+     type : 131072
+   -
+     code : |1-
+      
+     type : 131074
+  procedures :
+   -
+     name : Constructeur
+     procedure_id : 1695254653415152962
+     type_code : 27
+     code : |1-
+      procédure Constructeur()
+      // Appelle le constructeur de `WLR_oTAB_HFSQL`, en passant le tableau trié des membres, ou la valeur par défaut si le paramètre est vide.
+      	WLR_Objets_Fichier_HFSQL:'Constructeur'(Fournisseur..Nom)
+      //
+      CAS ERREUR:
+          ErreurPropage 
+     type : 589824
+   -
+     name : Destructeur
+     procedure_id : 1695254653415218498
+     type_code : 28
+     code : |1-
+      procédure Destructeur()
+     type : 655360
+   -
+     name : Charge_Tout
+     procedure_id : 1697044971514556562
+     type_code : 12
+     code : |1-
+      // Redéfinition de la méthode WLR_Objets_Fichier_HFSQL.Charge_Tout
+      PROCÉDURE VIRTUAL Charge_Tout() : boolean
+      //
+      	RETOUR = -1
+      //
+      	RENVOYER WLR_Objets_Fichier_HFSQL:Charge_Tout()
+      //
+      CAS ERREUR:
+          ErreurPropage 
+     type : 458752
+   -
+     name : Charge_SAI_Assistee
+     procedure_id : 1699616189651454992
+     type_code : 12
+     code : |1-
+      procédure Charge_SAI_Assistee() : boolean
+      // Initialise la valeur de retour à `Faux` pour indiquer un échec par défaut.
+          RETOUR = Faux
+          
+      // Supprime tous les éléments existants du tableau dynamique associé.
+          TableauSupprimeTout(:m_tab)
+          
+      // Déclare une variable locale `cWLR_Requête` de type dynamique `WLR_Requête`.
+          cWLR_Requête est un WLR_Requête
+      
+      // Définit le mode d'allocation rubrique pour la requête SQL.
+          cWLR_Requête.m_AllocationRubrique = Vrai
+      
+      // Définit le code SQL pour exécuter le chargement du listing disponible sans la saisie assistée
+          cWLR_Requête.m_CodeSQL = [
+              SELECT <§cs:6§>
+      			Fournisseur.IDPrimaire AS IDPrimaire,	<§cs:6§>
+      			Fournisseur.Nom AS Nom<§cs:6§>
+      		FROM <§cs:6§>
+      			Fournisseur<§cs:6§>
+      		ORDER BY <§cs:6§>
+      			Nom ASC<§cs:6§>
+          ]
+      
+      // Charge les résultats de la requête dans le tableau dynamique.
+          :Charge(cWLR_Requête)
+      
+      // Retourne `Vrai` pour indiquer que l'exécution a été réussie.
+          RENVOYER Vrai
+      
+      // Gestion des erreurs : capture et propage les erreurs rencontrées.
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : Classe1
+resources :
+ string_res :
+  identifier : 0x1786c11e1c9f543a
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

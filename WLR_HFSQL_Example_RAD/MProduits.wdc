@@ -1,0 +1,231 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : MProduits
+ major_version : 29
+ minor_version : 0
+ type : 4
+ description : ""
+ subtype : 0
+class :
+ identifier : 0x1786c1411ca9dc94
+ internal_properties : CQAAAAkAAAB2/vstTMCJbS/hlxjFxirSqKvCUuv8YxgpWyl7S3iA
+ code_elements :
+  type_code : 10
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may NOT Use This file except IN compliance WITH the License.<§cs:10§>
+      You may obtain À copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law OR agreed TO IN writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS of ANY KIND, either express OR implied.<§cs:10§>
+      See the License FOR the specific language governing permissions AND<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+      
+      MProduits est une Classe
+      	hérite de WLR_Objets_Fichier_HFSQL
+      //
+      PUBLIC
+      	m_tab est un tableau de MProduit
+      PROTÉGÉE
+      	m_objet est un MProduit, serialize = faux
+      FIN
+     type : 131072
+   -
+     code : |1-
+      
+     type : 131074
+  procedures :
+   -
+     name : Constructeur
+     procedure_id : 1695254795149565092
+     type_code : 27
+     code : |1-
+      procédure Constructeur()
+      // Appelle le constructeur de `WLR_oTAB_HFSQL`, en passant le tableau trié des membres, ou la valeur par défaut si le paramètre est vide.
+      	WLR_Objets_Fichier_HFSQL:'Constructeur'(Produit..Nom)
+      //
+      CAS ERREUR:
+          ErreurPropage 
+     type : 589824
+   -
+     name : Destructeur
+     procedure_id : 1695254795149630628
+     type_code : 28
+     code : |1-
+      procédure Destructeur()
+     type : 655360
+   -
+     name : Charge_Tout
+     procedure_id : 1697113090288185622
+     type_code : 12
+     code : |1-
+      // Redéfinition de la méthode WLR_Objets_Fichier_HFSQL.Charge_Tout
+      PROCÉDURE VIRTUAL Charge_Tout() : boolean
+      //
+      	RETOUR = -1
+      //
+      	RENVOYER WLR_Objets_Fichier_HFSQL:Charge_Tout()
+      //
+      CAS ERREUR:
+          ErreurPropage 
+     type : 458752
+   -
+     name : Recherche_FullText
+     procedure_id : 1699279388511696763
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief
+      // Recherche en full-text sur une table de produits en fonction d'une valeur
+      // et retourne les résultats pertinents.
+      // 
+      // @details
+      // Cette procédure exécute une recherche full-text en utilisant la clause MATCH
+      // AGAINST sur les colonnes spécifiées d'une table. Les résultats sont triés
+      // par pertinence et limités par un offset et une limite définis par l'utilisateur.
+      // La gestion des paramètres est dynamique, et les résultats sont chargés dans
+      // un tableau dynamique.
+      // 
+      // @author
+      // Charly CanDo
+      // 
+      // @date
+      // 25 janvier 2025
+      // 
+      // @version
+      // 1.0
+      // 
+      // @return
+      // Renvoie un booléen :
+      // - Vrai : si la recherche et le chargement des données ont été effectués avec succès.
+      // - Faux : en cas d'erreur.
+      // 
+      // @error
+      // Propagation des erreurs rencontrées pendant l'exécution via ErreurPropage.
+      // 
+      // @example
+      // SI Recherche_FullText("exemple", 10, 0) ALORS
+      //     Info("Recherche effectuée avec succès.")
+      // SINON
+      //     Info("Erreur lors de la recherche full-text.")
+      // FIN
+      // 
+      // @note
+      // Les paramètres dynamiques permettent de sécuriser les injections SQL
+      // et de gérer les résultats efficacement dans un contexte multi-utilisateur.
+      // 
+      // @license
+      // Apache License 2.0. Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure virtual Recherche_FullText(sValeur est une chaine, nLimit est un entier = 25, nOffset est un entier = 0) : boolean
+       // Initialise la valeur de retour à `Faux` pour indiquer un échec par défaut.
+          RETOUR = Faux
+          
+      // Supprime tous les éléments existants du tableau dynamique associé.
+          TableauSupprimeTout({":m_tab", indVariable})
+          
+      // Déclare une variable locale `cWLR_Requête` de type dynamique `WLR_Requête`.
+          cWLR_Requête est un WLR_Requête
+      
+      // Définit le mode d'allocation rubrique pour la requête SQL.
+          cWLR_Requête.m_AllocationRubrique = Vrai
+      
+      // Définit le code SQL pour exécuter la recherche full-text.
+          cWLR_Requête.m_CodeSQL = [
+              SELECT <§cs:6§>
+                  Produit.IDPrimaire,<§cs:6§>
+                  Produit.Fournisseur_IDPrimaire,<§cs:6§>
+                  Produit.Nom,<§cs:6§>
+      			Produit.Prix_Achat_HT,         <§cs:6§>
+                  Produit.Note,<§cs:6§>
+                  (<§cs:6§>
+                      MATCH(Produit.Nom) AGAINST({paramFullText}) * 2 + <§cs:6§>
+                      MATCH(Produit.Note) AGAINST({paramFullText})<§cs:6§>
+                  ) AS Pertinence_FullText<§cs:6§>
+              FROM <§cs:6§>
+                  Produit<§cs:6§>
+              WHERE <§cs:6§>
+                  (<§cs:6§>
+                      MATCH(Produit.Nom) AGAINST({paramFullText}) > 0 OR<§cs:6§>
+                      MATCH(Produit.Note) AGAINST({paramFullText}) > 0<§cs:6§>
+                  )<§cs:6§>
+              ORDER BY <§cs:6§>
+                  Pertinence_FullText DESC<§cs:6§>
+              LIMIT {paramOffset}, {paramLimit};<§cs:6§>
+          ]
+      
+      // Ajoute les paramètres nécessaires pour la requête SQL.
+          cWLR_Requête.m_Paramètres.Ajoute("paramFullText", sValeur)
+          cWLR_Requête.m_Paramètres.Ajoute("paramOffset", nOffset)
+          cWLR_Requête.m_Paramètres.Ajoute("paramLimit", nLimit)
+      
+      // Charge les résultats de la requête dans le tableau dynamique.
+          :Charge(cWLR_Requête)
+      
+      // Retourne `Vrai` pour indiquer que l'exécution a été réussie.
+          RENVOYER Vrai
+      
+      // Gestion des erreurs : capture et propage les erreurs rencontrées.
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : Charge_SAI_Assistee
+     procedure_id : 1699617839044520577
+     type_code : 12
+     code : |1-
+      procédure Charge_SAI_Assistee() : boolean
+      // Initialise la valeur de retour à `Faux` pour indiquer un échec par défaut.
+          RETOUR = Faux
+          
+      // Supprime tous les éléments existants du tableau dynamique associé.
+          TableauSupprimeTout(:m_tab)
+          
+      // Déclare une variable locale `cWLR_Requête` de type dynamique `WLR_Requête`.
+          cWLR_Requête est un WLR_Requête
+      
+      // Définit le mode d'allocation rubrique pour la requête SQL.
+          cWLR_Requête.m_AllocationRubrique = Vrai
+      
+      // Définit le code SQL pour exécuter le chargement du listing disponible sans la saisie assistée
+          cWLR_Requête.m_CodeSQL = [
+              SELECT <§cs:6§>
+      			produit.IDPrimaire AS IDPrimaire,	<§cs:6§>
+      			Produit.Nom AS Nom<§cs:6§>
+      		FROM <§cs:6§>
+      			Produit<§cs:6§>
+      		ORDER BY <§cs:6§>
+      			Nom ASC<§cs:6§>
+          ]
+      
+      // Charge les résultats de la requête dans le tableau dynamique.
+          :Charge(cWLR_Requête)
+      
+      // Retourne `Vrai` pour indiquer que l'exécution a été réussie.
+          RENVOYER Vrai
+      
+      // Gestion des erreurs : capture et propage les erreurs rencontrées.
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : Classe1
+resources :
+ string_res :
+  identifier : 0x1786c13e1ca6d36c
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

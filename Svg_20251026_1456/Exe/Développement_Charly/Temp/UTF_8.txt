@@ -1,0 +1,3 @@
+<BLOC Étape 1 : Lecture du début du fichier pour détection du BOM>
+	bufBuffer est un Buffer = fChargeBuffer(:m_Chemin, 0, 3)
+	<FIN>

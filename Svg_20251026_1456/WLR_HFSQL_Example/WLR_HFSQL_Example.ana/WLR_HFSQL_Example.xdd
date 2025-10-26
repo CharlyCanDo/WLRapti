@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<ANALYSE GenNum="4" VersionStructure="2" RepertoireDefaut=""><CONNEXION Nom="MaConnexion_WLRapti_LocalHost" Type="16"><SOURCE/><USER>WLRapti</USER><MDP/><DB>WLRapti</DB><INFOS_ETENDUES>;Initial Catalog=WLRapti</INFOS_ETENDUES></CONNEXION></ANALYSE>

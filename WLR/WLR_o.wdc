@@ -1,0 +1,378 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : WLR_o
+ major_version : 29
+ minor_version : 0
+ type : 4
+ description : ""
+ subtype : 0
+class :
+ identifier : 0x1769a90b00290dc7
+ internal_properties : CQAAAAkAAAB2/vstTMCJbS/hlxjFxirSqKvCUuv8YxgpWyl7S3iA
+ code_elements :
+  type_code : 10
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may not use this file except in compliance with the License.<§cs:10§>
+      You may obtain a copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law or agreed to in writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+      See the License for the specific language governing permissions and<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+      
+      WLR_o est une Classe
+      //
+      PRIVEE
+      	m_GUIDObjet est un uuid
+      fin
+     type : 131072
+   -
+     code : |1-
+      
+     type : 131074
+  procedures :
+   -
+     name : Constructeur
+     procedure_id : 1687065400139451847
+     type_code : 27
+     code : |1-
+      procédure Constructeur()
+      //
+      	:m_GUIDObjet = DonneUUID()
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 589824
+   -
+     name : Destructeur
+     procedure_id : 1687065400139517383
+     type_code : 28
+     code : |1-
+      procédure Destructeur()
+     type : 655360
+   -
+     name : SérialiseVersJSONChaîne
+     procedure_id : 1687065400139582919
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief Sérialise un objet en une chaîne JSON au format ANSI.
+      // 
+      // @author 
+      // Charly CanDo
+      // 
+      // @date 
+      // 2024-12-22
+      // 
+      // @version 
+      // 1.0
+      // 
+      // @details 
+      // Cette procédure effectue la sérialisation de l'objet courant en une chaîne JSON 
+      // au format ANSI en appelant la fonction `SérialiseObjetVersJSONChaîne`. 
+      // En cas d'erreur, l'exception est propagée via `CAS ERREUR`.
+      //
+      // @return (chaîne ANSI) 
+      // - Une chaîne JSON au format ANSI représentant l'objet courant.
+      // - Une chaîne vide "{}" si une erreur survient.
+      //
+      // @error Gestion des erreurs : 
+      // - En cas de problème, l'erreur est propagée via `CAS ERREUR`.
+      //
+      // @example 
+      //  // Exemple d'utilisation
+      //  sJSON est une chaîne ANSI
+      //  sJSON = SérialiseVersJSONChaîne()
+      //
+      // @note 
+      // - Cette procédure repose sur `SérialiseObjetVersJSONChaîne` pour effectuer la sérialisation.
+      // - Assurez-vous que l'objet courant est correctement initialisé avant d'appeler cette procédure.
+      //
+      // @license 
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure SérialiseVersJSONChaîne() : chaine ansi
+      //
+      	retour = "{}"
+      //
+      	renvoyer SérialiseObjetVersJSONChaîne(objet)
+      //
+      CAS ERREUR:
+      	ErreurPropage
+     type : 458752
+   -
+     name : SérialiseVersJSONChaîneTrace
+     procedure_id : 1687096255224195511
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief Sérialise l'objet courant en JSON et trace le résultat.
+      // 
+      // @author 
+      // Charly CanDo
+      // 
+      // @date 
+      // 2024-12-22
+      // 
+      // @version 
+      // 1.0
+      // 
+      // @details 
+      // Cette procédure sérialise l'objet courant en une chaîne JSON formatée, puis 
+      // enregistre cette chaîne dans les journaux via la fonction `Trace`. Le nom 
+      // de la classe de l'objet est également inclus dans le message de trace.
+      //
+      // @return (boolean) 
+      // - Retourne Vrai si la sérialisation et la trace sont effectuées avec succès.
+      // - Retourne Faux en cas d'erreur.
+      //
+      // @error Gestion des erreurs : 
+      // - Toute erreur survenant lors de la sérialisation ou de l'enregistrement est propagée via `CAS ERREUR`.
+      //
+      // @example 
+      //	// Exemple d'utilisation
+      //	SérialiseVersJSONChaîneTrace()
+      //
+      // @note 
+      // - La fonction utilise `SérialiseObjetVersJSONChaîne` pour convertir l'objet en JSON.
+      // - La trace inclut le nom de la classe de l'objet pour une meilleure identification.
+      //
+      // @license 
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure SérialiseVersJSONChaîneTrace() : boolean
+      //
+      	retour = faux
+      //
+      	trace(gPoliceGras(vrai) + objet..Classe + rc + SérialiseObjetVersJSONChaîne(objet))
+      //
+      	renvoyer vrai
+      //
+      CAS ERREUR:
+      	ErreurPropage
+     type : 458752
+   -
+     name : Variable_Existe
+     procedure_id : 1687474238471310111
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief Vérifie l'existence d'un membre dans les variables d'une définition d'objet.
+      //
+      // @author 
+      // Charly CanDo
+      // 
+      // @date 
+      // 2024-12-24
+      // 
+      // @version 
+      // 1.0
+      // 
+      // @details 
+      // Cette procédure détermine si un membre avec le nom spécifié existe parmi les variables
+      // de la définition de l'objet courant. La recherche est effectuée de manière linéaire à 
+      // l'aide de la fonction `TableauCherche`.
+      //
+      // @param sNom (chaîne) 
+      // Le nom du membre à rechercher dans les variables de la définition.
+      //
+      // @return (booléen) 
+      // - **Vrai** : Si un membre portant le nom spécifié existe dans les variables.
+      // - **Faux** : Si aucun membre avec le nom spécifié n'est trouvé.
+      //
+      // @error Gestion des erreurs :
+      // - Si une erreur survient pendant l'exécution (par exemple, la récupération de la définition),
+      //   une erreur est propagée via `ErreurPropage`.
+      //
+      // @preconditions 
+      // - L'objet courant doit être initialisé et disposer d'une définition accessible via `RécupèreDéfinition`.
+      //
+      // @postconditions 
+      // - La fonction retourne un booléen indiquant l'existence ou non du membre spécifié.
+      //
+      // @example 
+      // // Exemple d'utilisation
+      // SI Variable_Existe("NomMembre") ALORS
+      //     Info("Le membre existe.")
+      // SINON
+      //     Info("Le membre n'existe pas.")
+      // FIN
+      //
+      // @note 
+      // - La recherche est effectuée uniquement parmi les variables de la définition de l'objet courant.
+      // - Utilisez cette fonction pour vérifier la présence d'un membre avant d'accéder à ses propriétés.
+      //
+      // @license 
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure Variable_Existe(sNom est une chaine) : boolean
+       // Initialisation de la valeur de retour à Faux pour indiquer qu'aucun membre n'a été trouvé.
+          RETOUR = Faux
+      // Récupération de la définition de l'objet courant.
+          xDéfinition est une Définition = RécupèreDéfinition(objet)
+      // Vérifie si un membre dont le nom correspond à `sNom` existe dans les variables de la définition.
+      // La fonction `TableauCherche` renvoie vrai si l'élément a été trouvé, ou faux si aucun n'a été trouvé.
+          RENVOYER TableauCherche(xDéfinition..Variable, tcLinéaire, ":Nom", sNom) <> -1
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+  properties :
+   -
+     name : AttributNote
+     identifier : 0x177444321adb487b
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         // ============================================================================
+         // @brief Renvoie la valeur de l'attribut `AttributNote` d'un objet récupéré via sa définition.
+         //
+         // @details
+         // Cette procédure publique retourne une chaîne correspondant à l'attribut `AttributNote` d'un objet,
+         // en récupérant la définition associée via la fonction `RécupèreDéfinition`. En cas d'erreur,
+         // la gestion de celle-ci est assurée par la propagation via `ErreurPropage`.
+         //
+         // @author
+         // Charly CanDo
+         //
+         // @date
+         // 2024-12-29
+         //
+         // @version
+         // 1.0
+         //
+         // @return
+         // - Une chaîne de caractères correspondant à la valeur de l'attribut `AttributNote`.
+         // - Une chaîne vide si la récupération de l'attribut échoue.
+         //
+         // @error Gestion des erreurs :
+         // - Si une erreur survient lors de la récupération de la définition de l'objet ou de l'attribut,
+         //   l'erreur est propagée via `ErreurPropage`.
+         //
+         // @example
+         //	// Exemple d'utilisation pour obtenir l'attribut `AttributNote` d'un objet
+         //	Trace(AttributNote())
+         //
+         // @note
+         // - La fonction `RécupèreDéfinition` doit être correctement implémentée pour obtenir la définition de l'objet.
+         // - L'attribut `AttributNote` doit exister dans la définition de l'objet pour que la valeur soit correctement retournée.
+         //
+         // @license
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         procédure publique AttributNote()
+         // Initialisation de la valeur de retour avec une chaîne vide.  
+         	RETOUR = ""  
+         // Renvoi de la valeur de l'attribut `AttributNote` depuis la définition obtenue.
+         	xDéfinition est une Définition = RécupèreDéfinition(objet)  
+         //
+         	RENVOYER xDéfinition.AttributNote
+         //
+         CAS ERREUR:
+             ErreurPropage
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : AttributSérialise
+     identifier : 0x177444421adc85e2
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         // ============================================================================  
+         // @brief Renvoie la valeur de l'attribut sérialisé d'un objet récupéré via sa définition.  
+         //  
+         // @details  
+         // Cette procédure publique retourne une chaîne correspondant à l'attribut sérialisé d'un objet,  
+         // en récupérant la définition associée via la fonction `RécupèreDéfinition`.  
+         // Si une erreur survient lors de la récupération de la définition, l'erreur est propagée via `ErreurPropage`.  
+         //  
+         // @author  
+         // Charly CanDo  
+         //  
+         // @date  
+         // 2024-12-29  
+         //  
+         // @version  
+         // 1.0  
+         //  
+         // @return  
+         // - Une chaîne de caractères représentant la valeur de l'attribut sérialisé de la définition de l'objet.  
+         //  
+         // @error Gestion des erreurs :  
+         // - En cas d'erreur dans le processus, l'erreur est propagée via `ErreurPropage`.  
+         //  
+         // @example  
+         //	// Exemple d'utilisation pour obtenir l'attribut sérialisé d'un objet  
+         //	Trace(AttributSérialise())  
+         //  
+         // @note  
+         // - La fonction `RécupèreDéfinition` doit être correctement implémentée pour obtenir la définition de l'objet.  
+         // - L'attribut sérialisé est retourné à partir de la définition obtenue.  
+         //  
+         // @license  
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.  
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.  
+         // ============================================================================
+         procédure publique AttributSérialise()
+         // Initialisation de la valeur de retour avec une chaîne vide.  
+         	RETOUR = ""  
+         // Récupération de la définition de l'objet 
+         	xDéfinition est une Définition = RécupèreDéfinition(objet)  
+         // Retourne la valeur de l'attribut sérialisé de la définition de l'objet.  
+         	RENVOYER xDéfinition.AttributSérialise  
+         //
+         CAS ERREUR:
+             ErreurPropage
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : GUIDObjet
+     identifier : 0x17be34b600f63178
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique GUIDObjet() : uuid
+         //
+         	renvoyer :m_GUIDObjet
+         //
+         CAS ERREUR:
+             ErreurPropage
+        type : 1966080
+     template_refs : []
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : Classe1
+resources :
+ string_res :
+  identifier : 0x17680cf7000b53d0
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

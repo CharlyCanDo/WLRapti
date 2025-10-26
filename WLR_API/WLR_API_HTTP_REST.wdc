@@ -1,0 +1,298 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : WLR_API_HTTP_REST
+ major_version : 29
+ minor_version : 0
+ type : 4
+ description : ""
+ subtype : 0
+class :
+ identifier : 0x18eba9cd0b14577f
+ internal_properties : CQAAAAkAAAB2/vstTMCJbS/hlxjFxirSqKvCUuv8YxgpWyl7S3iA
+ code_elements :
+  type_code : 10
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may not use this file except in compliance with the License.<§cs:10§>
+      You may obtain a copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law or agreed to in writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+      See the License for the specific language governing permissions and<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+      
+      // ============================================================================
+      // @brief
+      // Classe spécialisée pour les appels HTTP REST, héritée de `WLR_API_HTTP`.
+      //
+      // @details
+      // La classe `WLR_API_HTTP_REST` est une extension de `WLR_API_HTTP` destinée à faciliter
+      // l’envoi de requêtes HTTP REST, la traçabilité complète des échanges (entêtes et données),
+      // et l’analyse des réponses.
+      //
+      // Elle encapsule les objets `httpRequête` et `httpRéponse` fournis par WinDev,
+      // tout en exposant les informations utiles pour le débogage ou l'enregistrement
+      // des appels réseau (headers envoyés/reçus, données transmises, etc.).
+      //
+      // Deux blocs principaux structurent la classe :
+      // - **HTTPRequête** : préparation, suivi et journalisation de la requête envoyée.
+      // - **HTTPRéponse** : réception et traitement de la réponse.
+      //
+      // @auteur
+      // Charly CanDo
+      //
+      // @date
+      // 2025-04-24
+      //
+      // @version
+      // 1.0
+      //
+      // @attributs
+      // - **m_HTTPRequête** (*httpRequête*) : Objet HTTP prêt à l'envoi.
+      // - **m_HTTPRequête_EntêteEnvoyé** (*chaîne*) : Entêtes HTTP envoyés (en clair).
+      // - **m_HTTPRequête_DonnéeEnvoyée** (*chaîne*) : Données transmises dans le corps de la requête.
+      // - **m_HTTPRequête_EntêteRecu** (*chaîne*) : Entêtes HTTP reçus en retour.
+      // - **m_HTTPRequête_DonnéeRecue** (*chaîne*) : Corps de la réponse HTTP.
+      // - **m_HTTPRequête_Info** (*chaîne*) : Informations additionnelles ou personnalisées (usage libre).
+      // - **m_HTTPRéponse** (*httpRéponse*) : Résultat complet de l’appel HTTP.
+      //
+      // @usage
+      // Cette classe est conçue pour être utilisée comme composant de base
+      // pour l'interfaçage avec des webservices REST (JSON, XML ou autres).
+      //
+      // @note
+      // - Utiliser la procédure `Envoie()` pour effectuer la requête.
+      // - La méthode `ProcédureTrace` permet de tracer tous les flux entrants/sortants.
+      // - Le champ `m_HTTPRequête_Info` peut être utilisé pour stocker des informations
+      //   de contexte utiles au moment de l'appel.
+      //
+      // @license
+      // Apache License 2.0. Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      WLR_API_HTTP_REST est une Classe
+      	herite de WLR_API_HTTP
+      //
+      public
+      	<bloc HTTPRequête>
+      	// Objet de requête HTTP à configurer et envoyer
+      		m_HTTPRequête 				est un httpRequête
+      	// Entêtes HTTP envoyés lors de la requête (texte brut)	
+      		m_HTTPRequête_EntêteEnvoyé	est une chaine
+      	// Données envoyées dans le corps de la requête (POST, PUT, etc.)
+      		m_HTTPRequête_DonnéeEnvoyée	est une chaine
+      	// Entêtes HTTP reçus dans la réponse du serveur
+      		m_HTTPRequête_EntêteRecu	est une chaine
+      	// Données reçues dans le corps de la réponse HTTP
+      		m_HTTPRequête_DonnéeRecue	est une chaine
+      	// Informations détaillées sur l’exécution de la requête (erreur bas niveau de cURL/OpenSSL, étape en cours, avertissements, etc.).
+      		m_HTTPRequête_Info			est une chaine
+      	<FIN>
+      //
+      	<bloc HTTPRéponse>
+      	//
+      		m_HTTPRéponse	est un httpRéponse	
+      	<FIN>
+      fin
+     type : 131072
+   -
+     code : |1-
+      
+     type : 131074
+  procedures :
+   -
+     name : Constructeur
+     procedure_id : 1795715574556612479
+     type_code : 27
+     code : |1-
+      procédure Constructeur(bProcédureTrace est un boolean = enmodetest)
+      //
+      	si bProcédureTrace
+      		:m_HTTPRequête.ProcédureTrace = :ProcédureTrace
+      	fin
+      //
+      cas erreur:
+      	erreurpropage
+     type : 589824
+   -
+     name : Destructeur
+     procedure_id : 1795715574556678015
+     type_code : 28
+     code : |1-
+      procédure Destructeur()
+     type : 655360
+   -
+     name : ProcédureTrace
+     procedure_id : 1796105325597435210
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief
+      // Capture et stocke les traces HTTP (entêtes et données) pour débogage réseau.
+      //
+      // @details
+      // Cette procédure est utilisée comme fonction de rappel (`Trace`) dans un contexte HTTP,
+      // afin de capturer les différents types de flux échangés entre le client et le serveur.
+      // Elle traite les 4 types d’informations suivants :
+      // - **httpTraceEntêteEnvoyé** : entêtes HTTP envoyés vers le serveur.
+      // - **httpTraceDonnéeEnvoyée** : corps de la requête HTTP envoyée (données POST, etc.).
+      // - **httpTraceEntêteRecu** : entêtes HTTP reçus du serveur.
+      // - **httpTraceDonnéeRecue** : corps de la réponse HTTP (données JSON, HTML, etc.).
+      //
+      // Les entêtes sont automatiquement convertis depuis UTF-8 vers chaîne WinDev.
+      // Les données binaires sont conservées telles quelles dans des buffers membres.
+      //
+      // @auteur
+      // Charly CanDo
+      //
+      // @date
+      // 2025-04-24
+      //
+      // @version
+      // 1.0
+      //
+      // @param
+      // - **nTypeInfo** (*entier*) : Type de trace HTTP (cf. constantes `httpTrace...` de WinDev).
+      // - **bufData** (*Buffer*) : Contenu de la trace (entête ou données binaires).
+      //
+      // @return
+      // - Booléen :
+      //   - Vrai si la trace a été traitée correctement.
+      //   - Faux dans les autres cas (non attendu ici sauf erreur fatale).
+      //
+      // @error
+      // - Toute erreur levée lors de la conversion UTF-8 ou d'une affectation est propagée.
+      // - Utilise `ErreurPropage` pour remonter les erreurs.
+      //
+      // @example
+      // // Exemple d’enregistrement automatique des traces HTTP
+      // MonRequête.Trace = ProcédureTrace
+      // MonRequête.Envoie()
+      //
+      // // Ensuite, les membres suivants sont renseignés automatiquement :
+      // // - :m_HTTPRequête_EntêteRecu
+      // // - :m_HTTPRequête_EntêteEnvoyé
+      // // - :m_HTTPRequête_DonnéeEnvoyée
+      // // - :m_HTTPRequête_DonnéeRecue
+      //
+      // @note
+      // - Cette procédure suppose que les membres suivants existent dans la classe appelante :
+      //   - :m_HTTPRequête_EntêteRecu (chaîne)
+      //   - :m_HTTPRequête_EntêteEnvoyé (chaîne)
+      //   - :m_HTTPRequête_DonnéeEnvoyée (Buffer)
+      //   - :m_HTTPRequête_DonnéeRecue (Buffer)
+      // - Peut être utilisée pour le journal de requêtes, le replay, ou le débogage API.
+      //
+      // @license
+      // Apache License 2.0. Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure privee ProcédureTrace(nTypeInfo est entier, bufData est un Buffer) : boolean
+      // Initialise la valeur de retour à Faux par défaut
+      	retour = faux
+      // Sélection du type de trace HTTP à traiter
+      	SELON nTypeInfo
+      	// Entête HTTP envoyé vers le serveur
+      		CAS httpTraceEntêteEnvoyé:
+      			:m_HTTPRequête_EntêteRecu = UTF8VersChaîne(bufData)
+      	// Corps de la requête HTTP envoyé
+      		CAS httpTraceDonnéeEnvoyée:
+      			:m_HTTPRequête_DonnéeEnvoyée = bufData
+      	// Entête HTTP reçu en réponse du serveur	
+      		CAS httpTraceEntêteRecu:
+      			:m_HTTPRequête_EntêteRecu =	UTF8VersChaîne(bufData)
+      	// Corps de la réponse HTTP reçu
+      		CAS httpTraceDonnéeRecue:
+      			:m_HTTPRequête_DonnéeRecue = UTF8VersChaîne(bufData)
+      		FIN
+      //
+      	renvoyer vrai
+      //
+      cas erreur:
+      	ErreurPropage
+     type : 458752
+   -
+     name : Envoie
+     procedure_id : 1796106923325379866
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief
+      // Envoie une requête HTTP préparée et stocke la réponse reçue.
+      //
+      // @details
+      // Cette procédure exécute une requête HTTP précédemment construite et affectée au membre
+      // `:m_HTTPRequête`, puis stocke la réponse obtenue dans `:m_HTTPRéponse`.
+      //
+      // Étapes exécutées :
+      // - Réinitialisation de la variable membre `:m_HTTPRéponse`.
+      // - Exécution de la requête via la fonction `HTTPEnvoie`.
+      // - Stockage direct de la réponse dans l'objet courant.
+      //
+      // Toute erreur système ou d'exécution est propagée automatiquement.
+      //
+      // @auteur
+      // Charly CanDo
+      //
+      // @date
+      // 2025-04-24
+      //
+      // @version
+      // 1.0
+      //
+      // @return
+      // - Booléen :
+      //   - Vrai si l’envoi s’est déroulé sans erreur technique,
+      //   - Faux dans tous les autres cas.
+      //
+      // @error
+      // - Toute erreur système ou levée lors de l’appel à `HTTPEnvoie` est propagée.
+      // - L’appelant peut intercepter via `CAS ERREUR` externe.
+      //
+      // @example
+      // // Exemple simple d'utilisation
+      // SI MonObjet.Envoie() ALORS
+      //    Info("Requête exécutée avec succès")
+      // SINON
+      //    Info("Erreur lors de l'envoi")
+      // FIN
+      //
+      // @note
+      // - La requête HTTP doit être construite et affectée dans `:m_HTTPRequête` avant l’appel.
+      // - Cette procédure n'interprète pas le code HTTP de réponse (200, 404, etc.).
+      //
+      // @license
+      // Apache License 2.0. Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure Envoie() : boolean
+      // Initialise la valeur de retour à Faux par défaut
+      	retour = faux
+      // Réinitialise toutes les variables de la réponse HTTP avant envoi
+      	VariableRAZ(:m_HTTPRéponse)
+      // Envoie la requête HTTP et stocke la réponse dans le membre m_HTTPRéponse
+      	:m_HTTPRéponse = HTTPEnvoie(:m_HTTPRequête)
+      //
+      	renvoyer vrai
+      //
+      cas erreur:
+      	ErreurPropage
+     type : 458752
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : Classe1
+resources :
+ string_res :
+  identifier : 0x18eba9ca0b114c25
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

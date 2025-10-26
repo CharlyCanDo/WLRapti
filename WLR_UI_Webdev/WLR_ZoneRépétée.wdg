@@ -1,0 +1,99 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : WLR_ZoneRépétée
+ major_version : 29
+ minor_version : 0
+ type : 7
+ description : ""
+ subtype : 0
+procedure_set :
+ identifier : 0x17b339191f402557
+ internal_properties : CQAAAAkAAABGLu41kG7fjQV3iS4F72qmnKaNh5694reolNKIW0iw
+ code_elements :
+  type_code : 31
+  p_codes :
+   -
+     code : |1-
+      
+     type : 720896
+   -
+     code : |1-
+      
+     type : 720898
+  procedures :
+   -
+     name : ZoneRépétéeSelect_ATT_IDPrimaire
+     procedure_id : 1707771609793801259
+     type_code : 15
+     code : |1-
+      // ============================================================================
+      // @brief
+      // Récupère l'identifiant primaire de l'élément sélectionné dans une Zone Répétée.
+      //
+      // @details
+      // Cette procédure retourne l'identifiant primaire (ID) de l'élément actuellement sélectionné
+      // dans la Zone Répétée spécifiée en paramètre. Si aucune sélection n'est effectuée, une erreur
+      // est déclenchée et propagée. 
+      //
+      // L'ID est extrait en appliquant `ExtraitChaîne` à l'élément sélectionné dans la Zone Répétée.
+      // L'indice de l'élément sélectionné est défini par défaut via `ZoneRépétéeSelect`.
+      //
+      // @author
+      // Charly CanDo
+      //
+      // @date
+      // 2025-02-25
+      //
+      // @version
+      // 1.1
+      //
+      // @return
+      // - **Chaîne** : L'identifiant primaire de l'élément sélectionné.
+      // - **Chaîne vide** : Si aucune sélection valide n'est trouvée.
+      //
+      // @error
+      // - **Sélection invalide** : Si aucune ligne n'est sélectionnée ou si l'indice est hors limite, une erreur est déclenchée.
+      // - **Autres erreurs** : Toute erreur rencontrée est propagée via `ErreurPropage`.
+      //
+      // @example
+      // // Récupérer l'ID de l'élément sélectionné dans une Zone Répétée
+      // sID est une chaîne = ZoneRépétéeSelect_ATT_IDPrimaire(moZoneRépétée)
+      // SI sID <> "" ALORS
+      //     Info("ID sélectionné : " + sID)
+      // SINON
+      //     Erreur("Aucune sélection valide dans la Zone Répétée.")
+      // FIN
+      //
+      // @note
+      // - Si la Zone Répétée ne contient aucune sélection valide, une erreur est déclenchée.
+      // - Cette procédure repose sur l'utilisation de `ExtraitChaîne` pour extraire l'ID.
+      //
+      // @license
+      // Apache License 2.0. Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure ZoneRépétéeSelect_ATT_IDPrimaire(xZR est un champ, nIndice = ZoneRépétéeSelect(xZR)) : chaine
+      // Initialisation de la valeur de retour
+      	RETOUR = ""
+      // Vérification de la sélection dans la Zone Répétée
+      	SI xZR..Occurrence < nIndice ALORS
+      		ErreurDéclenche(1, "Sélection invalide : aucune ligne n'est sélectionnée ou l'indice est hors limite.")
+      		RETOUR
+      	FIN
+      // Extraction et retour de l'ID primaire de l'élément sélectionné
+      	RENVOYER ExtraitChaîne(xZR[nIndice], 1)
+      //
+      CAS ERREUR:
+      	ErreurPropage
+     type : 458752
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : WLR_COL_SansNom1
+resources :
+ string_res :
+  identifier : 0x17b339131f3e0e16
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

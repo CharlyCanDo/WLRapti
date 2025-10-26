@@ -1,0 +1,153 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : oWLR_Débogage
+ major_version : 29
+ minor_version : 0
+ type : 4
+ description : ""
+ subtype : 0
+class :
+ identifier : 0x18e9256a4cc9052a
+ internal_properties : CQAAAAkAAAB2/vstTMCJbS/hlxjFxirSqKvCUuv8YxgpWyl7S3iA
+ code_elements :
+  type_code : 10
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may not use this file except in compliance with the License.<§cs:10§>
+      You may obtain a copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law or agreed to in writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+      See the License for the specific language governing permissions and<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+      
+      oWLR_Débogage est une Classe
+      //
+      	herite de WLR_o
+      //
+      privee
+      	mp_Type 	est un entier <serialize = faux>	
+      fin
+     type : 131072
+   -
+     code : |1-
+      
+     type : 131074
+  procedures :
+   -
+     name : Constructeur
+     procedure_id : 1795007064968987946
+     type_code : 27
+     code : |1-
+      procédure Constructeur(eWLR_Débogage_Type est un WLR_Débogage_Type)
+      //
+      	:mp_Type = eWLR_Débogage_Type..Valeur
+      //
+      cas erreur:
+      	erreurpropage
+     type : 589824
+   -
+     name : SérialiseVersJSON
+     procedure_id : 1795091108421344399
+     type_code : 12
+     code : |1-
+      procédure SérialiseVersJSON() : JSON
+      //
+      	_ est un JSON
+      	RETOUR = _
+      //
+      	xJSON 			est un JSON
+      	xJSON_Variable 	est un json
+      //
+      	xJSON_Variable..Nom 	= "WLR_Débogage_Type"
+      	xJSON_Variable..Valeur	= :m_Type..Nom[[position(:m_Type..Nom, "_", 0, depuisFin)+1 À]]
+      //
+      	TableauAjoute(xJSON..Membre, xJSON_Variable)
+      //
+      	xDéfinition est une Définition
+      	xDéfinition = RécupèreDéfinition(objet)
+      //
+      	POUR TOUT xVariable DE xDéfinition.Variable  
+      	//
+      		SI PAS xVariable..Nom [= "mp_" ALORS continue
+      	//
+      		VariableRAZ(xJSON_Variable)
+      	//
+      		xJSON_Variable..Nom = "m_" + xVariable..Nom[[4 À]]
+      	//
+      		xJSON_Variable..Valeur = {xVariable..Nom, indVariable}
+      	//
+      		tableauajoute(xJSON..Membre, xJSON_Variable)
+      	//
+      	continue:
+      	FIN
+      //
+      	renvoyer xJSON
+      //
+      // Gestion des erreurs : propage les erreurs rencontrées.
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : Destructeur
+     procedure_id : 1795007064969053482
+     type_code : 28
+     code : |1-
+      procédure Destructeur()
+     type : 655360
+   -
+     name : SérialiseVersJSONChaîne
+     procedure_id : 1795090803478005231
+     type_code : 12
+     code : |1-
+      // Redéfinition de la méthode WLR_o.SérialiseVersJSONChaîne
+      PROCÉDURE virtual SérialiseVersJSONChaîne() : chaîne ANSI
+      //
+      	RETOUR = "{}"
+      //
+      	RENVOYER jsonverschaine(:SérialiseVersJSON(), enmodetest ? psdMiseEnForme sinon psdMinifié)
+      //
+      CAS ERREUR:
+      	ErreurPropage
+     type : 458752
+  properties :
+   -
+     name : m_Type
+     identifier : 0x18e9728d5982595d
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_Type() : WLR_Débogage_Type
+         //
+         	renvoyer EnumérationDepuisValeur(WLR_Débogage_Type, :mp_Type, WLR_Débogage_Type.WLR_Débogage_Type_Inconnue)
+         //
+         cas erreur:
+         	erreurpropage
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : Classe1
+resources :
+ string_res :
+  identifier : 0x18e923a64cc01ecf
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

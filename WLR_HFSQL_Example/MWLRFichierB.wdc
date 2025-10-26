@@ -1,0 +1,142 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : MWLRFichierB
+ major_version : 29
+ minor_version : 0
+ type : 4
+ description : ""
+ subtype : 0
+class :
+ identifier : 0x176eba7b4df83f0e
+ internal_properties : CQAAAAkAAAB2/vstTMCJbS/hlxjFxirSqKvCUuv8YxgpWyl7S3iA
+ code_elements :
+  type_code : 10
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may not use this file except in compliance with the License.<§cs:10§>
+      You may obtain a copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law or agreed to in writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+      See the License for the specific language governing permissions and<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+      MWLRFichierB est une Classe, mapping=WLRFichierB
+      	hérite de WLR_Objet_Fichier_HFSQL
+      //
+      	<MAPPING>
+      	m_IDPrimaire				est UUID	<mapping=IDPrimaire, clé unique>
+      	m_WLRFichierA_IDPrimaire	est UUID	<mapping=WLRFichierA_IDPrimaire>
+      	<FIN>
+      //
+      privee
+      	m_pclWLRFichierA 	est un MWLRFichierA 	dynamique
+      	m_pclWLRFichierCs	est un mWLRFichierCs 	dynamique
+      fin
+     type : 131072
+   -
+     code : |1-
+      
+     type : 131074
+  procedures :
+   -
+     name : Constructeur
+     procedure_id : 1688491949062438670
+     type_code : 27
+     code : |1-
+      procédure Constructeur()
+     type : 589824
+   -
+     name : Constructeur
+     procedure_id : 1688491949062438670
+     type_code : 27
+     code : |1-
+      procédure Constructeur(xIDPrimaire)
+      //
+      	WLR_Objet_Fichier_HFSQL:'Constructeur'(xIDPrimaire)
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 589825
+   -
+     name : Destructeur
+     procedure_id : 1688491949062504206
+     type_code : 28
+     code : |1-
+      procédure Destructeur()
+     type : 655360
+  properties :
+   -
+     name : pclWLRFichierA
+     identifier : 0x1771aadf14b05118
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique pclWLRFichierA() : MWLRFichierA
+         //
+         	renvoyer :Propriété_Récupère(:m_pclWLRFichierA)
+         //
+         CAS ERREUR:
+         //
+             ErreurPropage()
+         //    
+           	RENVOYER allouer un MWLRFichierA  
+        type : 1966080
+      -
+        code : |1-
+         procédure publique pclWLRFichierA(Valeur est un MWLRFichierA dynamique)
+         //
+         	:Propriété_Affectation(Valeur)
+         //
+         CAS ERREUR:
+             ErreurPropage
+        type : 2031616
+     template_refs : []
+   -
+     name : pclWLRFichierCs
+     identifier : 0x1772917403dd0da8
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique pclWLRFichierCs() : MWLRFichierCs
+         //
+         	RENVOYER :Propriété_Récupère(:m_pclWLRFichierCs, WLRFichierC.WLRFichierB_IDPrimaire..Nom)
+         //
+         CAS ERREUR:
+         //
+             ErreurPropage()
+         //    
+           	RENVOYER allouer un MWLRFichierCs  
+        type : 1966080
+      -
+        code : |1-
+         procédure publique pclWLRFichierCs(Valeur est un MWLRFichierCs dynamique)
+         //
+         	:Propriété_Affectation(Valeur)
+         //
+         CAS ERREUR:
+             ErreurPropage
+        type : 2031616
+     template_refs : []
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : Classe1
+resources :
+ string_res :
+  identifier : 0x176eba674df2ef0a
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

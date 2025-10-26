@@ -1,0 +1,916 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : WLR_WB_MDLC_UI_ZR
+ major_version : 29
+ minor_version : 0
+ type : 65543
+ description : ""
+ subtype : 0
+page :
+ name : WLR_WB_MDLC_UI_ZR
+ identifier : 0x278d50a0dae6fcab
+ internal_properties : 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
+ properties : {}
+ controls :
+  -
+    name : WLR_WB_MDLC_UI_ZR
+    identifier : 0x278d50a0dae7fcab
+    internal_properties : CQAAAAkAAAB0uwjppcsefegxL+gexaEFiC8FlDK5jLGVpn/F0BtRiRBl9K7He2M8236LCvSNz7k/2mXRDzf2R1su708vhIv462KpRmXjS+HdaC5jlo3bOlES0n0Pm6wHZEh/7W2tlZCUjLAGYm4BCtcTpqeidYnwCm87z+dZzw7zZ3+gQp8CAbKfe7iOeMuIKuKejVc2qBhI/HCmFqi+oN/Gv6B0kZoaZITYbUPSgT/Zp4gsSle+7gzS2yG5t02EXA9sHEfHPQ0NsfUJZgP5Y8V388WilFjDhPbJ4zNgW2TgvZ4p0TmjyZTVayNFxlhdxDzDIxd9/FId2BObcyXdXgUPjQgdi77WYmjy/yRWeYXhGoAsu3xoRmm4Oq2ogGTQe363dLA2XvU9eLDUYLDr24dBgIvPpOla4HKvpHX2PZc2skzumM0YHEZU5VexqthikFDhZyaeKhxOvGhuBKp7zHPop7+saQ8hejDkmWtViQi/Z9jxTrgWOdFYX6ymzTttZQYic6VF6b3ADdzc2B0Fh9LC0sq677kzd/j7I7Amb2z78Nqa4LJxwxreIOT9r9cQz786tGLr4GM0rzQLMthJM8N+WZJTOdX0lfRxNiwO/8v/fyF9WI0805fABM7wNk/Oe/0tI5D9beHZ5F9OECuvDDn+gayY4ztp2/vdf9Vtw0hrcTxpo7V6wR7nVaHnfx562y57p7p/nTYDgTlwSy98RmKo31y1PL4rGuB/NNytADfzGA1UOAwRBfg7SVzOzWr780snI44DFegONQPsCqR4wjuS+n7ahOaisHnnhy+zhHMfJMupNsMaJRSskz0MNvjkl4rHs3dA9rkYY6XcCA1cfXKgk52ufX+4TAeh4oeGsXDw03sxT0bThIPfG+vTj5YCir1SKrtHRnt+0ZvtMsZtfkhQoCCEdeiz7N6MkSZoPb7HBsTMM+h0D66LNaLB3u2ldfHrohhHniaabZcMcStIzm1euOMlRCX+SmMZj/pm8A66iSEUgyUtSGJb39jmyrHgRsgpAMCsqxkIBp48UlYiXcmjutTwSKAbNzKa/VFZfEoUrgaBkHB7+A==
+    properties :
+     width : 192
+     height : 40
+    controls :
+     -
+       name : ZR
+       identifier : 0x278d50c6db8b930f
+       internal_properties : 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
+       properties :
+        width : 192
+        height : 40
+       columns :
+        -
+          name : ATT_IDPrimaire
+          identifier : 0x278d511edc29eabf
+          internal_properties : CQAAAAkAAACpfaWRvokMQQwxo5aInBHDw3cTxZm6pDw5+Jg+EyV2oiY69iUBbmoRYrphY7xKrwM3fvziBa7+IDUbB4juthNy7/RWeAjPrGVAscgtRt/OYL3PwLif0y1/xZ9GloTwad1xYZoZWj9kJ5MEIOyDQbuxolr/7mzInpC7P9BHWIuTWgrExtfr7d6wovT9rGUDTnD5PUrqz11lqXs+lXJFXlFDyh1uHv9lvzo2h5bnJmmjwfDFJDEX0Z00NBoPhtzKNQXFKSPWcF9FIIXBXZAnI7/Z3QGDQYboLFHSxhA2H3d6Mrb1QdIgCbEDr8Vsz9GaSTwTMSe5RKGxL8FFz+KfFUBpojiHdCPR+IxhMhm45e4nlGaniL8SQXUI06ULqFOGGU3bNs5Sj7cMr0r14PVMc9KjWvBAdvKJxUth
+          content :
+           identifier : 0x278d511edc2aeabf
+           internal_properties : CQAAAAkAAACS3eMuEvVGiQV6DIKi/w1Fqh2S7NgJ/2Q2JQlAewVWnOdiFYQ2YaW0VidZSLQLSIYDqQT94sl6fDZL0cQGEOeLf3jgL6MFqf5TwjXi4miGgIwG44XSAbz6MJod5ltP4OTi+GgkRpHx29p7N1iprti7m540rE/poeT/Is6noNGzE2e6Tr+OkFZJdgVzRgOXh7x/GEB6SkoqoCrMmsa/1pv24WHFb+VCcXKOyrFIilTHZ6sD0G90jF4i7PI+RQ==
+           properties : {}
+           type : 3
+          type : 3
+          code_elements :
+           type_code : 46
+           alias : C3
+           p_codes :
+            -
+              internal_properties : CQAAAAkAAADKJME/TlLsQsb/jPP3y0TQeA9pqxg2RQpCQ/XSflVKch1iK/jnF6zSHXLlshuq90pxOXhauH2FOqE8Q4J7OGvCyyZwpNJMZbRhF893qa5agdAHgVbs
+              type : 851984
+            -
+              type : 852251
+              role : N
+            -
+              internal_properties : CQAAAAkAAADKJME/TlLsQsb/jPP3y0TQeA9pqxg2RQpCQ/XSflVKch1iK/jnF6zSHXLlshuq90pxOXhauH2FOqE8Q4J7OGvCyyZwpNJMZbRhF893qa5agdAHgVbs
+              type : 852248
+            -
+              type : 1311000
+              enabled : false
+            -
+              type : 852252
+              role : N
+              enabled : false
+       type : 11
+       controls : []
+       code_elements :
+        type_code : 42
+        alias : C2
+        p_codes :
+         -
+           code : |1-
+            
+           type : 851980
+         -
+           type : 851997
+           enabled : false
+         -
+           code : |1-
+            
+           type : 852021
+           role : N
+         -
+           internal_properties : CQAAAAkAAAAOJKBGM6Rao12HiHll7gD5jCuDMFqPYMqa+RW6F4jHxdAeTu003uuYuVSBrL1Krv4Sp9/1VJWYGiZ9zgzZ1pCyFrxf/4iixGSOeHKpIy6Ld3pjxEHv6A==
+           code : |1-
+            
+           type : 851995
+         -
+           type : 852140
+           role : N
+           enabled : false
+         -
+           code : |1-
+            
+           type : 851987
+         -
+           type : 852249
+           role : N
+           enabled : false
+         -
+           type : 852209
+           enabled : false
+         -
+           type : 852250
+           role : N
+           enabled : false
+         -
+           type : 852022
+           enabled : false
+         -
+           type : 851988
+           enabled : false
+         -
+           type : 851989
+           enabled : false
+         -
+           type : 851990
+           enabled : false
+         -
+           type : 851991
+           enabled : false
+        procedures :
+         -
+           name : ChercheIndiceDepuisIDPrimaire
+           procedure_id : 1697102836565049777
+           type_code : 14
+           code : |1-
+            // ============================================================================
+            // @brief Recherche l'indice d'une ligne dans une zone répétée à partir d'un ID primaire.
+            //
+            // @author 
+            // Charly CanDo
+            // 
+            // @date 
+            // 2025-01-26
+            // 
+            // @version 
+            // 1.3
+            // 
+            // @details 
+            // Cette procédure parcourt toutes les occurrences d'une zone répétée (`ZR`) en partant 
+            // de la dernière ligne jusqu'à la première. Elle recherche si l'ID primaire fourni 
+            // (`sIDPrimaire`) est contenu dans une des lignes, en vérifiant une correspondance 
+            // complète avec l'option `MotComplet`. 
+            // 
+            // Si une correspondance est trouvée, la procédure retourne l'indice correspondant (premier trouvé en partant du bas). 
+            // En cas d'erreur ou si aucune correspondance n'est trouvée, elle retourne **-1**.
+            //
+            // @return (entier) 
+            // - **Indice de la ligne** : L'indice de la ligne trouvée dans la zone répétée.
+            // - **-1** : Si aucune correspondance n'est trouvée ou en cas d'erreur.
+            //
+            // @exception Gestion des exceptions :
+            // - Toute erreur rencontrée lors de l'exécution est propagée via `ErreurPropage`.
+            //
+            // @preconditions 
+            // - La zone répétée (`ZR`) doit être correctement initialisée.
+            // - L'identifiant primaire (`sIDPrimaire`) doit être une chaîne valide.
+            //
+            // @postconditions 
+            // - Si une correspondance est trouvée, son indice est retourné.
+            // - Si une erreur survient, elle est propagée via `ErreurPropage`.
+            //
+            // @example 
+            // // Exemple d'utilisation
+            // SI ChercheIndiceDepuisIDPrimaire("12345") <> -1 ALORS
+            //     Info("Ligne trouvée dans la zone répétée.")
+            // SINON
+            //     Info("Aucune ligne correspondante trouvée.")
+            // FINSI
+            //
+            // @note 
+            // - La procédure effectue une recherche en ordre inverse, partant de la dernière occurrence.
+            // - La méthode `Contient` est utilisée avec l'option `MotComplet` pour garantir une correspondance exacte.
+            //
+            // @license 
+            // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+            // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+            // ============================================================================
+            procédure ChercheIndiceDepuisIDPrimaire(local sIDPrimaire est une chaine) : entier
+            // Initialise la valeur de retour avec -1, indiquant qu'aucun résultat n'a été trouvé par défaut.
+                RETOUR = -1    
+            // Parcourt toutes les occurrences de la zone répétée, de la dernière à la première.
+                POUR nI = ZR..Occurrence _TO_ 1 PAS -1
+            	// Vérifie si la ligne courante contient l'ID primaire recherché, en utilisant une correspondance complète.
+                    SI Contient(ZR[nI], sIDPrimaire, MotComplet) ALORS 
+            		// Retourne l'indice de la ligne correspondante.
+                        RENVOYER nI
+                    FIN
+                FIN
+            //
+            CAS ERREUR:
+                ErreurPropage
+                
+            /*
+            	#PCSoft : L'erreur 1069 indique que l'opérateur `.` est interdit sur un champ sans sous-élément.<§cs:10§>
+            *<§cs:10§>
+            	1. La recherche dans la zone répétée renvoie -1 dans les cas suivants :<§cs:10§>
+            	   - Avec la méthode `ZoneRépétéeCherchePartout` : `ZoneRépétéeCherchePartout(ZR, sIDPrimaire, rechercheIdentique)`<§cs:10§>
+            	   - Avec la méthode `ZoneRépétéeCherche` : `ZoneRépétéeCherche(ATT_IDPrimaire, sIDPrimaire, rechercheIdentique)`<§cs:10§>
+            	<§cs:10§>
+            	2. `ZoneRépétéeCherchePartout`, car `ZoneRépétéeCherche` ne fonctionnent pas comme prévu ou ne donne pas le résultat attendu.<§cs:10§>
+            	<§cs:10§>
+            	3. Tentatives pour améliorer la recherche :<§cs:10§>
+            	   - Utilisation de `ZoneRépétéeCherchePartout` avec `rechercheCommencePar` : `ZoneRépétéeCherchePartout(ZR, sIDPrimaire, rechercheCommencePar)`<§cs:10§>
+            	   - Utilisation de `ZoneRépétéeCherche` (non fonctionnelle) : `ZoneRépétéeCherche("ZR.ATT_IDPrimaire", sIDPrimaire)`<§cs:10§>
+            	   - Tentative d'utiliser `ZR.CherchePartout` (non applicable car un champ n'a pas de sous-élément).<§cs:10§>
+            	<§cs:10§>
+            	4. Problème rencontré :<§cs:10§>
+            	   - L'erreur 1069 indique que l'opérateur `.` est interdit sur un champ sans sous-élément.<§cs:10§>
+            	   - Exemple d'erreur :<§cs:10§>
+            	     ```<§cs:10§>
+            	     Pile des appels :<§cs:10§>
+            	     - ChercheIndiceDepuisIDPrimaire (ligne 56)<§cs:10§>
+            	     - WLR_DemandeMiseAJour_Objet (ligne 49)<§cs:10§>
+            	     ```<§cs:10§>
+            	<§cs:10§>
+            	5. Détails supplémentaires :<§cs:10§>
+            	   - Date de l'erreur : 26/01/2025 13:50:13<§cs:10§>
+            	   - Projet : WLRapti<§cs:10§>
+            	   - Module impacté : `wd290vm64.dll` (version 29.0.537.12)<§cs:10§>
+            	<§cs:10§>
+            	6. En cas d'erreur :<§cs:10§>
+            	   - La procédure propage les détails de l'erreur et retourne -1.<§cs:10§>
+            */    
+           type : 458752
+         -
+           name : RécupèreRéférence
+           internal_properties : CQAAAAkAAAA+4c4Kka6cFc+6aXc9I204kJTxEDCYd46WayRbByJDyjxBrxV+dcxhAGroW2xRps5X+x7tnR/hSkerX5R4sBerjtZ5pRdP8VA6QVPvqf8O8H7Yy8oHbu3fsfaPtZPPeoM22jE6LLuh+TV/6QOIu87LfF2P3VDafxHMziTur4y+KXm3bi4QLSyQ258M7dsOCopn6RBOVyuteOc2KlfOaBd5qBsSBDvK29S/BhcaFqZuUd4BUT1xcHIhLC9DklX+Rgk3D4CTq1E83fQ4F5PBlPXJF7Y6hclxltLyC8b8nyWElHtScWGWffIy0PCk0mi2HDovtKlUzA6VVIwVjsf3SLck+h35AyvIOP7XhxF3nXOJ
+           procedure_id : 1697102840860083672
+           type_code : 14
+           code : |1-
+            // ============================================================================
+            // @brief
+            // Récupère une référence d'objet à partir d'un indice spécifié dans la zone répétée.
+            //
+            // @details
+            // Cette procédure permet de récupérer une référence d'objet en fonction d'un indice 
+            // spécifié dans une zone répétée (`ZR`). Plusieurs vérifications sont effectuées :
+            // - Si l'indice est inférieur à 1 : une erreur est déclenchée.
+            // - Si l'indice dépasse le nombre de lignes disponibles dans la zone répétée : une erreur est déclenchée.
+            // - Si l'indice est égal à -1 : une erreur est déclenchée, indiquant qu'aucune sélection valide n'a été faite.
+            // - Si l'indice est valide : retourne l'objet correspondant à l'indice.
+            //
+            // @note
+            // - Par défaut, la procédure utilise l'indice courant (`IndiceEnCours`) si aucun 
+            //   indice spécifique n'est fourni.
+            // - La méthode `gpclObjets.Cherche` est utilisée pour récupérer la référence de 
+            //   l'objet via l'identifiant primaire (`ATT_IDPrimaire`).
+            //
+            // @date
+            // 2025-01-25
+            //
+            // @version
+            // 1.0
+            //
+            // @param
+            // - **nIndice** [entier] : L'indice de la ligne dans la zone répétée. Valeur par défaut : `IndiceEnCours`.
+            //
+            // @return
+            // - Une référence d'objet si l'indice est valide.
+            // - Null si l'indice est invalide ou en cas d'erreur.
+            //
+            // @error Gestion des erreurs :
+            // - **Indice inférieur à 1** : Une erreur est déclenchée avec un message explicatif.
+            // - **Indice supérieur au nombre de lignes** : Une erreur est déclenchée avec un message explicatif.
+            // - **Indice égal à -1** : Une erreur est déclenchée, indiquant qu'aucune ligne n'est sélectionnée.
+            // - Toute autre erreur est propagée via `ErreurPropage`.
+            //
+            // @example
+            // // Exemple d'utilisation
+            // objRéférence est un objet
+            // objRéférence = RécupèreRéférence(3)
+            // SI objRéférence <> Null ALORS
+            //     Info("Objet récupéré avec succès.")
+            // SINON
+            //     Erreur("Impossible de récupérer l'objet.")
+            // FIN
+            //
+            // @license
+            // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+            // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+            // ============================================================================
+            procédure RécupèreRéférence(nIndice est un entier = ZoneRépétéeSelect(zr)) : ?
+            // Initialise le retour de la procédure avec une valeur nulle.
+            	RETOUR = Null
+            // Début d'une structure conditionnelle pour vérifier les différents cas en fonction de l'indice.
+            	SELON Vrai
+            	// Vérifie si l'indice est inférieur à 1, déclenche une erreur et sort de la procédure.
+            		CAS nIndice < 1
+            			ErreurDéclenche(1, "L'indice spécifié est inférieur à 1. Veuillez vérifier que l'indice est valide et supérieur ou égal à 1.")		
+            			RETOUR
+            	// Vérifie si l'indice est supérieur au nombre de lignes disponibles dans la zone répétée, déclenche une erreur et sort de la procédure.
+            		CAS nIndice > ZoneRépétéeOccurrence(zr)
+            			ErreurDéclenche(1, "L'indice spécifié est supérieur au nombre de lignes disponibles dans la zone répétée. Veuillez vérifier que l'indice ne dépasse pas " + ZoneRépétéeOccurrence(ZR) + ".")
+            			RETOUR
+            	// Vérifie si l'indice est -1, indiquant qu'aucune sélection valide n'a été faite, déclenche une erreur et sort de la procédure.
+            		CAS nIndice = -1
+            			ErreurDéclenche(1, "Aucun indice valide trouvé. Aucune ligne sélectionnée dans la zone répétée. Vérifiez la validité de l'indice et la sélection des données.")
+            			RETOUR			
+            	// Gère le cas par défaut où l'indice est valide, renvoie la référence correspondante dans la zone répétée des objets.
+            		AUTRE CAS
+            		// Renvoie l'objet correspondant à l'indice dans la zone répétée en utilisant la méthode Cherche par son identifiant primaire (COL_IDPrimaire)
+            			RENVOYER gpclObjets.Cherche(ZoneRépétéeSelect_ATT_IDPrimaire(zr, nIndice))
+            	FIN
+            //
+            CAS ERREUR:
+                ErreurPropage
+           type : 458752
+         -
+           name : SupprimeDepuisIDPrimaire
+           procedure_id : 1697102845155117066
+           type_code : 14
+           code : |1-
+            // ============================================================================
+            // @brief
+            // Supprime un élément de la zone répétée à partir de son identifiant primaire.
+            //
+            // @details
+            // Cette procédure permet de supprimer un élément spécifique dans une zone répétée 
+            // (`ZR`) en recherchant son indice via son identifiant primaire (`sIDPrimaire`). 
+            // Les étapes incluent :
+            // - Recherche de l'indice correspondant à l'identifiant primaire avec la procédure 
+            //   `ChercheIndiceDepuisIDPrimaire`.
+            // - Vérification si l'indice est valide : si l'indice est invalide (`-1`), la procédure 
+            //   se termine sans effectuer de suppression.
+            // - Suppression de l'élément correspondant à l'indice dans la zone répétée avec 
+            //   `ZoneRépétéeSupprime`.
+            // - Gestion des erreurs avec propagation via `ErreurPropage`.
+            //
+            // @note
+            // - Si l'identifiant primaire n'est pas trouvé, aucune suppression n'est effectuée, 
+            //   et la procédure retourne `Faux`.
+            // - La zone répétée doit être correctement initialisée avant l'appel de cette procédure.
+            //
+            // @date
+            // 2025-01-25
+            //
+            // @version
+            // 1.0
+            //
+            // @param
+            // - **sIDPrimaire** [chaîne] : L'identifiant primaire de l'élément à supprimer.
+            //
+            // @return
+            // - **Vrai** : Si l'élément a été supprimé avec succès.
+            // - **Faux** : Si la suppression a échoué ou si l'élément n'a pas été trouvé.
+            //
+            // @error Gestion des erreurs :
+            // - Toute erreur rencontrée lors de l'exécution est propagée via `ErreurPropage`.
+            //
+            // @example
+            // SI SupprimeDepuisIDPrimaire("12345") ALORS
+            //     Info("L'élément a été supprimé avec succès.")
+            // SINON
+            //     Erreur("Impossible de supprimer l'élément. Identifiant non trouvé.")
+            // FIN
+            //
+            // @license
+            // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+            // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+            // ============================================================================
+            procédure SupprimeDepuisIDPrimaire(LOCAL sIDPrimaire est une chaîne) : boolean
+            
+            // Initialise la valeur de retour à Faux pour indiquer un échec potentiel.
+                RETOUR = Faux
+            
+            // Recherche l'indice correspondant à l'identifiant primaire dans la zone répétée.
+                nI est un entier = ChercheIndiceDepuisIDPrimaire(sIDPrimaire)
+            
+            // Vérifie si l'indice est valide. Si non, retourne immédiatement.
+                SI nI = -1 ALORS RETOUR
+            
+            // Supprime l'élément correspondant à l'indice trouvé dans la zone répétée.
+                ZoneRépétéeSupprime(zr, nI)
+            
+            // Retourne Vrai pour indiquer que la suppression a réussi.
+                RENVOYER Vrai
+            
+            // En cas d'erreur, propage les détails pour un traitement ultérieur.
+            CAS ERREUR:
+                ErreurPropage
+           type : 458752
+         -
+           name : WLR_DemandeMiseAJour
+           internal_properties : CQAAAAkAAACYnJqB0cjWUQZO9tEnzzt9W++S0ilSnd6soMsRGb6cI1XTcCDXWfCXHoVp5hAoWYZCeMsdUR1gddTVjliLYcUglf8hHFqqM3KrVKFE1lFTkYqVDJmsZ5CvHWk9VHJfKr2yty04KRXJ+0ww6BWVhpyEONHJKEMCVdrazEaGwwhb/0Vz3PzqpNXX6HaH6KqmCV6qR3yripv6q5isxNJN5LX8SGjOF7Hjx8eQbEogJI5dB69gLHMNMxoI0H1UScFEBGEaqPaGNrCmay8/0u63qn5BlpT7QvDuhSuAQp8fqGnGrXw=
+           procedure_id : 1697102845155183087
+           type_code : 14
+           code : |1-
+            // ============================================================================
+            // @brief
+            // Gère l'ajout ou la mise à jour d'un élément dans une zone répétée.
+            //
+            // @author 
+            // Charly CanDo
+            // 
+            // @date 
+            // 2025-01-26
+            // 
+            // @version 
+            // 1.2
+            // 
+            // @details 
+            // Cette procédure ajoute un nouvel élément ou met à jour un élément existant dans une zone répétée (`ZR`).
+            // - Si l'indice (`nIndice`) est égal à **-1**, un nouvel élément est ajouté via `AjoutePI`, et son identifiant 
+            //   primaire (`ATT_IDPrimaire`) est configuré à l'aide de `MesParamètres[3]:AttributMappingCléUniqueValeur`.
+            // - Si l'indice est valide, l'élément correspondant est mis à jour via `ModifiePI`.
+            // La procédure retourne l'indice de l'élément mis à jour ou ajouté, ou **-1** en cas d'erreur.
+            //
+            // @return (entier)
+            // - **Indice de l'élément** : L'indice de l'élément ajouté ou mis à jour.
+            // - **-1** : Si une erreur survient.
+            //
+            // @exception Gestion des exceptions :
+            // - Toute erreur rencontrée lors de l'exécution est propagée via `ErreurPropage`.
+            //
+            // @preconditions 
+            // - La zone répétée (`ZR`) doit être correctement initialisée.
+            // - Les paramètres passés dans `MesParamètres[3 À]` doivent contenir les données nécessaires pour l'ajout ou la mise à jour.
+            //
+            // @postconditions 
+            // - Un nouvel élément est ajouté ou un élément existant est mis à jour dans la zone répétée.
+            // - En cas d'erreur, une exception est propagée, et la valeur **-1** est retournée.
+            //
+            // @example 
+            // // Exemple d'utilisation
+            // SI WLR_DemandeMiseAJour(-1, "12345", ...) <> -1 ALORS
+            //     Info("Ajout ou mise à jour effectué avec succès.")
+            // SINON
+            //     Erreur("Échec de l'ajout ou de la mise à jour.")
+            // FINSI
+            //
+            // @note 
+            // - Cette procédure repose sur `AjoutePI` et `ModifiePI` pour manipuler la zone répétée.
+            // - Les données utilisées pour configurer les éléments doivent être correctement fournies dans `MesParamètres[3 À]`.
+            //
+            // @license 
+            // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+            // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+            // ============================================================================
+            procédure WLR_DemandeMiseAJour(nIndice, sPI, *) : entier
+            // Si l'indice est -1, ajoute un nouvel élément dans la zone répétée.
+                SI nIndice = -1 ALORS
+            	// Ajoute un nouvel élément et récupère son indice.
+                    nIndice = ZR.AjoutePI(sPI, MesParamètres[3 À])  
+            	// Configure l'identifiant primaire de l'élément ajouté.
+                    ZoneRépétéeModifie(zr, MesParamètres[3]:AttributMappingCléUniqueValeur, nIndice)
+                SINON
+            	// Met à jour l'élément existant à l'indice spécifié.
+                    ZR.ModifiePI(nIndice, sPI, MesParamètres[3 À])
+                FIN    
+            
+            // Retourne l'indice de l'élément ajouté ou mis à jour.
+                RENVOYER nIndice
+            
+            // En cas d'erreur, propage les détails et retourne -1.
+            CAS ERREUR:
+                ErreurPropage
+                RENVOYER -1
+           type : 458752
+         -
+           name : SelectPlusDepuisIDPrimaire
+           procedure_id : 1710839190411022663
+           type_code : 14
+           code : |1-
+            // ============================================================================
+            // @brief 
+            // Sélectionne un élément dans une zone répétée (`ZR`) en fonction de son ID primaire.
+            //
+            // @author 
+            // Charly CanDo
+            // 
+            // @date 
+            // 2025-02-25
+            // 
+            // @version 
+            // 1.0
+            // 
+            // @details 
+            // Cette procédure permet de rechercher un élément dans une zone répétée (`ZR`) à partir d'un identifiant 
+            // primaire (`sIDPrimaire`).  
+            // - Si l'identifiant primaire est trouvé, l'élément correspondant est sélectionné via `ZR.SelectPlus(nIndice)`.
+            // - Si l'identifiant n'est pas trouvé, la procédure retourne **-1**.
+            // - En cas d'erreur, l'erreur est propagée.
+            //
+            // @return (entier)
+            // - **Indice de l'élément** : L'indice de l'élément sélectionné.
+            // - **-1** : Si l'ID primaire n'est pas trouvé.
+            //
+            // @error 
+            // - Toute erreur rencontrée lors de l'exécution est propagée via `ErreurPropage`.
+            //
+            // @preconditions 
+            // - La zone répétée (`ZR`) doit être correctement initialisée.
+            // - L'identifiant primaire fourni (`sIDPrimaire`) doit être valide.
+            //
+            // @postconditions 
+            // - L'élément correspondant à l'ID primaire est sélectionné dans la zone répétée.
+            // - En cas d'erreur, une erreur est propagée.
+            //
+            // @example 
+            // // Exemple d'utilisation
+            // nIndice est un entier = SelectPlusDepuisIDPrimaire("12345")
+            // SI nIndice <> -1 ALORS
+            //     Info("Sélection effectuée avec succès.")
+            // SINON
+            //     Erreur("L'élément avec cet ID primaire est introuvable.")
+            // FINSI
+            //
+            // @note 
+            // - Cette procédure repose sur `ChercheIndiceDepuisIDPrimaire()` pour obtenir l'indice de l'élément.
+            // - Il est recommandé de vérifier la validité de `sIDPrimaire` avant d'appeler cette procédure.
+            //
+            // @license 
+            // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+            // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+            // ============================================================================
+            procédure SelectPlusDepuisIDPrimaire(LOCAL sIDPrimaire est une chaine) : entier
+            //
+            	retour = -1
+            // Recherche de l'indice correspondant à l'ID primaire
+            	nI est un entier = ChercheIndiceDepuisIDPrimaire(sIDPrimaire)
+            //
+            	si nI = -1 alors retour
+            	
+            // Sélection dans la Zone répétée
+            	zr.SelectPlus(nI)
+            	
+            // Renvoie l'indice de l'élément sélectionné
+            	renvoyer nI
+            //
+            CAS ERREUR:
+                ErreurPropage
+           type : 458752
+        procedure_templates : []
+        property_templates : []
+    type : 42
+    code_elements :
+     type_code : 92
+     alias : C1
+     p_codes :
+      -
+        code : |1-
+         
+        type : 851968
+      -
+        code : |1-
+         //Exécute le traitement défini dans le modèle
+         ExécuteAncêtre
+        type : 851980
+      -
+        code : |1-
+         //Exécute le traitement défini dans le modèle
+         ExécuteAncêtre
+        type : 852019
+      -
+        code : |1-
+         //Exécute le traitement défini dans le modèle
+         ExécuteAncêtre
+        type : 852018
+      -
+        code : |1-
+         //Exécute le traitement défini dans le modèle
+         ExécuteAncêtre
+        type : 852298
+        role : N
+      -
+        code : |1-
+         //Exécute le traitement défini dans le modèle
+         ExécuteAncêtre
+        type : 851999
+        role : N
+      -
+        code : |1-
+         //Exécute le traitement défini dans le modèle
+         ExécuteAncêtre
+        type : 852202
+      -
+        type : 852227
+        enabled : false
+      -
+        type : 1310979
+        enabled : false
+      -
+        type : 852228
+        role : N
+        enabled : false
+     templates :
+      -
+        name : WLR_WB_MDLC_UI_ZR
+        identifier : 0x18f0d9d281e0aa71
+        code_elements :
+         internal_properties : CQAAAAkAAACy0Cf52zLNW4+Jg9x9wVfUup1cH79vK9f5GgFTCD/HbhMkMmVbLf2IxvNTcPFw5JeEzDudHCnp/Osyh49HTNU9RA/K+hV9kWTZqHvevec9cqGRfXWCYh1PMBk8XkOyVq+u
+         type_code : 92
+         alias : C1
+         p_codes :
+          -
+            code : |1-
+             /*
+             Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+             <§cs:10§>
+             Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+             you may not use this file except in compliance with the License.<§cs:10§>
+             You may obtain a copy of the License at<§cs:10§>
+             <§cs:10§>
+             http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+             <§cs:10§>
+             Unless required by applicable law or agreed to in writing, software<§cs:10§>
+             distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+             WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+             See the License for the specific language governing permissions and<§cs:10§>
+             limitations under the License.<§cs:10§>
+             */
+            type : 851968
+          -
+            code : |1-
+             
+            type : 851980
+          -
+            code : |1-
+             
+            type : 852019
+          -
+            code : |1-
+             
+            type : 852018
+          -
+            code : |1-
+             
+            type : 852298
+            role : N
+          -
+            code : |1-
+             
+            type : 851999
+            role : N
+          -
+            code : |1-
+             PROCÉDURE DemandeMiseAjour(pclObjet est un objet dynamique = null, xProcédure est une procédure = null): boolean
+             //
+             	RETOUR = Faux
+             //
+             	si pas xProcédure = null ALORS xProcédure()
+             //
+             	RENVOYER Vrai
+             //
+             CAS ERREUR:
+             	ToastAfficheErreur
+            type : 852202
+          -
+            type : 852227
+            enabled : false
+          -
+            type : 1310979
+            enabled : false
+          -
+            type : 852228
+            role : N
+            enabled : false
+ type : 1
+ languages :
+  - fr-FR
+ code_elements :
+  type_code : 91
+  p_codes :
+   -
+     type : 852298
+     role : N
+   -
+     type : 851999
+     role : N
+   -
+     type : 852000
+     role : N
+   -
+     internal_properties : CQAAAAkAAADG7EYx945mW2f5mAXBhJRpHpUN1nY1gFZwx72yjzprZY7ceJP4DEtk6zYJd85fkRuDIM6G2QZRRQOaewcmb2fDK6myzP0DRecDJY9oGAcOtIsA7uk3oA==
+     type : 852167
+   -
+     type : 852169
+     role : N
+   -
+     type : 852225
+     role : N
+   -
+     internal_properties : CQAAAAkAAADG7EYx945mW2f5mAXBhJRpHpUN1nY1gFZwx72yjzprZY7ceJP4DEtk6zYJd85fkRuDIM6G2QZRRQOaewcmb2fDK6myzP0DRecDJY9oGAcOtIsA7uk3oA==
+     type : 852227
+   -
+     type : 1310979
+     enabled : false
+   -
+     type : 852228
+     role : N
+  procedures :
+   -
+     name : WLR_Initialisation
+     internal_properties : CQAAAAkAAAAbHFngzpUhzJl7f7BKyAVhCl3qtisCPqsB1zccWXju6INAcJ2xIYkVtG+xYvQwmH2lGb8Z+250fYTA/j64rpKvFYcRH9VjCYhS0jt2zM23L+QOJrjAdM0Vq/mHcZwgRdVe+g==
+     procedure_id : 1697101346208822091
+     type_code : 14
+     code : |1-
+      procédure WLR_Initialisation(*)  : boolean
+      //
+      	RETOUR = Faux
+      //
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : WLR_DemandeMiseAJour
+     internal_properties : CQAAAAkAAAAbHFngzpUhzJl7f7BKyAVhCl3qtisCPqsB1zccWXju6INAcJ2xIYkVtG+xYvQwmH2lGb8Z+250fYTA/j64rpKvFYcRH9VjCYhS0jt2zM23L+QOJrjAdM0Vq/mHcZwgRdVe+g==
+     procedure_id : 1697101346208887627
+     type_code : 14
+     code : |1-
+      procédure WLR_DemandeMiseAJour(*) : boolean
+      //
+      	RETOUR = Faux
+      //
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage 
+     type : 458752
+   -
+     name : WLR_SourceVersPage
+     internal_properties : CQAAAAkAAAAbHFngzpUhzJl7f7BKyAVhCl3qtisCPqsB1zccWXju6INAcJ2xIYkVtG+xYvQwmH2lGb8Z+250fYTA/j64rpKvFYcRH9VjCYhS0jt2zM23L+QOJrjAdM0Vq/mHcZwgRdVe+g==
+     procedure_id : 1697101346208953163
+     type_code : 14
+     code : |1-
+      procédure WLR_SourceVersPage(*)  : boolean
+      //
+      	RETOUR = Faux
+      //
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : WLR_DemandeMiseAJour_Objet
+     procedure_id : 1697102703420507735
+     type_code : 14
+     code : |1-
+      // ============================================================================
+      // @brief
+      // Met à jour ou ajoute un objet dans une zone répétée en fonction de son ID primaire.
+      //
+      // @details
+      // Cette procédure gère la mise à jour ou l'ajout d'un objet dans une zone répétée (`ZR`) :
+      // - Recherche l'indice de l'objet correspondant dans la zone répétée en utilisant 
+      //   la méthode `ZR.ChercheIndiceDepuisIDPrimaire` et l'identifiant primaire récupéré 
+      //   via `MesParamètres[2]:AttributMappingCléUniqueValeur`.
+      // - Si l'indice est valide, la procédure effectue la mise à jour de l'objet dans la zone répétée.
+      // - Si l'indice est invalide (`-1`), un ajout est réalisé en utilisant la méthode 
+      //   `ZR.WLR_DemandeMiseAJour`.
+      // - En cas d'erreur, les détails sont propagés, et la valeur **-1** est retournée.
+      //
+      // @note
+      // - `MesParamètres` doit être correctement configuré avant l'appel à cette procédure.
+      // - L'identifiant primaire est obtenu depuis `MesParamètres[2]`.
+      //
+      // @date
+      // 2025-01-25
+      //
+      // @version
+      // 1.0
+      //
+      // @param
+      // - **\*** : Les paramètres sont fournis dynamiquement et incluent les données nécessaires 
+      //   pour la mise à jour ou l'ajout dans la zone répétée.
+      //
+      // @return
+      // - **Indice de l'objet** : L'indice de l'objet mis à jour ou ajouté dans la zone répétée.
+      // - **-1** : Si une erreur survient.
+      //
+      // @error Gestion des erreurs :
+      // - Toute erreur rencontrée lors de l'exécution est propagée via `ErreurPropage`.
+      //
+      // @example
+      // SI WLR_DemandeMiseAJour_Objet() <> -1 ALORS
+      //     Info("Mise à jour ou ajout réussi dans la zone répétée.")
+      // SINON
+      //     Erreur("Échec de la mise à jour ou de l'ajout dans la zone répétée.")
+      // FIN
+      //
+      // @license
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure WLR_DemandeMiseAJour_Objet(*) : entier
+      // Recherche l'indice de l'objet dans la zone répétée à partir de l'identifiant primaire.
+          nI est un entier = ZR.ChercheIndiceDepuisIDPrimaire(MesParamètres[2]:AttributMappingCléUniqueValeur)
+      
+      // Demande la mise à jour ou l'ajout de la page interne.
+          RENVOYER ZR.WLR_DemandeMiseAJour(nI, MesParamètres[1], MesParamètres[2 A])
+      
+      // En cas d'erreur, la procédure propage les détails et retourne -1.
+      CAS ERREUR:
+          ErreurPropage
+          RENVOYER -1
+     type : 458752
+   -
+     name : WLR_DemandeMiseAJour_Objets
+     internal_properties : CQAAAAkAAAAMEF4UOxJkf9m0MzuLl7MquIIR0gZAS1x8EQL7sfI5OAwLq0MU9YA7fvB6o4aB0Kh33SZ3n3MZ/AEF/RRaSE3hUoC1s3F7kW6wX83TF9NkjgZKj9hNBjEl6xgpEbE7JLFmFIlk5h85g3ttO1syqySFpKO3T2Led1MOOP6Sffhcvy2NYkSCQWT5SK7LrEq3wSWQrFtTfKwq+Sx98RKZQRJQkQ7VEWwbAJ103R5lySuZWFf0XILu8R+Oma4ybWDP7UzIqiPg6J6Nhu27mg40HVjIhDXhDiL6+7uT5hErPrbbTwTVNH4/HpcbsRNXae9zPzk8S/BNFRumCXm0PZ7+XZ4Xz3RArHS9KdvwOrymrEG7
+     procedure_id : 1697102707715541536
+     type_code : 14
+     code : |1-
+      // ============================================================================
+      // @brief
+      // Met à jour les objets affichés dans une zone répétée.
+      //
+      // @details
+      // Cette procédure gère la mise à jour des objets dans une zone répétée en suivant 
+      // plusieurs étapes :
+      // - Vérifie si une ligne est actuellement sélectionnée dans la zone répétée et 
+      //   sauvegarde l'ID primaire associé.
+      // - Supprime toutes les lignes existantes dans la zone répétée avant d'effectuer 
+      //   la mise à jour.
+      // - Parcourt la liste des objets (`gpclObjets.m_tab`) et met à jour chaque objet 
+      //   dans la zone répétée en appelant la procédure `WLR_DemandeMiseAJour_Objet`.
+      // - Réapplique la sélection précédente dans la zone répétée si l'ID primaire est valide.
+      //
+      // @note
+      // - La procédure initialise la valeur de retour avec `Faux`, indiquant un échec par défaut.
+      // - Si aucune ligne n'est sélectionnée, aucune ID primaire n'est sauvegardée.
+      // - L'objet `gpclObjets` doit être initialisé avant l'appel à cette procédure.
+      //
+      // @date
+      // 2025-01-25
+      //
+      // @version
+      // 1.1
+      //
+      // @return
+      // - **Vrai** : Si la mise à jour des objets a été effectuée avec succès.
+      // - **Faux** : Si une erreur s'est produite ou si la mise à jour a échoué.
+      //
+      // @error Gestion des erreurs :
+      // - Toute erreur rencontrée lors de l'exécution est propagée via `ErreurPropage`.
+      //
+      // @example
+      // SI WLR_DemandeMiseAJour_Objets() ALORS
+      //     Info("Les objets ont été mis à jour avec succès.")
+      // SINON
+      //     Erreur("Échec de la mise à jour des objets dans la zone répétée.")
+      // FIN
+      //
+      // @license
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      // #GPT 1.2
+      procédure WLR_DemandeMiseAJour_Objets() : booléen
+      // Initialise la valeur de retour avec `Faux` par défaut, indiquant que la mise à jour a échoué.
+      	RETOUR = Faux
+      // Déclare une variable `sIDPrimaire` de type chaîne, utilisée pour stocker l'IDPrimaire de la ligne sélectionné dans la zone répétée.
+      	sIDPrimaire est une chaîne
+      // Vérifie si une ligne est sélectionnée dans la zone répétée. Si une ligne est sélectionnée, on récupère l'IDPrimaire de la zone répétée.
+      	SI ZoneRépétéeSelect(zr) <> -1 ALORS
+      	// Récupère l'IDPrimaire de la zone répétée et le stocke dans la variable `sIDPrimaire`.
+      	    sIDPrimaire = ZoneRépétéeSelect_ATT_IDPrimaire(zr)
+      	FIN
+      // Supprime tous les objets présents dans la zone répétée avant de commencer la mise à jour.
+      	pour nI = zr..Occurrence _to_ 1 pas -1
+      	//
+      		si PAS ZoneRépétéeSelect_ATT_IDPrimaire(zr, nI) ~= "" ALORS
+      			ZoneRépétéeSupprime(ZR, nI)
+      		FIN
+      	FIN
+      //
+      //	si zr..Occurrence _and_ PAS ZoneRépétéeSelect_ATT_IDPrimaire(ZR, 1) ~= "" ALORS
+      //		ZoneRépétéeSupprime(ZR, 1)		
+      //	FIN
+      // Parcourt tous les objets dans la liste `gpclObjets.m_tab` pour les mettre à jour.
+      	POUR TOUT pclObjet DE gpclObjets.m_tab
+      	// Appelle la procédure `WLR_DemandeMiseAJour_Objet` pour mettre à jour chaque objet de la zone répétée
+      	    WLR_DemandeMiseAJour_Objet(pclObjet)
+      	FIN
+      // Vérifie si un IDPrimaire valide est stocké dans `sIDPrimaire`.
+      	SI sIDPrimaire <> "" ALORS
+      	// Cherche l'indice correspondant à l'IDPrimaire dans la zone répétée.
+      	    nI est un entier = ZR.ChercheIndiceDepuisIDPrimaire(sIDPrimaire)	
+      	// Si l'indice est valide (différent de -1), sélectionne la ligne dans la zone répétée.
+      	    SI nI <> -1 ALORS ZR.SelectPlus(nI)
+      	FIN
+      // Si toutes les mises à jour ont réussi, retourne `Vrai`.
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : WLR_RAZ
+     internal_properties : CQAAAAkAAAAbHFngzpUhzJl7f7BKyAVhCl3qtisCPqsB1zccWXju6INAcJ2xIYkVtG+xYvQwmH2lGb8Z+250fYTA/j64rpKvFYcRH9VjCYhS0jt2zM23L+QOJrjAdM0Vq/mHcZwgRdVe+g==
+     procedure_id : 1710845040774537184
+     type_code : 14
+     code : |1-
+      procédure WLR_RAZ(*)  : boolean
+      //
+      	RETOUR = Faux
+      //
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACsd7ReR09Hvezc3cvlI7qexKcuDEZ17Qc/8yXDEPBANhILm4h3vKm3BS9F7VVjiis5Oq9two/AaRX+Trg+or4eMI7I9R8hTzpwx29q
+  original_name : WLR_WB_MDLC_SansNom1
+resources :
+ string_res :
+  identifier : 0x178d5065c88a199e
+  internal_properties : CQAAAAkAAACCQsOSNeJiOXYdUH6s60DRNCj7+NPq8x6nI8a3/nqkUVG0HVnG17SvjANbXfk=
+webification :
+ internal_properties : CQAAAAkAAACYzxT95H3qP7nIys4LqA==
+custom_note :
+ internal_properties : CQAAAAkAAAC68/W0/adbG0nFCRhrE42B5HRnbDzVHaz86sSQyxlBk7I=

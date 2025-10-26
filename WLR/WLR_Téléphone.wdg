@@ -1,0 +1,250 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : WLR_Téléphone
+ major_version : 29
+ minor_version : 0
+ type : 7
+ description : ""
+ subtype : 0
+procedure_set :
+ identifier : 0x178c0e264d804d3d
+ internal_properties : CQAAAAkAAABGLu41kG7fjQV3iS4F72qmnKaNh5694reolNKIW0iw
+ code_elements :
+  type_code : 31
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may NOT Use This file except IN compliance WITH the License.<§cs:10§>
+      You may obtain À copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law OR agreed TO IN writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS of ANY KIND, either express OR implied.<§cs:10§>
+      See the License FOR the specific language governing permissions AND<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+     type : 720896
+   -
+     code : |1-
+      
+     type : 720898
+  procedures :
+   -
+     name : VérifieTéléphone_FR
+     procedure_id : 1696747275629512254
+     type_code : 15
+     code : |1-
+      // ============================================================================
+      // @brief
+      // Vérifie si une chaîne de caractères correspond à un numéro de téléphone français valide.
+      //
+      // @details
+      // Cette procédure valide les numéros de téléphone français à l'aide d'une expression 
+      // régulière mise à jour. Les cas suivants sont couverts :
+      // - **Numéros fixes et mobiles** :
+      //   - Format national : `01xxxxxxxx`, `06xxxxxxxx`.
+      //   - Format international : `+331xxxxxxxx`, `+336xxxxxxxx`.
+      //   - Format étendu : `+33 (0)X XX XXX XXX`.
+      // - **Numéros spéciaux gratuits** : `0800xxxxxx`, `0801xxxxxx`, etc.
+      // - **Numéros surtaxés** : `089xxxxxxxx`.
+      // - **Numéros courts spéciaux** : `118xxx`.
+      //
+      // ### Expression régulière utilisée
+      // ```regex
+      // ^(?:(?:\+33\s?\(0\)\s?|0)[1-9](?:\s?\d{2}){4}|(?:0(?:800|801|802|803|804|805|806|807|808|809|89\d|97\d|118\d{3})))$
+      // ```
+      // 
+      // ### Étapes de validation
+      // 1. Les espaces superflus (extérieurs) sont supprimés.
+      // 2. Si la chaîne est vide après suppression des espaces, la procédure retourne immédiatement `Vrai`.
+      // 3. La regex vérifie les formats valides pour les numéros fixes, mobiles, spéciaux et courts.
+      //
+      // ### Gestion des erreurs
+      // - Une erreur personnalisée est déclenchée si le numéro est invalide.
+      // - Les erreurs système sont propagées via `ErreurPropage`.
+      //
+      // @param
+      // - sTéléphone_FR (chaîne) : Numéro de téléphone à valider.
+      //
+      // @return
+      // - Booléen : 
+      //   - `Vrai` si le numéro est valide ou si la chaîne est vide après suppression des espaces.
+      //   - `Faux` si une erreur est capturée ou si le numéro est invalide.
+      //
+      // @error Gestion des erreurs :
+      // - Déclenche une exception pour les numéros invalides.
+      // - Propage toute autre erreur système.
+      //
+      // @example
+      // PROCÉDURE PUBLIQUE ExempleUtilisation()
+      //     // Exemple avec un numéro valide au format étendu
+      //     SI VérifieTéléphone_FR("+33 (0)4 67 032 032") ALORS
+      //         Trace("Numéro valide.")
+      //     SINON
+      //         Trace("Numéro invalide.")
+      //     FIN
+      //
+      //     // Exemple avec un numéro national
+      //     SI VérifieTéléphone_FR("0467032032") ALORS
+      //         Trace("Numéro valide.")
+      //     SINON
+      //         Trace("Numéro invalide.")
+      //     FIN
+      // FINPROC
+      //
+      // @license
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure VérifieTéléphone_FR(local sTéléphone_FR est une chaîne) : boolean
+      // Initialisation de la valeur de retour à Faux par défaut.
+      	RETOUR = Faux
+      	
+      // Suppression des espaces superflus à l'extérieur de la chaîne.
+      // Permet de nettoyer la saisie pour éviter des erreurs dues aux espaces inutiles.
+      	sTéléphone_FR = SansEspace(sTéléphone_FR, sscExtérieur + sscIntérieur)
+      	
+      // Si la chaîne est vide après suppression des espaces, retourne immédiatement Vrai.
+      // Considère qu'une chaîne vide ne nécessite pas de validation.
+      	SI sTéléphone_FR ~= "" ALORS 
+      		RENVOYER Vrai
+      	FIN
+      	
+      // Vérifie le format du numéro de téléphone avec une expression régulière.
+      // La regex couvre les cas suivants :
+      // - Numéros fixes et mobiles au format national (ex. : 01xxxxxxxx) et international (ex. : +331xxxxxxxx).
+      // - Numéros spéciaux gratuits (ex. : 0800xxxxxx).
+      // - Numéros surtaxés (ex. : 089xxxxxxxx).
+      // - Numéros courts spéciaux (ex. : 118xxx).
+      // - Format étendu avec indicatif international et option "(0)" (ex. : +33 (0)4 67 032 032).
+      	SI PAS RegexVérifie(sTéléphone_FR, "^(?:\+33\s?\(0\)?\s?[1-9](?:\s?\d{2}){4}|\+33[1-9]\d{8}|0[1-9](?:\s?\d{2}){4}|\d{4}|\d{3}\s?\d{3}|\d{6,})$") ALORS
+      	// Déclenche une erreur personnalisée si le numéro de téléphone est invalide.
+      		ErreurDéclenche(1, <§R180943e808b8a119¤fr-FR¤Une erreur est survenue lors de la vérification du numéro de téléphone français : "[%sTéléphone_FR%]"¤0§>)
+      	// Retourne Faux si le format est invalide.
+      		RETOUR
+      	FIN
+      	
+      // Si toutes les validations passent, retourne Vrai pour indiquer que le numéro est valide.
+      	RENVOYER Vrai
+      
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : FormateTéléphone_FR
+     procedure_id : 1696750471159390834
+     type_code : 15
+     code : |1-
+      // ============================================================================
+      // @brief
+      // Formate un numéro de téléphone français pour une présentation standardisée.
+      //
+      // @details
+      // Cette procédure reformate les numéros de téléphone français pour garantir 
+      // une meilleure lisibilité et conformité aux standards. Elle traite différents 
+      // formats en fonction du type de numéro fourni :
+      // - Numéros internationaux avec indicatif `+33` ou `+33 (0)` : espaces ajoutés 
+      //   entre les groupes de chiffres pour uniformiser le format.
+      // - Numéros internationaux simples `+33X` : transformation en format avec 
+      //   groupes de deux chiffres après l'indicatif.
+      // - Numéros nationaux `0XXXXXXXXX` : ajout d'espaces entre chaque paire de chiffres.
+      // - Numéros courts ou spéciaux (ex. : `118XXX`) : conservés tels quels.
+      //
+      // En cas de chaîne vide ou invalide, la procédure ne modifie pas l'entrée et 
+      // retourne immédiatement.
+      //
+      // @note
+      // Cette procédure ne corrige pas les numéros invalides, mais elle détecte les 
+      // formats pris en charge et effectue un formatage en conséquence.
+      //
+      // @error
+      // Gestion des erreurs :
+      // - Toute erreur rencontrée durant le traitement est propagée via `ErreurPropage`.
+      //
+      // @param
+      // - sTéléphone_FR (chaîne) : Numéro de téléphone à formater.
+      //
+      // @return
+      // - `Vrai` : Si le formatage a été réalisé ou si le numéro est déjà au bon format.
+      // - `Faux` : Si la chaîne est vide ou si une erreur survient.
+      //
+      // @example
+      //     // Exemple avec un numéro international avec (0)
+      //     	Trace(FormateTéléphone_FR("+33 (0)4 67 032 032"))  
+      //     	// Résultat : "+33 4 67 03 20 32"
+      //
+      //     // Exemple avec un numéro international sans espaces
+      //    	 Trace(FormateTéléphone_FR("+33612345678"))  
+      //    	 // Résultat : "+33 6 12 34 56 78"
+      //
+      //     // Exemple avec un numéro national
+      //    	 Trace(FormateTéléphone_FR("0612345678"))  
+      //    	 // Résultat : "+33 6 12 34 56 78"
+      //
+      //     // Exemple avec un numéro court
+      //    	 Trace(FormateTéléphone_FR("118123"))  
+      //    	 // Résultat : "118123"
+      //
+      // @license
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure FormateTéléphone_FR(sTéléphone_FR est une chaîne) : chaine
+      //
+      	retour = ""
+          
+      // Si la chaîne est vide après suppression des espaces, retourne immédiatement Vrai.
+      // Considère qu'une chaîne vide ne nécessite pas de validation.
+      	SI sTéléphone_FR ~= "" ALORS retour
+      	
+      // Formatage pour les numéros internationaux avec indicatif (+33 ou +33 (0)).
+          SI RegexVérifie(sTéléphone_FR, "^\+33\s?\(0\)") ALORS
+      	// Exemple : +33 (0)4 67 032 032 -> +33 (0) 4 67 03 20 32 
+      		RENVOYER RegexRemplace(Remplace(sTéléphone_FR, "(0)", "0"), "(\+33)\s?0?(\d{1})\s?(\d{2})\s?(\d{2})\s?(\d{2})\s?(\d{2})", "$1 $2 $3 $4 $5 $6")
+          FIN
+      
+      // Formatage pour les numéros internationaux avec espaces flexibles (+33X XX XX XX XX).
+      	SI RegexVérifie(sTéléphone_FR, "^\+33\s?[1-9](\s?\d{2}){4}$") ALORS
+      	// Exemple : +33102030504 -> +33 1 02 03 05 04		
+      		RENVOYER RegexRemplace(sTéléphone_FR, "(\+33)\s?([1-9])\s?(\d{2})\s?(\d{2})\s?(\d{2})\s?(\d{2})", "$1 $2 $3 $4 $5 $6")
+      	FIN    
+      
+      // Formatage pour les numéros internationaux simples (+33X).
+          SI sTéléphone_FR[1 A 3] = "+33" ALORS
+      	// Exemple : +33612345678 -> +33 6 12 34 56 78
+      		RENVOYER RegexRemplace(sTéléphone_FR, "(\+33)(\d{1})(\d{2})(\d{2})(\d{2})(\d{2})", "$1 $2 $3 $4 $5 $6")        
+          FIN
+          
+      // Formatage pour les numéros nationaux (0XXXXXXXXX).
+          SI RegexVérifie(sTéléphone_FR, "^0[1-9]\d{8}$") ALORS
+      	// Exemple : 0612345678 -> +33 6 12 34 56 78
+      		RENVOYER "+33 " + RegexRemplace(sTéléphone_FR, "(0\d{1})(\d{2})(\d{2})(\d{2})(\d{2})", "$1 $2 $3 $4 $5")[[2 A]]
+          FIN
+      
+      // Formatage pour les numéros courts ou spéciaux (ex. : 118xxx).
+          SI RegexVérifie(sTéléphone_FR, "^118\d{3}$") ALORS
+      	// Pas de modification sur les numéros courts : 118123 reste inchangé.
+      		renvoyer sTéléphone_FR
+          FIN
+      
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : WLR_COL_SansNom1
+resources :
+ string_res :
+  identifier : 0x178c0e234d7e428e
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

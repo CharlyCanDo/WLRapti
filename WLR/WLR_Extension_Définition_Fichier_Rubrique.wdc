@@ -1,0 +1,182 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : WLR_Extension_Définition_Fichier_Rubrique
+ major_version : 29
+ minor_version : 0
+ type : 4
+ description : ""
+ subtype : 0
+class :
+ identifier : 0x1782f63d05efc499
+ internal_properties : CQAAAAkAAAB2/vstTMCJbS/hlxjFxirSqKvCUuv8YxgpWyl7S3iA
+ code_elements :
+  type_code : 10
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may not use this file except in compliance with the License.<§cs:10§>
+      You may obtain a copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law or agreed to in writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+      See the License for the specific language governing permissions and<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+      
+      WLR_Extension_Définition_Fichier_Rubrique est une Classe
+      	hérite de WLR_o
+      PUBLIC
+      // Nom de la rubrique, tel que défini dans l'analyse HFSQL.
+          m_Nom               est une chaîne
+      // Libellé de la rubrique, utilisé pour afficher un intitulé lisible.
+          m_Libellé           est une chaîne
+      // Type de tri associé à la rubrique. Indique le sens de tri.
+          m_TypeTri           est un entier
+      // Indique si la rubrique est une clé primaire.
+          m_CléPrimaire		est un boolean
+      // Type HFSQL de la rubrique, basé sur la définition de l'analyse.
+          m_Type_HFSQL		est un entier
+      // Indique si la rubrique est compatible avec un tri dans un tableau.
+          m_TableauTrie		est un boolean
+      FIN
+     type : 131072
+   -
+     code : |1-
+      
+     type : 131074
+  procedures :
+   -
+     name : Constructeur
+     procedure_id : 1694187151797961881
+     type_code : 27
+     code : |1-
+      procédure Constructeur()
+     type : 589824
+   -
+     name : Destructeur
+     procedure_id : 1694187151798027417
+     type_code : 28
+     code : |1-
+      procédure Destructeur()
+     type : 655360
+  properties :
+   -
+     name : m_CléPrimaire
+     identifier : 0x1782f63d05f0c499
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_CléPrimaire() : booléen
+         	renvoyer :m_CléPrimaire
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_Type_HFSQL
+     identifier : 0x1782f63d05f1c499
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_Type_HFSQL() : entier
+         	renvoyer :m_Type_HFSQL
+        type : 1966080
+      -
+        code : |1-
+         // ============================================================================
+         // @brief Définit les propriétés liées au type HFSQL d'une rubrique.
+         //
+         // @author 
+         // Charly CanDo
+         //
+         // @date 
+         // 2024-12-30
+         //
+         // @version 
+         // 1.0
+         //
+         // @details 
+         // Cette procédure associe un type HFSQL spécifié à une rubrique en définissant 
+         // plusieurs propriétés importantes : 
+         // - `mp_Type_HFSQL` : Le type HFSQL associé.
+         // - `mp_CléPrimaire` : Indique si le type correspond à une clé primaire.
+         // - `mp_TableauTrie` : Indique si le type est compatible avec des tableaux triés.
+         // La vérification des compatibilités est réalisée à partir d'une liste prédéfinie des types HFSQL.
+         //
+         // @param _Type_HFSQL (entier) 
+         // Représente le type HFSQL à associer à la rubrique. Les valeurs acceptées incluent 
+         // les types HFSQL standards tels que hRubIDAuto, hRubTexte, hRubDate8, etc.
+         //
+         // @return (aucun) 
+         // Aucun retour explicite, mais les propriétés de la rubrique sont mises à jour.
+         //
+         // @note 
+         // - Les types compatibles avec les clés primaires incluent : hRubIDAuto, hRubIDAuto4, 
+         //   hRubUUID128Auto, hRubUUID256Auto.
+         // - Les types compatibles avec les tableaux triés incluent des types booléens, numériques, 
+         //   textuels, ainsi que des types spécifiques tels que hRubDate6, hRubDate8, et hRubDateHeure.
+         // - La validation des types est essentielle pour garantir une compatibilité optimale 
+         //   avec les fonctionnalités attendues.
+         //
+         // @preconditions 
+         // - `_Type_HFSQL` doit être un type HFSQL valide selon la configuration de l'analyse.
+         //
+         // @postconditions 
+         // - Les propriétés `mp_Type_HFSQL`, `mp_CléPrimaire` et `mp_TableauTrie` sont correctement définies.
+         //
+         // @example 
+         //	// Exemple d'utilisation
+         //	m_Type_HFSQL(hRubUUID128Auto)
+         //
+         // @license 
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         procédure publique m_Type_HFSQL(_Type_HFSQL est entier)
+         // Associe la valeur spécifiée (_Type_HFSQL) à la propriété mp_Type_HFSQL.
+             :m_Type_HFSQL = _Type_HFSQL
+         // Détermine si _Type_HFSQL correspond à un type de clé primaire.
+         // Les types pris en charge pour les clés primaires incluent :
+         // - Identifiant automatique de type entier (hRubIDAuto, hRubIDAuto4)
+         // - Identifiant automatique de type UUID 	(hRubUUID128Auto, hRubUUID256Auto)
+             :m_CléPrimaire = _Type_HFSQL DANS (hRubIDAuto, hRubIDAuto4, hRubUUID128Auto, hRubUUID256Auto)    
+         // Vérifie si _Type_HFSQL correspond à un type simple, compatible avec les tableaux triés.
+         // Les types pris en charge incluent :
+         // - Types booléens, caractères, dates, heures
+         // - Types numériques : entiers, entiers non signés, monétaires, réels
+         // - Types textuels : texte, texte Unicode
+         // Cette vérification est nécessaire car TableauTrie ne fonctionne qu'avec ces types simples.
+             :m_TableauTrie = _Type_HFSQL DANS (hRubBooléen, hRubCaractère, hRubDate6, hRubDate8, 
+                                                 hRubDateHeure, hRubDurée, hRubEntier1, hRubEntier2, 
+                                                 hRubEntier4, hRubEntier8, hRubEntierNonSigné1, 
+                                                 hRubEntierNonSigné2, hRubEntierNonSigné4, hRubEntierNonSigné8, 
+                                                 hRubHeure, hRubIDAuto, hRubIDAuto4, hRubMonétaire, 
+                                                 hRubRéel4, hRubRéel8, hRubTexte, hRubTexteUnicode)
+         //                                        
+         CAS ERREUR:
+             ErreurPropage
+        type : 2031616
+     template_refs : []
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : Classe1
+resources :
+ string_res :
+  identifier : 0x17740eb034444353
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

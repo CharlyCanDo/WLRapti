@@ -1,0 +1,1920 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : WLR_WB_MDLC_Produit_EnModeTest_Dataset
+ major_version : 29
+ minor_version : 0
+ type : 65543
+ description : ""
+ subtype : 0
+page :
+ name : WLR_WB_MDLC_Produit_EnModeTest_Dataset
+ identifier : 0x278d56f7107ec093
+ internal_properties : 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
+ properties : {}
+ controls :
+  -
+    name : WLR_WB_MDLC_Produit_EnModeTest_Dataset
+    identifier : 0x278d56f7107fc093
+    internal_properties : CQAAAAkAAACWaKSEdK21WtpBwGBurnOksobZipUY+svmsINI1dWWcUqhlIA/mCTHaS9VCIcGjSSGDNSainF6NfQR2CWlDWqaG3f9Vx4o8wpdIbSRz/iv3j6cY9wRFzWRUxlj2mfrm9xD9QB55XoMT3ihTGXUret5/CRLuk9UcUcjT+xVu4NQN4J6mN7R2U0RX6kXzH1pxt4yXVroYmrIDnawFSv0n024Hrd19t9nTp6IDZAGnf3UKKJ/7XS/PfpDt6xJL44nYMHRuogms9gdRmAv3ILCKFBHjMv7iDYXDxUbEfUQgHhaZM2AV2UGQyTo5i29p/JGDtDV3DN9WGz5qZMDrrYFJRbo9vdtUv+ANcsL20l8UDkeJTgdrGE3sofNrN3hdIv+J4vDU9h/T0X/tGfnb/xzCiJwhjonyjboCb1rZledxHhhRaVp6BJBQPtxEcdyxTuFs+PyPyMVNgwTbz0yEbjfJUHEmkpuSl9JAwQKVzCAU8A+Q02QcRTYJ4c5dLk++l1RrR0rhouhQm2qniW4qFcZ1MDtx++37IzwhQg+FvDDIPv+AHsxXoAKlAGh9o45l8EpzlNSltbCu6AibRqaA1mGSHgycygRH7dEi538nKCBPsHicqxqMsq7FH1FkGAID9Dg78KDpc0bqJ9qRAgRhxDsc2UaLIxr4rVFqraA1ylW0Ixsi13RrOsKAXZnLlerxveC3vm+zWit7hTKmxQuvtYXphkJx0yBy7sSZl1fM3j5qskChZU5qiYuCrzCmaZ7PN28LM82sK+G80ouO0BtT/Ah+s7at6sc9VMTmq9da9uZpBRSzhJHlpFXOOhaoeqH/92RskxD9RcDr7E6z0Ls13lWXxY86uazxvbYuvS7Uw3Db1Gi6BxgYoonPl0zOTkiuDwSG8i8OLBtqnG2gF0RLyaZQO2fJ4X6wv/anaHO6U9rxHdVw8JVeYlL9cizHkWAHnRAniiryYN8N/ljNP3VX7AxSSSqAouk0JJ69K2xQ5TZ2yJZAXp1A8ycyDs/MIxxdlyk0/OgTIbNtxUQLjTc
+    properties :
+     width : 240
+     height : 48
+    controls :
+     -
+       name : CELL_Dataset
+       identifier : 0x278d56f71080c093
+       internal_properties : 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
+       properties :
+        width : 240
+        height : 48
+       controls :
+        -
+          name : IMG_Dataset
+          identifier : 0x278d56f71081c093
+          internal_properties : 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
+          properties :
+           x : 6
+           y : 8
+           width : 32
+           height : 32
+          type : 22
+          code_elements :
+           internal_properties : CQAAAAkAAADRxZc04ppVOUGutpVj/T2mxAbQtkw1Pm0X8+sqwLF61ieOamfAc7mm5b62Qe/actfrsWhQLQsDzCWHy1rUBIvC61K9L1Bu6E+EqXqUaTAt6TojI4ApgRbeKpyY/VM3eBDBx2NHWbXMYSDR71HbobNOZ2miD2wQjfXVXEcgug4xwp3Gjgd/3xvXrQNJN2Sbr0atlvSSheYyQZVQs2fTasZV
+           type_code : 57
+           alias : C2
+           p_codes :
+            -
+              type : 851999
+              role : N
+            -
+              type : 851998
+              role : N
+            -
+              type : 851984
+              enabled : false
+            -
+              type : 1310736
+              enabled : false
+            -
+              type : 852149
+              role : N
+              enabled : false
+        -
+          name : BTN_Dataset
+          identifier : 0x278d56f71082c093
+          internal_properties : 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
+          properties :
+           x : 58
+           y : 6
+           width : 176
+           height : 36
+          type : 4
+          code_elements :
+           internal_properties : CQAAAAkAAAACFNIER68Vzj+iSFUpdyLs7Po9W5mxUFelpIKO7KsX/hSAnQEfPXKqoq8PdQJ00mD3aeN3gQZATHlep+Cegp9Prg9sUvxefrbKkKmulisKizvsNTFf8UEEkZ6rH3oWZpvuOdX5fTJLYz6OwM3AJHDIFr7D5lj5DY5UfzcxH6mxGe+E7AAj/SEcoEnUww==
+           type_code : 4
+           alias : C3
+           p_codes :
+            -
+              code : |1-
+               
+              type : 851980
+            -
+              code : |1-
+               
+              type : 851998
+              role : N
+            -
+              internal_properties : CQAAAAkAAADIGvCMyGJ0spZvlBOfg4zg+P/RO3A+pRLq+7W6HgV6WhVqy8BXh0QyjeIx5r8OE/adZcSG3HHhpsWQD8ZfXEduJwJcsNagoXAlm6s7faIm/W4Yj1ju
+              code : |1-
+               //
+               	POPUP_Dataset.CMOD_Dateset.WLR_Initialisation()
+               	POPUP_Dataset.CMOD_Dateset.WLR_DemandeMiseAJour()
+               //
+               	POPUP_Dataset.CMOD_Dateset.WLR_PopupAffiche(POPUP_Dataset)
+               //
+               CAS ERREUR:
+                   ToastAfficheerreur
+              type : 851984
+            -
+              type : 1310736
+              enabled : false
+            -
+              code : |1-
+               
+              type : 852149
+              role : N
+       type : 39
+       code_elements :
+        internal_properties : CQAAAAkAAABTRwM1CPjGn44BK7ZksuMtrb3iHFryEQhsg3pM4NfNtFr+881Nv/5SWEG3pyoskG5Z6xHLD7QACM9opw5mql3dEOEituJMCTP1u/QVX0IPxgQByFgkNFAFkKW6Ete510r/GtT8TiEuZCUVm/zxY00rq/+cnZe6zM+VMHjw3ur23NDlTa9yrtBNkXqFEg==
+        type_code : 60
+        alias : C4
+        p_codes :
+         -
+           code : |1-
+            moimeme..Visible = enmodetest
+           type : 851980
+         -
+           code : |1-
+            
+           type : 851998
+           role : N
+         -
+           code : |1-
+            
+           type : 852005
+           role : N
+         -
+           type : 852227
+           enabled : false
+         -
+           type : 1310979
+           enabled : false
+         -
+           type : 852228
+           role : N
+           enabled : false
+     -
+       name : POPUP_Dataset
+       identifier : 0x278d56f71083c093
+       internal_properties : CQAAAAkAAAC9iyKjiucqJE1FSPzObHKCRfcqXqKhkZePsubcojdKxcYCyVYq87n2L3COdzdfKTDrrFVWvYSQgdFvRh40vB7bYCcbB1N+IfbrSY1gJ/a2syLCsHb2GhdfA4fZCDYbasvCckpCKYrp1/H/1iFCN4zN+V+fIzTyKhLxr8zGsMDSiaQs+J+BraLWOnOnqoJNgwahUn0H1fowKPF/gUoGFoTFldCoNqNjpXJokkNUX845yHADLxYuJmkNviZ+vSRqDXa1KvUO7kHtdpBnU9DVDDfMSSQNREbml2PdYvUXAsVJ3KIRRk+xQrBsM3Dn2elED3/8N/J2ADOvLYuJbKzKWythEoffrBVQTX/68D2gsx3fBmVmN6LKOXsEY/SlUTDkQ1+Ai6IqBYhKTuOHS8GhWdxXsnmkhVFGsFhtoK4H8pJPPwzCtEk0kgLe2UinSKZTEub9gzRMsGzuuF8esLRl2dC1OwIhNFVC3sxfsC4AwR3d+u5+t88OsddQlNvIkQEGiRSZw6alQPwSPOXfdJPDwZyDGx+Gk0qAgbdS/YzM2CZ3YneutTkoNylZGIa9z+gpF1n7rFR87qe5GX3/o7Fl9JjwSkztSgKMYsulLw7DyDExrMr7dARLPlF+MQCz+SDUM+DXki8Hgx7Wz75cnOP7lHuZgQJDA+NBt/MtNLndlftUFIzRgtj2ByEfXSCkRUXf3JYfXu0mti0yQVwUSfBQKIEg4lTPZ+IfYyz9mwfLgdDwBRCtKsY6nTgYPE47EICzQFVW9CM00w9ht1MKpCF9NH38dyTxW5kOOTLVooAb3KKSoOuM2hfaW4d4L8v4/Al8HSxCp+MiqLdSEPv7bBuY3vsN9ZSMQw1I73iyGmNWDLhG4idKG2iY8GP+NS5Fx/Z0IMkYiIOzTvV+zwqxiDyQzLsL4SHQ+X0ljAJ3398kRB2hCB2TRm4sW4NeX13K9GxFmuOj21GaURyBovwbLOkUtnfHhl8er6OtLGIZW3s3xB8u7YPj6SUhtnKmyj3QkCZzQ3fJgpBD30pyWo/AiV1n8BxbA8uf0VYeoowd+vTF+esTAa3EplACNiHNtAqGNSdmFTkKA1u8QMnWuQhCbboGMQ2/tPIcekZtQ+E1YkFWS6M9JWw/rhtN8/IWQYpvHCNXkBJLFWpahYBdoX5lsJPN7fhnzOCsu6o0yYkWtz/3DeHYxrDCMpVE/twpAuN64Qv0iQTs4ZpUdBa83xloe4oXJi58mPv6sSjymR++4j2vcsWwEaO71XDDF+Y9l0Nn8Wcnpm4xlF8j76t+EshIMFurJcOHHIEeOgjh27a0359cT3tjp0VN6CZNfQaq20sQH/dW+V4gQSPFSc+B2uJ7rKFZ4CCA2B34jCCa2Mp/7n7pI8dDGDtRy7eK9r+JV6dbI0InY6ULSh7yBkI3bYIm+Aog47Y2/gYCAJzjw5n5+t7BseveaZmZRLNNX2P72A4o0R9B3gys230DIKB8VvQ7bjJcpSv+KNvnyQJBl/p24lSFFnibXjDHg0/SrmpOioa8RJ5zpYi0vXfFDbmyxpl+mHi5nmfJMiWT9pmbRV49iRkp6tQT3Zcte5IqjyvhsTf/E/uF/yczYNp6q2Qda4tv5Zw97wdLXEHLKuWh+KpMSujtbOx5uq2sTnb4GWeBK9iU8He84hwQZlaWsxyHYVJPixmDhtVE85l5G4aOV4mgtVX+HhR5cDzfLTyvG+/pWaMRh4yR2x78I9RuUb/1oefaGgmXd+MWqKNCxYlJzkk5U5nOXrPWaJCk
+       properties :
+        width : 640
+        height : 328
+       controls :
+        -
+          name : CMOD_Dateset
+          identifier : 0x278d56f71084c093
+          internal_properties : CQAAAAkAAABoEISbZyBFfxQJJYFsZC91xSmy0OaMzW/xy0cCLBx4KfycCP5axmHrMLf9WQCCbqnors0WQ3EVwf64ogOy4bQEwixHhVIXk1QKX/1tq1mIFEkXqE2gBZAI/abi5M6WI/Hfqe093+AnTdyBATo/hKJvdfJOWk3bmboiXveI8sAyQm7Vmshp/tp9CMQqrZETGcJ8ixeh6w9xLMR9Dk+h3YjaRRM1xPzHkwbcnhDnspIfvQDZ0bVWm7Hz+f2eIvTznBNgO0UnTEz5j7noLTiZOp4BTlKqH5E2OJ9Gs6Vq6EMQuWC6hdQomSv9tPY5UUSizYGlIVZITuvUpx3HMC+k5z9qpiWexRGr8QPTXhWGnwup3LI0Di1GML087wqzsOTItuRt5gx+prOfWoLrA1llDHSrMYywsLenxhIuw9G1zKP2cpQUyTBALCfHm9qoE0+MmpH81hS+WpYKnqLHR0ReOKV53p7vL28lz8Wyiz+FKbg5Jr0BhQILL1yibWr6aPzCFFUQeFtR8OOexl7Vg3DzOHwJtXBe4PFNHrPKe4/WaCnKoTpC39U8Sxo5n64+yzAuS9rb39H2bVvq/Rc1ROYv7BDudm5BtJZTO6BuXhjeoLjYCJDl5fCqhgVp692EmpOyywBii5RC67OskvQ+toDtniY/fDbKfw8y5/eWYxik3SBk27a7QC2tCkM4Gh4IaCvgvCAP1B4VSLBRkVuFIPY1BKMBq80OGftFKGMKtAFLtMw6CLqMWBGuTuxDqgkHOXl3YsD/LI9z8TEhWZal0Fn/1k1WbC5BLSFBGwA1ujjSb5dDKUYdfDmvOxLlixKbkt3nSZ9M7tprZ5odFv8o690WwBR3xg8+AejXyV+B6gzB71wQH4sPaTsSliuqiveRDluDxhuVBylIaG3VDrddffhLOAPkvlkWk+bvb1nI0XFNMS0+6IDxomRcuMdcCPfagp2/7BE+f2WeW3C6dt1Mapd+sfYmHoCa9zcgl6Cq+3Wqbas2nTvkEBUbf10R9m26e4uQWurg3rKwC8JVx2mLLFRux83DeAsDkPoe/DlZRvAmgUbMg98Yo7d/Z2uA5+DqTgHnRHnDSJMG5ehPcu474cQoBP+rhDWe2aFn5o/cQwB6oWs5xThiay18/H++y1pb4EidB1AzofAzmk4VUQ9OnZmbq5peZVgmeuKSXm7EER6J61/fjwXz2C+bDi5/VxQcG6Q9+p5Ci7snpbdNQamoDuP9Rfc+u29ww/h+N5bq8BY2T338Ntd0rOMJc6ll7SgVkuoRqBensDzv1Aurp8h0rW6pn0QNid1rRrnI1E69P2+BsPzB1f4qguey/RebBHpj/m1S4pYreJEdBpxT4H8l0zSjz5Crz8XB0iCuiRHgyDP98W7hF/l2tsIojdLFikx+3HOTrSPzE3sR5F5mSC8k+N/DCR3/Lzk72n0AQCKIsSYR2gjVPhRBTY4muZwUWGzV/2bZdOUNmbkp3FQQAp0DCkk34kyD0lNjmOzxZ5SBdbU21vcWBsARBY1dvNE2u7fKcWAxMgdT40Mq5f66lokvGBt//8kQVcTa8u4o8EfGB16fls/OhrK3LurM4X+eMxcwAMU7kTYobq6vgqhaoT+tmTbaESqjdolc9xrdkdV87ptlHqY53LbhHGvOGBfxJw5oLYLRPhG+gCHlZUpOoqb3mcd3PLtzpoO9WPxxb6N4TL4fEqAflNgHyw==
+          properties :
+           x : 3
+           y : 1
+           width : 632
+           height : 324
+          controls :
+           -
+             name : CELL_Titre
+             identifier : 0x278d56f71085c093
+             internal_properties : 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
+             properties :
+              x : 6
+              y : 6
+              width : 620
+              height : 48
+             controls :
+              -
+                name : LIB_Titre
+                identifier : 0x278d56f71086c093
+                internal_properties : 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
+                properties :
+                 x : 44
+                 y : 10
+                 width : 530
+                 height : 26
+                type : 3
+                code_elements :
+                 internal_properties : CQAAAAkAAAA7H84lWq4o4j+NAl67rd++sq2SREnWpCxW6zyJYLOPf4bvTep9xexBurmVvG/9CstChqB1SmNcwUXP8/q6n+6xaR+2LgD0m8y3jI+CbdG4eCAbz6OCkQgJz/qLRD/O45plFzq93QiQDW2rlEF6JtONY/ougmWrn7L3oAHnzhEtQHCyBtCPM7oX6y85
+                 type_code : 2
+                 alias : C18
+                 p_codes :
+                  -
+                    code : |1-
+                     //Exécute le traitement défini dans le modèle
+                     ExécuteAncêtre
+                    type : 851980
+                 templates :
+                  -
+                    name : LIB_Titre
+                    identifier : 0x18f0d9e29242ea68
+                    code_elements :
+                     internal_properties : CQAAAAkAAABHSnsQJUDOD8y4AIO+j8+z/5Qyg0Cnj4rqdoNLo/mdPJ0VCnu201PkOflLjyO7vNp6cEuzEw7CaYr1C6nkzmnNLPrZQwiJVkSPcp53rb9KTflus0h8lVSX4cLOM2OwgRlc/Hr8GZA4aam15zSAWEjXVIGMtEA=
+                     type_code : 2
+                     alias : C2
+                     p_codes :
+                      -
+                        code : |1-
+                         // Vérifie si le champ `MonChamp` n'est pas égal à "Titre".
+                         // Si la condition est vraie (c'est-à-dire que `MonChamp` n'est pas "Titre"), 
+                         // une assertion est lancée avec un message d'erreur personnalisé indiquant que l'utilisateur doit renseigner un titre pour la popup.
+                         SI MonChamp ~= "Titre" ALORS dbgAssertion(Faux, "Vous devez renseigner ce titre de popup." + RC + MonChamp..NomComplet)
+                        type : 851980
+              -
+                name : BTN_PopupFerme
+                identifier : 0x278d56f71087c093
+                internal_properties : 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
+                properties :
+                 x : 580
+                 y : 7
+                 width : 32
+                 height : 32
+                type : 4
+                code_elements :
+                 internal_properties : CQAAAAkAAAACFNIER68Vzj+iSFUpdyLs7Po9W5mxUFelpIKO7KsX/hSAnQEfPXKqoq8PdQJ00mD3aeN3gQZATHlep+Cegp9Prg9sUvxefrbKkKmulisKizvsNTFf8UEEkZ6rH3oWZpvuOdX5fTJLYz6OwM3AJHDIFr7D5lj5DY5UfzcxH6mxGe+E7AAj/SEcoEnUww==
+                 type_code : 4
+                 alias : C19
+                 p_codes :
+                  -
+                    code : |1-
+                     
+                    type : 851980
+                  -
+                    code : |1-
+                     
+                    type : 851998
+                    role : N
+                  -
+                    internal_properties : CQAAAAkAAADIGvCMyGJ0spZvlBOfg4zg+P/RO3A+pRLq+7W6HgV6WhVqy8BXh0QyjeIx5r8OE/adZcSG3HHhpsWQD8ZfXEduJwJcsNagoXAlm6s7faIm/W4Yj1ju
+                    code : |1-
+                     //
+                     	WLR_PopupFerme
+                     //
+                     cas erreur:
+                     	toastafficheerreur
+                    type : 851984
+                  -
+                    type : 1310736
+                    enabled : false
+                  -
+                    code : |1-
+                     
+                    type : 852149
+                    role : N
+              -
+                name : BTN_Question
+                identifier : 0x278d56f71088c093
+                internal_properties : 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
+                properties :
+                 x : 6
+                 y : 6
+                 width : 32
+                 height : 32
+                type : 4
+                code_elements :
+                 internal_properties : CQAAAAkAAAACFNIER68Vzj+iSFUpdyLs7Po9W5mxUFelpIKO7KsX/hSAnQEfPXKqoq8PdQJ00mD3aeN3gQZATHlep+Cegp9Prg9sUvxefrbKkKmulisKizvsNTFf8UEEkZ6rH3oWZpvuOdX5fTJLYz6OwM3AJHDIFr7D5lj5DY5UfzcxH6mxGe+E7AAj/SEcoEnUww==
+                 type_code : 4
+                 alias : C20
+                 p_codes :
+                  -
+                    code : |1-
+                     
+                    type : 851980
+                  -
+                    code : |1-
+                     AJAXExécute(ajaxActualiseChamps + ajaxEnvoieValeurChamps, Clic)
+                    type : 851998
+                    role : N
+                  -
+                    internal_properties : CQAAAAkAAADIGvCMyGJ0spZvlBOfg4zg+P/RO3A+pRLq+7W6HgV6WhVqy8BXh0QyjeIx5r8OE/adZcSG3HHhpsWQD8ZfXEduJwJcsNagoXAlm6s7faIm/W4Yj1ju
+                    code : |1-
+                     
+                    type : 851984
+                  -
+                    type : 1310736
+                    enabled : false
+                  -
+                    code : |1-
+                     
+                    type : 852149
+                    role : N
+                 procedures :
+                  -
+                    name : Clic
+                    internal_properties : CQAAAAkAAABhlpXn/9N1GL4BziplSJYI+E1rMRgy8cmfFXAl2s4SMOSF9kvZyrwrnMzL9bLd0ddl27e+DqXzidxpxamQc/Dotf07SUT/MAZLjFzP1WsKPx5xvpUDpqcKUeuqEHYDgMQUIBDzNJfT5nb4XWOKIcU2yIp17APOuD0ARGZjMLHtBzw7uG7lsQu3jUa9+m4=
+                    procedure_id : 1797175818458819161
+                    type_code : 14
+                    code : |1-
+                     procédure Clic() : boolean
+                     // Initialise la valeur de retour à `Faux` par défaut, indiquant un échec potentiel.
+                         RETOUR = Faux
+                     // Affiche un message d'assertion pour signaler que la fonction doit être implémentée pour l'objet.
+                         dbgAssertion(Faux, "Cette fonction doit être surchargée pour être utilisée correctement. Veuillez surcharger cette procédure.")
+                     //
+                     CAS ERREUR:
+                         ToastAfficheErreur
+                    type : 458752
+                 procedure_templates : []
+                 property_templates : []
+             type : 39
+             code_elements :
+              internal_properties : CQAAAAkAAABTRwM1CPjGn44BK7ZksuMtrb3iHFryEQhsg3pM4NfNtFr+881Nv/5SWEG3pyoskG5Z6xHLD7QACM9opw5mql3dEOEituJMCTP1u/QVX0IPxgQByFgkNFAFkKW6Ete510r/GtT8TiEuZCUVm/zxY00rq/+cnZe6zM+VMHjw3ur23NDlTa9yrtBNkXqFEg==
+              type_code : 60
+              alias : C17
+              p_codes :
+               -
+                 type : 851998
+                 role : N
+               -
+                 type : 852005
+                 role : N
+               -
+                 type : 852227
+                 enabled : false
+               -
+                 type : 1310979
+                 enabled : false
+               -
+                 type : 852228
+                 role : N
+                 enabled : false
+           -
+             name : CELL_Action
+             identifier : 0x278d56f71089c093
+             internal_properties : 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
+             properties :
+              x : 6
+              y : 270
+              width : 620
+              height : 48
+             controls :
+              -
+                name : BTN_Oui
+                identifier : 0x278d56f7108ac093
+                internal_properties : CQAAAAkAAABfFEBdT1shcwIZq4HMtOrfzwpFaC/FJZtzvD3g867nb+CJfp1Q+VwPU1R0Hr2Qdk3iUcJ+yIn0FXoN0wQj4hqS72acJN5Bas+Cp+1VT4U18CDpPCimYkebl+O84TCiIFtuaqHhDcY1Oa9QqADFnUG0G5oXpjOhEs4KIEoeWFENjnp4vu98WlXP5nmFzF3ecCUPO72RZysxquXP2AcjAE4Z2YRe2n6HRdoiSf9ogBvr9HtjJmsVw45JIzZUhYGowCkZ5WYRMnz5f6uvSaSn2ZREsEcQpfRXcNPjBhwRysx4DIjgqKl9XgWkYpo2PTOgZfUh/179ZqmdEqf4MelqQ2idXODEOJwVQnlwk4HSWFjg7yYFon+2zRVFNOazTT4Dh9ZUNS6bsFR1K+fZIHbWDNqY9zvVf5Aem45oifSVAb2UW+IGaQs2fES1VaLqljMu40SfNJHqwiNExHqIbtQyNDWEFJNy87en2DT0pV8Nu9nsRnl2EBZfl4Yuqr0AYGt9jYcwGjxTCqI964I6XhQ++mlwgAN8BZQi/m8udZOyV1M4wXr0IjSPaDjF7K3/XM3gi/Uri0oDUFyHKk0IG97Wpv4DpevuJWBsFnq1sKPzgS1mBKitfbrl7UQqS+DN53wC6YZkHKXfDgoJSX8qBuSxbKVdn23hYsCENkzZHk3Q7/4A/l4rCHlQ0GkNtDe51zR+g7Gwgu99bY4V1ZAaw4jyRTI2u88Kw6hoJMPuwCV8k+FYrOpzmBjSZ2H+OnMKeRBSRUMtEw3snmTo1StnYJyQM6HmlOdwBRLm82eAnluU2sy+CKa4LgH82igZABYaYd7Jnzh0pvdSrnrEYAxKz0hgstHVq7srKM9eKDUh4arr1BuUoi410eXvqGRWpPrdgL3takwyIObSDWG66fMaCUOgHtlN285yz4t21/tjpmBI6PZQWQu2xAPcsHHRS9tdHyP/DgG6b8JWrnR8srDZdhFXr0/+EcCCdftNeiAaNmexhZCrqYevvyG92Do26c3PcDc+qJ+EHJbEnMZbJyjyJ1rMTqLx5cIjdpW7WBp53d79A3H5UquJ5O3qN2Ww8WFZh+ZFrRX8N5gHHYF11rhrtVFT+xAmBnRoa1KlCZDP4CLR+oJSuutB8n02iFIKssYR/inzIXUvK2KAt73VXIV6G2mbHeAsGIa+nbZR8Z540iTo8DzsiqeBwb7yUbeNr3Cj3wTyFprohEqG96VhhW8UgetbNTeW8ZvSMF7+4ird4EheYf0yCAWYJX+gW7mkpG+u4Mf5lyHJOdf+mXOg8GvQYPuNY5tGqdLy3NanrSSMxMhYfVvIPdWvmMXk0mi1MFNnUuVbEisJu8srASW15vn+qCdTJf4f3h9qGWeiVWhUIetET/oKwAWJHW4xY47nHNeVdBW6rBfv0RaexLBmPy9ROOqqfaYI3mdmLHdVc63V27Iw1dZGFr513Sk/L/v1Le7+jFIRexTH/JcXocYRypsFY2djhVgZl3xHHd1OMuBAZKDpJdqFKu1Nqctx1r5AnxMbDSKIkU7Q8EqGUI8HR5CF4l7JYqzqfSXK5npGAMmESyt0q74nNQMXy2o9xoVgrQq4w85woorpGJR8d2VgutEwQIc8y0cPJzfziVf80RLc3EyUw7ykkMgGt88ejTvEDmXoecTn5RACNPbAjxz/qDfuIEwU+EnPAGV3Egxfmo8P/aYkx9VVPM2HN19dtW8q9Vxi6vhCSEhkMO3r01rUwUQoYRUUe1hJ1ccN771bVorPstVTZP2ibPvRcO+GMgNBYyCbtznMdAeUrQooPhDC3W3vyPjL9zsAXNejfcpn/fny+A1hfDOoCj5q2tSae1Zy29G9itOzkuzfMfO1QwJ/snyn9WS0jl5Wv2f7kKb4SJvGZ8/EiCVXS5tHbjbzYFwCzVaLm2zoUKTxQqAKz4Mo8ho6mTYgKd/y6QiTk+CgpH/qZKbXJRGuzkccagl+j4PGaeF0LtJglDlWrXtcdQMZyiqc/3Ibnjgc69BPcXl9lafgaRNld9SkZk8wvDb0ulpRNw+re7LrWJ6pmm3t3xhyMR7UU0V8BNzGZnlDWm8BIMOUWoZHx/oDpYE8HpiQXLsj9xXBJxdBOg9x+7OLdBPdmIstEgCEX7yK2CKDTczqmizXPlryxr9+FXo7LSAHSqBCi7ptS+5yXfa4JozqVRLf6XzUSzbpad+ICxGJgkB9o1Z3cKRi7iJ0L6gHu+ZCgF+NibpeUtcjArG+O9blZPbzz1oOKercUTTVrnW203MULjUzEYIgd6RSJuGpK8aSrAQXMmQC4MmeSldx5duCrTUcD6sSr3UiY1dCRytDxEp8EmThITu3jVYBudshZR39lumi/N6cOSSfqQtk+fspVGV5JWeOti6Fg2sc3MNhQyzcQcn2RTM7J7pgwUyWRhiKhm3nS9pGS2l/NLFHhxMEcRlKSrgebnJfdoygyOmxUlFfd1CDUwpTAnphXM+ZeWQPD8iwfq2r0JdWZ7PDhZt9QZxYDg6cxnV7+wg5hXi6gu+QLcrbRbfvmhy5ITuaOyZNGzqKg0zTlX9EHcTJA+nv4HJVnbn+XlW1R5XSqBT8+UT3yfv7P2DxE050MDIFO2LlMhoMMjy75UP9pBt1htqw8lKi0v935x43qtS7WI3zlyC8ASuORNtv9YcKh2AxawRifss36tE9AKBBrjnTv3tV1y6xvJ0NM1VviQgOZmZIKzriuoVzp/nBrNyP9QE6M65QiNUIf2nNieyzqk4XhoTa1bGtEadPPCf8xg7JfnTxP3jD4xHUBz+H50UBsUUn074dym/ySDcLWz6VXCqArIhfeb94tqBecpFLqCqOT1QMiU3CCt2GKkFpyknUHuNVReDO6CH4ZCy3jEFY08/AGoQyDima/BVXCpZpSM0JbUrcxS/OaxemGTL2J/MG1agDIeqGSC/7RjGoJ8KU2g/E+cX4Tcs8IA55rmUMPhdXBVuzIz7PjHZcrWCFBkm2BaREoE2z/uFgnePOhhzA74I3eJGyAXSTIg4kgT+vcIX351mbjhAk3DwOoHH4MbnIH7jiLGzfTGYWJI+vusniYzLDbVfwwyc7M5OrcwVHwvbmmrgTg1GSdXr0NrQFjDUcVdV7tzl8t4oU+n34mRXQZeXRBrOU/uLKQLiSiQ8Q/eID/0i1JqW377Ir1XUA1K4Y0UtBXgjTXj4LYJFJ6zTz6+x8hranaOnVOyaghHH4z8I3u9MOT5iDQxrxkYEazSMjd7DUMlb1+h8InEWs6Pu1A0U/0D0eBinuiG28QfsPUQYkxXL98Q+rXXKuFIqPJLDklrrU3ulAPRO2Fddl+D4GN7vOX2WKA4srAwhlhuoKWiQLGzHYc4wUc0V2iipiWMehEtzIQ4hNAhiBhXJDe/qjuPjufAsltaaNuDSPEAbKMGJqW/FoXYQ3gaZLUsXILQ2viCZqfpW5xFB3ag45MKGrjUCia3LpBO5CroSvlmRZtyD4em7CqTZhA6vbZYMG/caIifrDAfzM9VB+exwzcG8TmJvVLnSZLEeRedCUsPcKm+5bh+0H9s6QdaXGOcK0MsoSVrS319R4z/Z3yD2WQHHaBIAECcEtCMuh3LKyUK7PEN9xQdr7pCfqMj0fU+cS8CgFGnItxb68H1IjvqhvrW2gJALJ2OSwk18tOk7NvsmVYH6eeR/IksD4hFnHETOV83El/QwWHpKi44YEd0ByEQvOrygZLv9Dniwx2Tn0j/jKlRGR5YbUVX21K0sry5wTzha+DdmwMKGo5/fw1viWS1RXZLxYvGpC9S44RFewl0YqDaGJBVluT4m5q7jYFFwYm1wjQSNuEoFkmfXTDrg+DwzttqT8Na490JTP55dS0soR0IZNoaMNeEAiWqe0o+K5hvma8SrZRLHMZdcv5kIy93ZcmZa4SNQ=
+                properties :
+                 x : 6
+                 y : 5
+                 width : 160
+                 height : 37
+                type : 4
+                code_elements :
+                 internal_properties : CQAAAAkAAAACFNIER68Vzj+iSFUpdyLs7Po9W5mxUFelpIKO7KsX/hSAnQEfPXKqoq8PdQJ00mD3aeN3gQZATHlep+Cegp9Prg9sUvxefrbKkKmulisKizvsNTFf8UEEkZ6rH3oWZpvuOdX5fTJLYz6OwM3AJHDIFr7D5lj5DY5UfzcxH6mxGe+E7AAj/SEcoEnUww==
+                 type_code : 4
+                 alias : C7
+                 p_codes :
+                  -
+                    code : |1-
+                     
+                    type : 851980
+                  -
+                    code : |1-
+                     
+                    type : 851998
+                    role : N
+                  -
+                    internal_properties : CQAAAAkAAADIGvCMyGJ0spZvlBOfg4zg+P/RO3A+pRLq+7W6HgV6WhVqy8BXh0QyjeIx5r8OE/adZcSG3HHhpsWQD8ZfXEduJwJcsNagoXAlm6s7faIm/W4Yj1ju
+                    code : |1-
+                     // #PCSOFT : Dans certains cas particuliers de surcharge et d'héritage de modèle de champ, les champs contenus dans les popups sont blancs et on ne peut pas les surcharger.
+                     // Une astuce consiste à placer un code et à surcharger ce code depuis l'explorateur de projet. À noter qu'un appel via AjaxExecute n'appelle pas la surcharge.
+                     	clic()
+                     //
+                     CAS ERREUR:
+                     	ToastAfficheErreur
+                    type : 851984
+                  -
+                    type : 1310736
+                    enabled : false
+                  -
+                    code : |1-
+                     
+                    type : 852149
+                    role : N
+                 procedures :
+                  -
+                    name : Clic
+                    procedure_id : 1797175818458884697
+                    type_code : 14
+                    code : |1-
+                     PROCÉDURE Clic() : boolean
+                     // Initialise la variable de retour à Faux pour signaler une erreur potentielle par défaut.
+                     	RETOUR = Faux
+                     
+                     // Exécute le traitement hérité du modèle ou de la classe parente.
+                     	ExécuteAncêtre
+                     
+                     // Initialise le dataset pour le mode test (prépare l'environnement de test).
+                     	Produit_EnModeTest_Initialisation_Dataset()
+                     
+                     // Ferme la popup active
+                     	PopupFerme
+                     
+                     // Indique que le traitement s'est déroulé correctement en renvoyant Vrai.
+                     	RENVOYER Vrai
+                     
+                     // Bloc de gestion des erreurs, exécuté si une erreur survient.
+                     CAS ERREUR:
+                         ToastAfficheErreur
+                    type : 458752
+                    template_refs :
+                     - 1797175818461178519
+                 procedure_templates :
+                  -
+                    name : Clic
+                    internal_properties : CQAAAAkAAADdwTk/blIYMWhnjRBG1E2Pz+codiAkKzpeMZb45KsdfBaCM8Hde4bmdAXzo84wKK6FR/G330BwNBM0+3IiZq01hDXyOmqQU907SQY/hayJRCKDYhqadpo/1iv0lPULaZBlvO7+bDvI3juz/Y6H7S8RUXGOq4WUoiU/aiIOPIxUvjJHL03QCDYzi2T/mA==
+                    procedure_id : 1797175818461178519
+                    type_code : 14
+                    code : |1-
+                     PROCÉDURE Clic() : boolean
+                     // Initialise la variable de retour à Faux pour signaler une erreur par défaut.
+                     	RETOUR = Faux
+                     
+                     // Vérifie si le programme est en mode test.
+                     // Si le programme n'est pas en mode test, termine l'exécution avec un message d'erreur explicite.
+                     	SI PAS EnModeTest ALORS
+                     	// Interruption immédiate : l'opération est réservée au mode test.
+                     	    FinProgramme("Erreur : Cette opération est interdite en dehors du mode test.")
+                     	    
+                     	// Met fin au traitement en retournant immédiatement.
+                     	    RETOUR
+                     	FIN
+                    type : 458752
+                    template_refs :
+                     - 1797175818461244055
+                  -
+                    name : Clic
+                    internal_properties : CQAAAAkAAADssSz0RKcZVyCToAYQqtflv1OEK4jgostgjzYAcrIppy8NN+nt5BzlbEWhoPw7Y9D1o1qQrE185Dbz/W5G1V1XH4xMCUbfAiqDcUiMNnibEuXwTypRIHZrRnueF/43e6YMSY2id7VmzOmRWRuSDyW9Rq4XltPI
+                    procedure_id : 1797175818461244055
+                    type_code : 14
+                    code : |1-
+                     PROCÉDURE Clic() : boolean
+                     // Initialise la valeur de retour à `Faux` par défaut, indiquant un échec potentiel.
+                         RETOUR = Faux
+                     // Appelle la méthode `Vérifie` de l'objet `CMOD_CAPTCHA` pour effectuer la vérification du CAPTCHA
+                     // et renvoie le résultat de cette vérification (Vrai ou Faux).
+                     	renvoyer CMOD_CAPTCHA.verifie()
+                     //
+                     CAS ERREUR:
+                         ErreurPropage    
+                    type : 458752
+                    template_refs :
+                     - 1797175818461309591
+                  -
+                    name : Clic
+                    internal_properties : CQAAAAkAAAAUGUbHajtR7inhl+wDHhgVZ/KAbp3ykivaVlMMTjs0+1L2Yh0D3ZU//ET99efF1lNEHGI/UeWtNIzFKq6rEtEl6HjXjBI3oQzOqKWM9k6crPpgwJfhmEn9ueo7j4KxrpSpoSTBq1WbxJQAfh1ddbVCIdZZZ5M=
+                    procedure_id : 1797175818461309591
+                    type_code : 14
+                    code : |1-
+                     procédure Clic() : boolean
+                     // Initialise la valeur de retour à `Faux` par défaut, indiquant un échec potentiel.
+                         RETOUR = Faux    
+                     // Affiche un message d'assertion pour signaler que la fonction doit être implémentée pour l'objet.
+                         dbgAssertion(Faux, "Cette fonction doit être surchargée pour être utilisée correctement. Veuillez surcharger cette procédure.")    
+                     //
+                     CAS ERREUR:
+                         ToastAfficheErreur
+                    type : 458752
+                 property_templates : []
+              -
+                name : BTN_Non
+                identifier : 0x278d56f7108bc093
+                internal_properties : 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
+                properties :
+                 x : 500
+                 y : 5
+                 width : 112
+                 height : 37
+                type : 4
+                code_elements :
+                 internal_properties : CQAAAAkAAAACFNIER68Vzj+iSFUpdyLs7Po9W5mxUFelpIKO7KsX/hSAnQEfPXKqoq8PdQJ00mD3aeN3gQZATHlep+Cegp9Prg9sUvxefrbKkKmulisKizvsNTFf8UEEkZ6rH3oWZpvuOdX5fTJLYz6OwM3AJHDIFr7D5lj5DY5UfzcxH6mxGe+E7AAj/SEcoEnUww==
+                 type_code : 4
+                 alias : C8
+                 p_codes :
+                  -
+                    code : |1-
+                     
+                    type : 851980
+                  -
+                    code : |1-
+                     
+                    type : 851998
+                    role : N
+                  -
+                    internal_properties : CQAAAAkAAADIGvCMyGJ0spZvlBOfg4zg+P/RO3A+pRLq+7W6HgV6WhVqy8BXh0QyjeIx5r8OE/adZcSG3HHhpsWQD8ZfXEduJwJcsNagoXAlm6s7faIm/W4Yj1ju
+                    code : |1-
+                     //
+                     	WLR_PopupFerme
+                     //
+                     CAS ERREUR:
+                     	ToastAfficheErreur
+                    type : 851984
+                  -
+                    type : 1310736
+                    enabled : false
+                  -
+                    code : |1-
+                     
+                    type : 852149
+                    role : N
+             type : 39
+             code_elements :
+              internal_properties : CQAAAAkAAABTRwM1CPjGn44BK7ZksuMtrb3iHFryEQhsg3pM4NfNtFr+881Nv/5SWEG3pyoskG5Z6xHLD7QACM9opw5mql3dEOEituJMCTP1u/QVX0IPxgQByFgkNFAFkKW6Ete510r/GtT8TiEuZCUVm/zxY00rq/+cnZe6zM+VMHjw3ur23NDlTa9yrtBNkXqFEg==
+              type_code : 60
+              alias : C11
+              p_codes :
+               -
+                 type : 851998
+                 role : N
+               -
+                 type : 852005
+                 role : N
+               -
+                 type : 852227
+                 enabled : false
+               -
+                 type : 1310979
+                 enabled : false
+               -
+                 type : 852228
+                 role : N
+                 enabled : false
+           -
+             name : ZTR_Message
+             identifier : 0x278d56f7108cc093
+             internal_properties : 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
+             properties :
+              x : 6
+              y : 60
+              width : 626
+              height : 40
+             type : 109
+             code_elements :
+              internal_properties : CQAAAAkAAAAtSWv0Vm7sr+myCs7coGd2onGhZ2P461IMXeTXgVB43LOjDrDht2ekRR9zMTatbf73Jd+m+8Q4quxG
+              type_code : 132
+              alias : C6
+              p_codes :
+               -
+                 code : |1-
+                  //Exécute le traitement défini dans le modèle
+                  ExécuteAncêtre
+                 type : 851980
+               -
+                 code : |1-
+                  //Exécute le traitement défini dans le modèle
+                  ExécuteAncêtre
+                 type : 851998
+                 role : N
+               -
+                 code : |1-
+                  //Exécute le traitement défini dans le modèle
+                  ExécuteAncêtre
+                 type : 852005
+                 role : N
+               -
+                 internal_properties : CQAAAAkAAAAOJKBGM6Rao12HiHll7gD5jCuDMFqPYMqa+RW6F4jHxdAeTu003uuYuVSBrL1Krv4Sp9/1VJWYGiZ9zgzZ1pCyFrxf/4iixGSOeHKpIy6Ld3pjxEHv6A==
+                 code : |1-
+                  //Exécute le traitement défini dans le modèle
+                  ExécuteAncêtre
+                 type : 852227
+               -
+                 type : 1310979
+                 enabled : false
+               -
+                 code : |1-
+                  //Exécute le traitement défini dans le modèle
+                  ExécuteAncêtre
+                 type : 852228
+                 role : N
+              templates :
+               -
+                 name : ZTR_Message
+                 identifier : 0x18f0d9e2924fea97
+                 code_elements :
+                  internal_properties : CQAAAAkAAADSxIK0939FHg/yOKXZx1Jc/Cpti8nBAOd19GKuzAu33vTgfWHfPdKqYu+vFaKUMsDXicOXAQYgDPmeRwA+4r8vDu+Msnwe7gaawFneJjt6u6t8ZSFPwXEU4U7bj0omVsueCUUpLQJ7M06+ML1QtOC4Rg6TlqipvT4Er+dBb3lhSb/UvDDzLVHMEPkEkw==
+                  type_code : 132
+                  alias : C6
+                  p_codes :
+                   -
+                     code : |1-
+                      //Exécute le traitement défini dans le modèle
+                      	ExécuteAncêtre
+                      // Vérifie si la valeur de "MonChamp" contient le caractère spécial "%1".
+                      // Si tel est le cas, déclenche une assertion avec un message d'erreur pour indiquer
+                      // que l'utilisateur doit spécifier explicitement le ou les fichiers concernés.
+                      // Le message d'erreur inclut le nom complet du champ incriminé pour faciliter le diagnostic.
+                      //
+                      	si contient(MonChamp, "%1") alors dbgAssertion(Faux, "Erreur : Vous devez spécifier le(s) fichier(s) concerné(s)." + RC + "Champ impliqué : " + MonChamp..NomComplet)
+                     type : 851980
+                   -
+                     code : |1-
+                      //Exécute le traitement défini dans le modèle
+                      ExécuteAncêtre
+                     type : 851998
+                     role : N
+                   -
+                     code : |1-
+                      //Exécute le traitement défini dans le modèle
+                      ExécuteAncêtre
+                     type : 852005
+                     role : N
+                   -
+                     internal_properties : CQAAAAkAAAAOJKBGM6Rao12HiHll7gD5jCuDMFqPYMqa+RW6F4jHxdAeTu003uuYuVSBrL1Krv4Sp9/1VJWYGiZ9zgzZ1pCyFrxf/4iixGSOeHKpIy6Ld3pjxEHv6A==
+                     code : |1-
+                      //Exécute le traitement défini dans le modèle
+                      ExécuteAncêtre
+                     type : 852227
+                   -
+                     type : 1310979
+                     enabled : false
+                   -
+                     code : |1-
+                      //Exécute le traitement défini dans le modèle
+                      ExécuteAncêtre
+                     type : 852228
+                     role : N
+                  templates :
+                   -
+                     name : ZTR_Message
+                     identifier : 0x18f0d9e29250ea97
+                     code_elements :
+                      internal_properties : CQAAAAkAAAAP1AnZIQJ6CAfyT69bAd7oslaBOFWDQ6yHbuYwMojB85n3wc9tStCponuxlGC9h3RLsfwOeK9s+Ej18evNUNrKjmMZHI2qtV/25DudOSdsYVBrRAVszx2QVULV+B8WGscvdKCfdLBbw5DIALxzLgSeqQn6s7Ar
+                      type_code : 132
+                      alias : C6
+                      p_codes :
+                       -
+                         code : |1-
+                          // Vérifie si le champ `MonChamp` n'est pas égal à "Message".
+                          // Si la condition est vraie (c'est-à-dire que `MonChamp` n'est pas "Message"), 
+                          // une assertion est lancée avec un message d'erreur personnalisé indiquant que l'utilisateur doit renseigner ce message.
+                          SI MonChamp ~= "Message" ALORS dbgAssertion(Faux, "Vous devez renseigner ce message." + RC + MonChamp..NomComplet)
+                         type : 851980
+                       -
+                         code : |1-
+                          
+                         type : 851998
+                         role : N
+                       -
+                         code : |1-
+                          
+                         type : 852005
+                         role : N
+                       -
+                         internal_properties : CQAAAAkAAAAOJKBGM6Rao12HiHll7gD5jCuDMFqPYMqa+RW6F4jHxdAeTu003uuYuVSBrL1Krv4Sp9/1VJWYGiZ9zgzZ1pCyFrxf/4iixGSOeHKpIy6Ld3pjxEHv6A==
+                         code : |1-
+                          
+                         type : 852227
+                       -
+                         type : 1310979
+                         enabled : false
+                       -
+                         code : |1-
+                          
+                         type : 852228
+                         role : N
+           -
+             name : CMOD_CAPTCHA
+             identifier : 0x278d56f7108dc093
+             internal_properties : CQAAAAkAAAC+mZvM1GdD6F0jGmMpezGFQrVCAG2s8c554TP579x3/RSM35ANms0mTyIp/umucLauoHvZX9+8OnTHLuFRY5esPv9gxqFLf8op8F0iAf1NqYFcySSikXXbFz/TQiqN303HYi9fUijrZIRFpq0kofwx5V7KORaVGNE8js7LWqw5mrxWCozP/w5av6vaau7jHHrOP6U/dlNOGCbhck0KXFyNwkJgb4HhvkGcCdZQxKUA3mOLwqFEMQVIPnJ2XndYbOTtIuFWveVKDYP+QUV0Fz3j4pSic2kA0YGZplWUsg+mKRB18+hoBtTcjQuD8b5Zl/Oo2iUGqkarpG2AFgqfIW6TnkbVH66axK9BoxSN5SpCSMeiO1LbJCJb6jYEKZVZ8TyfAqhvyoCtIrRWzBV5Quk1M/BYSLinPBBZi6tWgPdIk891dxv2GFkCgECJpU8+91X6+N+FZp8QWEDtjmrd0okMEj6IjdvzX1/RUbftXgEjWRAxf33+rlGnGt1DXq3RV9yyc3+FG1UH8gUHMXjd+W+vkZH/tVnbHBhtLg73U9vpp5bFbuKNT4rWQr6N3KJbSsYsCTXYYH7GeSSNOyMqtUojZiOHRc0fF6GTwxkxkhFCNxyqTDyQh1hJm5n9/9QbQXmRIL6e1GNitKaRDW58eXuKUcAnrb6BOM3vsjlS5Ow3JKp7Y84VQ0m8LnhaUzA0gWlOylDchhSMRCsTXk5z5YfFfRrbDHsDZ7V5hNjsaCFXIpcO506/v6ioJmrkLFc1mK+tOpAYsRvWjhVaWXMG9ZVlGZHxVUNuT03CQqItXvl72HOFCx5xXwZlIvAFHf97XXHXMv5lwzp7Pat0H2iSya4dKqz7BoaTyAvzrlJuSgNUDORFxEtdj49SrwvyhyI9BAALnRjCg1SCT01YDGlIntZJayTAhdjMkmlHtLsgUzbaX1EwUGg6NprUMR+tlmYuH5OlV/4O4rPwJDcjlHNIMuyO1tzwVkTV+7dyHwhxUW1Gj/aQ6hIGywVu0Jk92DiGL1S3d9gyqmzokBSvqGSo3aqjQQ2BJQcsDt8OMdOeR58fy5SLpXZk0+1frAXmLYW7/y4wSvRUUSLkqc6A9VJeV3NpMGH9SiN9VF+3BZ+4mJYJnq8GVyy2whbUprUM0jQsJznDBI/5dhCzvcTWKzTzlSAIgtpd+80xvVTHqVGj8idZIDvwEYOXNzCv6yCkbaTyFdlXUuxYoMIoJddhvoEMl120Tsh7ZjciiL2100kWXZUjrrB8McLkmLho8j9c++iwxS+TezhJapGr/RvBrCTDXefwuhorwODPT6mXl+WwHYPOfgrl/AXuhFpgzaGZ2Z6q1Mvg5bJWIVLcGJbPBiIfSviF+zOYNYIYzeAQz8axIwpnjr6Sh/mRdWJiOI5zG3lZkfMiAFL1JLxWO7Vo7PVksOS/P4FNYRHniUvAh7rYwoCnm6kSSfqj9MCJ1CUsqg/RYYQflT7p477bZ2U+OiN6zJZDR9cFJMw+LBm+xdghwPc+IAm5555I9RIZ8OafLrzED5INWWdhlO91C6OHRPSTfMk+n1L/hiNwfRTLj2wEZSOC7RB5hk7RMtbInoFWoQezNfLvynsaaKWBgCd0o1A5mAVp9nC+XlF9UWf/FxFIzL0NuTBmKmYjHom0pvDs4aYLC6hWgc4dpzE/zIY=
+             properties :
+              x : 6
+              y : 106
+              width : 620
+              height : 158
+             controls :
+              -
+                name : CAPTCHA
+                identifier : 0x278d56f7108ec093
+                internal_properties : CQAAAAkAAADteA2N06Cu0KZtfWTqbcQbEaRmhh3P5jfrsZ7plJLbphIa4ijbzqFDp4Jr4b4fVLRyaNo3SQJvgNSeJpRCjPtblp94qB3A68eJlvFM20VLjlDlDHbaV3uUKNzL/TpjrgMzMBBEYOVlkIMhyEEw2kmng0rzpARBZ3NiMjfBiYMSiwvzZgR3lRp8xmqKtJB9jA1uR2Llv6eNTo/z9KiTqdE2ZMbN2kqUF/mSxhrK/21Mg+m8l5ckMGFlU6qsECuUrB1kpSYgYRdxMa4Z8OBl8IpIgdE99oJ/GWS1EgAxDU3EAtyOH03Qlwat8y6bIDr/0S7LAN62sd8YzpfErs4ytFQgkUMmRezajzUSvWZuSSa/hDUmUi4/4xrRwV1LISJW1dQ2HYkMutBU/3Y+SN8/ubNHprZvJd8h9DPE3Y8sdfG5iCvrcZ098/mDEpWXikw+j6d9p7G18EyXrW17yk0mxvsLKYWwFKz9LMse3Ky514VczgNS0RLA81oe6TEwzA/i+lMTq6uJuTpnvVHNBis2y7eqdqcBzZkMCbllK56CaMpIcVmYVsyG9eCqC/WJ9LzrzM7fQxUnxCVkLSK6cnmQAlusay6SCWTe/cU/e/GS29Kj1gsYCHZGRFbou2dM+WzAY68xElNRbhJwNilQUzzOboNUsBFtcd1buJRmmbvU4EvGC0dok+5Jw1jm15O5jJDMNBqsqK5U8g8owq7h1aoTSkyIApuKh+ZX5FOEsUUczFyPktERsrEHdAY692YI1A3n9Ppoj6d+girv30V0Di8pU9Qpi31iMkmF8d+jiP7EfzAJ8V1+/xX9GiNPG7+0YlslTY6IYS/DScRyKAm5mIdveAZ9bgSE8CcoTk4UerXGLxPpKbmKhAl5LlCebhbg5AIBO+A7uThLopwZ9aQQatiTjBhcat0i+P8vpCauqnbbdlcLg6gf1OE5r9/FqGHBBitnk99SitM+WFFc9RlsDZzd7aVUvekUGr+JVn3GvFEBTwRjOZBD40bPlrDvF2RlvU3J/Ai7cLw3PNmR5Cdjw9fyWffWrIKG1bzbD86PEzB4vdHVHIaS1fPWTHPJRDI0/2YhtW/KPkO5bA/JHLgh7IcVCTid8GJ167mrLef6Tcgcf9HtvWrYObSe0E9Jf1Z2vO5fItNUMtJDtt6GJJzFTRzS9XiMJd7P7ee+CNZyzY7zApUPlL/rrJzic7nF8CuOHWleSsIj8hTCardwadgtL3vtqUy4PgfQWAQXyNeTuMWRGoSJidXmq1fyQAVqyCLnXt9Z0R1VqzJhM93+TjobDHcmhswiwrLeoOc+vSj7MYQJcHe/xEpA1ll3k1MU3wOCOGRpKCrtzyZLTnKLbSTK8gGln2axue2xg4iOcwzv+xRuvBjtj5ZzmShq0+GZfeNhbu3FggFiLYNxcxZS38SQlyzzewYcE9j7Xb3afBmErHoB5Eznw+X1KQbrdbxQfPQiSyBAOPI2G6PCHODh6fPLwXw9wcBx5ou+gJTx641ZsimJrznEfDAbtlsvEzgwVjelyE5UlaiXRVN076V3PTCYlU0IVkUSnlJ10tYKo/tEKhbbWETIeLqKG9ZTX48HuyoUPMhQ7DUq2QLNxieRhNL0qcpI27ajfDvCBFfCl1SAnpc+u5ZXe9CdKD+aDohGgReRvhqzPdySyl+ctk3lLVorEQ9/eV4rp8VFKJ9sAEyQoii5FL5SIP8LS9K8rBCoSmwcWvSl72v4tL3yAMoWW27g9oRiendWYBp0uxTsQwsXzftvElL7kVEb0r2mEdnBK0D703xuN6I/zazTviXPnRX5ECHl9wa9R8WAa77uVhrsxsyp1pHDiKokw1AyFYGQ4UUq/EwnItJfKKdgsR6xb3QQ6YpKpj1k11SY9/bLlaxE
+                properties :
+                 x : 6
+                 y : 13
+                 width : 608
+                 height : 101
+                type : 82
+                code_elements :
+                 internal_properties : CQAAAAkAAADw6pTaGe3LhO3MHgtvTegqqrj/GUP/DuVrpo6amL8PruCknS0feZomHhNLcfYYwghDBQMjMVoIEBVCA7TKXs8/QiMkHiQiRNysopecmKmQTc0CQ8ehr9+C62CpzeyE9GUYx4tXv+hZEWjAjtPiko6qGByhmKqvx8iSPXXz2e/r1y26mtJdu+Ne5g8qtQ==
+                 type_code : 115
+                 alias : C13
+                 p_codes :
+                  -
+                    code : |1+
+                     // Version 1
+                     // Description 
+                     // Captcha image contenant un code de sécurité à saisir
+                     // Le code de sécurité présent dans le champ CAPTCHA doit être saisi par l'internaute dans le champ SAI_Code_de_sécurité
+                     // Lors de la validation du formulaire, le code de sécurité sera vérifié côté serveur pour une sécurité accrue
+                     // Utilisez le code du bouton BTN_Valider pour implémenter la fonctionnalité voulue
+                    type : 851980
+                  -
+                    type : 851999
+                    role : N
+                  -
+                    type : 851998
+                    role : N
+              -
+                name : SAI_Code_de_sécurité
+                identifier : 0x278d56f7108fc093
+                internal_properties : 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
+                properties :
+                 x : 6
+                 y : 120
+                 width : 608
+                 height : 31
+                type : 2
+                code_elements :
+                 internal_properties : CQAAAAkAAAAiNDIkZ091Ll9C6PXJV8IMTFpdu3mRcHeFJIJOrGtX/pTAHcFf/TKqYu/PdYJ0UqA36aN3AQZAjHneJ6DeQt/Prs/sEjwe3hZqMAnONgsq61vMFdH/0SFksb4Lv5r2BnsOGTUZHRKrw94uoO3gBBAotp4jBjjZ7e7035eRvwnROY8kDGDDHUE8gGn04w==
+                 type_code : 3
+                 alias : C14
+                 p_codes :
+                  -
+                    type : 852010
+                    role : N
+                  -
+                    type : 852075
+                    role : N
+                  -
+                    type : 851983
+                    role : N
+                  -
+                    type : 852009
+                    role : N
+                  -
+                    type : 852244
+                    role : N
+                    enabled : false
+                  -
+                    type : 852246
+                    role : N
+                    enabled : false
+                  -
+                    type : 852245
+                    role : N
+                    enabled : false
+              -
+                name : BTN_CaptchaAffiche
+                identifier : 0x278d56f71092c093
+                internal_properties : CQAAAAkAAAAKJQrODJGS5pdbLU4aAlhUDX2am2hgU2uEoPezGpc1BASVRjCS4Ojso6LVS+8zq6AvA2A1r0FSk7G0CcpnU7j16+nQR5CgwjnuPLcrxHL8n/0y0G3wAYrj0jWqJodEIDJVoVLWWesBREk7K99hmvtL4Awrq4jBNGLTB3CnPfApyMBoK/jsGqLpYlfud/ZnaKFAXOr+mptmyd6B1rPFNKmoUF5yCwwzWhKFDufT/b/qQm3VMu82NSqJsGHNoHm01CsxmWrjVGvIML9CS/q3trxDWAXLCBvUwMVA+ry0x1KRmOv+3nj4J2N0fjou72yWY3MdZVQEHj0msvE6qj4WBTIE+/1pR6fFsN9pZ8GOg29dmE2wlnAmMHE7SEDBKakZbNUySUUjOaGs7bK847a2UVHBCIDWDLRI9rizFG7gdnu4Z1685KIbKccyeQelW8DhpV2/ku5BUyNhkbDqaQmPVE8xi+TxDCSu+rwToFEzSD8HptH3U1zegTMEtEHIwTpFe4HCf7aQXXeN/2cx45a6gfYCePwBupguELNB8kyBYpkRw7ZIRt0bX3PQdTWt5GQKSd7srkAw9T9Wq5MVwayjGH+3bhMTI/dJSzPABh4WWlndNivE+P5PxYVqDNnsulVdil+vuDr2peja1FIkDCujE7Ms/+ij5aRA25IRpo7OfKX4W1gduWJbjzh4qr1Z8KaeY3lrQKo5DkBMubVWfJwYVYjQ7jBU6xaklF6fWBWjwvP9xi0unOoBP+BcEM9QT+tJvpMNzVhuUI5l/jd565UW54lTOtw4aTfHxzApMHPMpBlNdCyeelSJjdKfW1FW6KV4KChB7YmZjiKA1TbztDFwZa0OpRrLw25UbrThZwgx2oqVP1dQCT1VgiRbqRuqQF9WZTl1VaMfIOXw9yeVRWc3Y1xwIuNY44sBUCdm7wmTcd8Ivkyza6/aLdbctLy/vaYNo+xHzEBlmFgjeHQhs7x5JI8b2E3f6Dyr1YuMvP64/K6eaBsxpi8b4+jXwsFL5vlzkHyDSs/QK6t8LqU4EnBYB9eVo7wt/gioWGoPFA/Z+AUOr2+5/e+gBZF1UbzberdmdQuJaAqdHswbIgKbuJTZzLgVE2++p7AJ8VSxAj9lVyBnBEARJvFBxThViPXzgL1NNahNfk1qmzpeDDIqxME4d+frqFoNj5cva0t9Bc7ZGTmdvO22d3EHY4+0sDNDagEUKwOdmO/8Yn063qxRdPvThONtNv0aZgqNaV3MsmpaRz6Ox5BMuvap10DJ9z52e7hMU35U5Fvj6/8p/iMwnVcPBFRXlZbWTUZfcYQ9+Na8LJmIOrsFTh1mfA9h6OR39jNdJDVDFxy5d+esVLSsmi6brTO1/65zLB8LOG9/IeR8uHxSOMWTTa/g4R4LWj6qX8vRQzhRPkTMBgHQ4uD5L1sEwWCQcs0zk8tB2PQqz9ggai987YDjORPdV4M3OI4fLHYCxTT0lhNA5MyDOpYvIiNRKuI7ooW62lXCCNQZ5H7z/NEFu8boKfXDS/JStIflLgJ5hmHAUiO8N1igY5+f0i3IpN48OlswJmS/Cyz4fuarEbra+mhGfUAcu8B8Bq1C1f7zcz1lm6XSxcfncONKn6RIV3SHM2VoZmpjDu97skZkMocS8kxvAUNBKSjgyoD9q0gFGEnnXK0MHnaBucMsAILlR5oyn8/TCogNZe4gLqLBDVOHCtNlX0EcZoB/LGVAs/tH/cXweuT94r1hgBFPPhx9eGMGUP+zY2dAoLzoB7jBu3rNYb9+SHvB1hlc3lg9t8U0ZNDkrLeSCT+2nTQgKvxrhwJkYGx28sNYHj7d1t7byxc/K50SSlqdQpcnU20C6oJF7P6946uAAYELIKHB2eG/s7ZaCuUcl6xcZTpTU/Dzt8DQvwNjlM5LWEJp6ppMCeLVHOI+phh667cCxVVaA6g4f9elWH2B2j6QCveVxAksUooVoEr6vRMjAxGvTsGXD7dfOpa8beKFdrNGg94p/+VjVxihTZD74gYPJqhauyQ6DhP9ryBdVgYHlyGD6ka/xShX3kIFwBeB1Ym32ugOMxZ/MVc+ku8S2/Rp+nKQv30x2rTfcCHjOzL6Aq7sAIWa6lmZ3JkNESKxr2GkF5gLzYfPUFJF5m39u0WEhZ+QKVZ5iXd13lvQgB8kWnDnX5cFgzmtCv2Qg+w1zyEoPveakQwuId/IAWVjtbQkQIAIDPKXNAhaYVijAq3lyq3OuVbraNUm+cZr6w2Xw9GI6yKl+uz92f1bUke0taUb8MpOD6/d6m7DFKIBnRHvEDpEIXLqJAE0xBlc6AnSSfBD6YY+1DfX0EnN/TErWXR2ITLeJoDmlh05nmW753GIBXpyleaBpE5vi2d/tcpHFJPhK5JgN/HZ6yTT3THK+WvO7HXpguMvOwNb/MCkwfEF/LabMYet9rOG4qSmtFXPH7BmrpzUr72/qOs3YQ0IxZA8l2uhaXXukZQS4cOnDboyrBxQCMeX48bSdqiSU1cDb0XoSlToh9ebq9zq1P1J/HwTtjMU1LgDqRMVGgSji/uQGfbECru3oYyIzJ+dT1UCxEC235B1XncF26QAwaqHz0jg1A0iba3PL+EhoH2OJB0zYP/3MlymPp0kuCCv58aRO9DrFYXBupXHMI+2uEJiOzq0cZOmWwbkBhs1D8c7W1TTayZn1yZpE4ANv4XCVnBjNTcOdwpBXkzzKFXx30w0WSgyn+gZ1ncuYH3QbJ95rGgsuJ4k0W/iYRPWr0n2dDYYkVOJPrhpdka5G20TxjcFlrR7Ri6YHisXxAMNIam0YNmVTG5xNCxGeRe8n0DgalEFPMg+tQsRZFl9yrwhGnZSFRzHkWfRio3Uj5H6eiMtsENwWhgCrukrPJrRXUGeRMevmkviWEx0J1DTwVE1GCAJ0gFo/NLgTKvWxGbw18CQisA9S2G/4uYzAcbllkQKs4SLOj8/rH+lCm9CAWEo6WzbIF/kTEWfeBZTDuM+jt40S5xe78LPPyn/IqGjc+sArwLhfsE7znWVfLTRFa0ymQvdFrd/S13F02ZTwTTLHD06LoatqgTft7te86izLXHpMVKPvnApxhl1bN2NRKk6qRJlYHfxmqGqQqyP/g/OmERrzVjvzEKlQGQB/vKVMlPDK6MQpy8iN4zcH4k2f4f5EoR+kqaMFvk2jW+g+3TjUibiO4oI/M1IkyhZj5O2RGn+EcX++Vf50KwvwgMM6t9iYmQ5Z8NAe+623lMsx2R85bc0F7BHvaIbUxrpDrg7/IcsIBFAX+eLvDC0F7jTkGsl4uzL2p9Xi5PjN0eQA1MtyRWQe13whKVq4kNw03ubbPCJYcEwJ2eMZW2Ae78kwVVa+2ni14MpSLhtl783IkGnBwY=
+                properties :
+                 x : 6
+                 y : 18
+                 width : 26
+                 height : 26
+                type : 4
+                code_elements :
+                 internal_properties : CQAAAAkAAACrafqAMSAqCPqdYnf6OUIsjC5tcn8lDwLm/PR1klcvkwkX2zAPEoXDpBdGR5E7zoVyS4Ou2IiZ/MrY6ZaPPWGMf/eCt/kF65OfZReX6i5QwX5PyUmDAPjQXkGnyeWqTMEVd5yo1iLTuyqmbk4nkEZ4OR8/R/C89yycR5ALJWi4DmUSbcZB8DXRMkODpiCX
+                 type_code : 4
+                 alias : C15
+                 p_codes :
+                  -
+                    code : |1-
+                     
+                    type : 851980
+                  -
+                    code : |1-
+                     
+                    type : 851998
+                    role : N
+                  -
+                    internal_properties : CQAAAAkAAADIGvCMyGJ0spZvlBOfg4zg+P/RO3A+pRLq+7W6HgV6WhVqy8BXh0QyjeIx5r8OE/adZcSG3HHhpsWQD8ZfXEduJwJcsNagoXAlm6s7faIm/W4Yj1ju
+                    code : |1-
+                     // Affiche un nouveau Captcha dans un champ Captcha. Si un captcha était déjà affiché dans le champ, ses paramètres sont réinitialisés.
+                     	CaptchaAffiche(CAPTCHA)
+                     //
+                     CAS ERREUR:
+                      ToastAfficheErreur
+                    type : 851984
+                  -
+                    type : 1310736
+                    enabled : false
+                  -
+                    code : |1-
+                     
+                    type : 852149
+                    role : N
+             type : 43
+             code_elements :
+              internal_properties : CQAAAAkAAAAvOyfpbFwaM1K97/o4ZrcBkZme+KZevbQ419qcmH9FhAL+A51t745aILkv/zocoLaZc3mjR2wYaG/4Jy6+4hUtSBFyNuJsZf+Z93iZu+bj4jA9pERAyBxRJFHO5sNdq5ZLRuCI6oWaMMkBv8D99yEHN2twSfseKKuxHFTcwhbCKJwpCWPOCjQxtV755g==
+              type_code : 93
+              alias : C12
+              p_codes :
+               -
+                 code : |1-
+                  
+                 type : 851968
+               -
+                 code : |1-
+                  //Exécute le traitement défini dans le modèle
+                  ExécuteAncêtre
+                 type : 851980
+               -
+                 code : |1-
+                  //Exécute le traitement défini dans le modèle
+                  ExécuteAncêtre
+                 type : 852019
+               -
+                 code : |1-
+                  //Exécute le traitement défini dans le modèle
+                  ExécuteAncêtre
+                 type : 852018
+               -
+                 code : |1-
+                  //Exécute le traitement défini dans le modèle
+                  ExécuteAncêtre
+                 type : 852298
+                 role : N
+               -
+                 code : |1-
+                  //Exécute le traitement défini dans le modèle
+                  ExécuteAncêtre
+                 type : 851999
+                 role : N
+               -
+                 code : |1-
+                  //Exécute le traitement défini dans le modèle
+                  ExécuteAncêtre
+                 type : 852202
+               -
+                 type : 852227
+                 enabled : false
+               -
+                 type : 1310979
+                 enabled : false
+               -
+                 type : 852228
+                 role : N
+                 enabled : false
+              procedures :
+               -
+                 name : WLR_Initialisation
+                 internal_properties : CQAAAAkAAABhlpXn/9N1GL4BziplSJYI+E1rMRgy8cmfFXAl2s4SMOSF9kvZyrwrnMzL9bLd0ddl27e+DqXzidxpxamQc/Dotf07SUT/MAZLjFzP1WsKPx5xvpUDpqcKUeuqEHYDgMQUIBDzNJfT5nb4XWOKIcU2yIp17APOuD0ARGZjMLHtBzw7uG7lsQu3jUa9+m4=
+                 procedure_id : 1797175818458950233
+                 type_code : 14
+                 code : |1-
+                  procédure WLR_Initialisation(*)  : boolean
+                  //
+                  	RETOUR = Faux
+                  //
+                  	RENVOYER Vrai
+                  //
+                  CAS ERREUR:
+                      ErreurPropage
+                 type : 458752
+               -
+                 name : WLR_DemandeMiseAJour
+                 internal_properties : CQAAAAkAAABhlpXn/9N1GL4BziplSJYI+E1rMRgy8cmfFXAl2s4SMOSF9kvZyrwrnMzL9bLd0ddl27e+DqXzidxpxamQc/Dotf07SUT/MAZLjFzP1WsKPx5xvpUDpqcKUeuqEHYDgMQUIBDzNJfT5nb4XWOKIcU2yIp17APOuD0ARGZjMLHtBzw7uG7lsQu3jUa9+m4=
+                 procedure_id : 1797175818459015769
+                 type_code : 14
+                 code : |1-
+                  procédure WLR_DemandeMiseAJour(*) : boolean
+                  //
+                  	RETOUR = Faux
+                  //
+                  	RENVOYER Vrai
+                  //
+                  CAS ERREUR:
+                      ErreurPropage 
+                 type : 458752
+               -
+                 name : WLR_SourceVersPage
+                 internal_properties : CQAAAAkAAABhlpXn/9N1GL4BziplSJYI+E1rMRgy8cmfFXAl2s4SMOSF9kvZyrwrnMzL9bLd0ddl27e+DqXzidxpxamQc/Dotf07SUT/MAZLjFzP1WsKPx5xvpUDpqcKUeuqEHYDgMQUIBDzNJfT5nb4XWOKIcU2yIp17APOuD0ARGZjMLHtBzw7uG7lsQu3jUa9+m4=
+                 procedure_id : 1797175818459081305
+                 type_code : 14
+                 code : |1-
+                  procédure WLR_SourceVersPage(*)  : boolean
+                  //
+                  	RETOUR = Faux
+                  //
+                  	RENVOYER Vrai
+                  //
+                  CAS ERREUR:
+                      ErreurPropage
+                 type : 458752
+               -
+                 name : Vérifie
+                 internal_properties : CQAAAAkAAABhlpXn/9N1GL4BziplSJYI+E1rMRgy8cmfFXAl2s4SMOSF9kvZyrwrnMzL9bLd0ddl27e+DqXzidxpxamQc/Dotf07SUT/MAZLjFzP1WsKPx5xvpUDpqcKUeuqEHYDgMQUIBDzNJfT5nb4XWOKIcU2yIp17APOuD0ARGZjMLHtBzw7uG7lsQu3jUa9+m4=
+                 procedure_id : 1797175818459146841
+                 type_code : 14
+                 code : |1-
+                  // ============================================================================
+                  // @brief
+                  // Vérifie la validité du code de sécurité fourni par l'utilisateur à l'aide 
+                  // d'un mécanisme CAPTCHA et réagit en fonction du résultat.
+                  //
+                  // @details
+                  // Cette procédure compare le code de sécurité saisi par l'utilisateur avec le CAPTCHA généré. 
+                  // Si la validation échoue, un message d'erreur est affiché, le champ de saisie est réinitialisé, 
+                  // et un nouveau CAPTCHA est généré. Si la validation réussit, la procédure retourne `Vrai`.
+                  //
+                  // @author
+                  // Charly CanDo
+                  //
+                  // @date
+                  // 2025-01-18
+                  //
+                  // @version
+                  // 1.1
+                  //
+                  // @return
+                  // - **Vrai** : Si le code CAPTCHA est validé avec succès.
+                  // - **Faux** : Si le code de sécurité est incorrect ou en cas d'échec.
+                  //
+                  // @error
+                  // - En cas d'erreur technique ou logique, la procédure déclenche `ErreurPropage`.
+                  // - Si la vérification échoue, un message d'erreur est affiché à l'utilisateur.
+                  //
+                  // @example
+                  // // Exemple d'utilisation de la procédure Vérifie
+                  // SI Vérifie() ALORS
+                  //     Info("Le code de sécurité est valide.")
+                  // SINON
+                  //     Erreur("Le code de sécurité est incorrect. Veuillez réessayer.")
+                  // FIN
+                  //
+                  // @note
+                  // - Cette procédure est conçue pour des formulaires nécessitant une validation par CAPTCHA.
+                  // - Si le code est incorrect, l'utilisateur est invité à réessayer avec un nouveau CAPTCHA.
+                  // - Le focus est automatiquement ramené au champ de saisie pour plus de commodité.
+                  //
+                  // @license
+                  // Apache License 2.0. Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+                  // ============================================================================
+                  procédure Vérifie() : boolean
+                  // Initialise la valeur de retour à `Faux` par défaut, indiquant qu'une validation incorrecte est anticipée.
+                      RETOUR = Faux
+                  
+                  // Vérifie si le code de sécurité saisi par l'utilisateur correspond au code CAPTCHA généré.
+                      SI PAS CaptchaVérifie(CAPTCHA, SAI_Code_de_sécurité) ALORS
+                  
+                  	// Réinitialise le CAPTCHA pour en générer un nouveau à afficher à l'utilisateur.
+                          CaptchaAffiche(CAPTCHA)
+                          
+                  	// Efface le contenu du champ de saisie pour permettre à l'utilisateur de saisir un nouveau code.
+                          SAI_Code_de_sécurité = ""
+                          
+                  	// Place le focus sur le champ de saisie pour améliorer l'expérience utilisateur.
+                          DonneFocus(SAI_Code_de_sécurité)
+                          
+                  	// Affiche un message d'erreur pour informer l'utilisateur que le code de sécurité est incorrect.
+                          ToastAfficheErreur(Vrai, "CAPTCHA: Erreur de saisie", "Code de sécurité incorrect.")
+                          
+                  	// Arrête l'exécution de la procédure et retourne `Faux` pour indiquer l'échec de la vérification.
+                          RETOUR
+                      FIN
+                  
+                  // Retourne `Vrai` pour indiquer que le code CAPTCHA a été validé avec succès.
+                      RENVOYER Vrai
+                  
+                  // Capture les erreurs survenues lors de la validation ou de l'exécution, et les propage pour un traitement ultérieur.
+                  CAS ERREUR:
+                      ErreurPropage
+                 type : 458752
+               -
+                 name : WLR_RAZ
+                 internal_properties : CQAAAAkAAABhlpXn/9N1GL4BziplSJYI+E1rMRgy8cmfFXAl2s4SMOSF9kvZyrwrnMzL9bLd0ddl27e+DqXzidxpxamQc/Dotf07SUT/MAZLjFzP1WsKPx5xvpUDpqcKUeuqEHYDgMQUIBDzNJfT5nb4XWOKIcU2yIp17APOuD0ARGZjMLHtBzw7uG7lsQu3jUa9+m4=
+                 procedure_id : 1797175818459212377
+                 type_code : 14
+                 code : |1-
+                  procédure WLR_RAZ(*)  : boolean
+                  //
+                  	RETOUR = Faux
+                  //
+                  	RENVOYER Vrai
+                  //
+                  CAS ERREUR:
+                      ErreurPropage
+                 type : 458752
+              templates :
+               -
+                 name : CMOD_CAPTCHA
+                 identifier : 0x18f0d9e29251ea97
+                 code_elements :
+                  internal_properties : CQAAAAkAAACfQ8RjoQa7W+PwgrXPZ/8Y6wsQwADmaW8MGS4AWvLLDs2xhmCdWwe7NUarXXrt5Haxd/NSSQX+0JS/dZE9ud7sOx/JVOiyI8l/KgxyiEVziPsLAm9pi0FwIts7u9f/GPNCKjoqEdHmWTXt
+                  type_code : 93
+                  alias : C1
+                  p_codes :
+                   -
+                     code : |1-
+                      
+                     type : 851968
+                   -
+                     code : |1-
+                      //Exécute le traitement défini dans le modèle
+                      ExécuteAncêtre
+                     type : 851980
+                   -
+                     code : |1-
+                      //Exécute le traitement défini dans le modèle
+                      ExécuteAncêtre
+                     type : 852019
+                   -
+                     code : |1-
+                      //Exécute le traitement défini dans le modèle
+                      ExécuteAncêtre
+                     type : 852018
+                   -
+                     code : |1-
+                      //Exécute le traitement défini dans le modèle
+                      ExécuteAncêtre
+                     type : 852298
+                     role : N
+                   -
+                     code : |1-
+                      //Exécute le traitement défini dans le modèle
+                      ExécuteAncêtre
+                     type : 851999
+                     role : N
+                   -
+                     code : |1-
+                      //Exécute le traitement défini dans le modèle
+                      ExécuteAncêtre
+                     type : 852202
+                   -
+                     type : 852227
+                     enabled : false
+                   -
+                     type : 1310979
+                     enabled : false
+                   -
+                     type : 852228
+                     role : N
+                     enabled : false
+                  templates :
+                   -
+                     name : CMOD_CAPTCHA
+                     identifier : 0x18f0d9e29252ea97
+                     code_elements :
+                      internal_properties : CQAAAAkAAACy0Cf52zLNW4+Jg9x9wVfUup1cH79vK9f5GgFTCD/HbhMkMmVbLf2IxvNTcPFw5JeEzDudHCnp/Osyh49HTNU9RA/K+hV9kWTZqHvevec9cqGRfXWCYh1PMBk8XkOyVq+u
+                      type_code : 93
+                      alias : C1
+                      p_codes :
+                       -
+                         code : |1-
+                          /*
+                          Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+                          <§cs:10§>
+                          Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+                          you may not use this file except in compliance with the License.<§cs:10§>
+                          You may obtain a copy of the License at<§cs:10§>
+                          <§cs:10§>
+                          http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+                          <§cs:10§>
+                          Unless required by applicable law or agreed to in writing, software<§cs:10§>
+                          distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+                          WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+                          See the License for the specific language governing permissions and<§cs:10§>
+                          limitations under the License.<§cs:10§>
+                          */
+                         type : 851968
+                       -
+                         code : |1-
+                          
+                         type : 851980
+                       -
+                         code : |1-
+                          
+                         type : 852019
+                       -
+                         code : |1-
+                          
+                         type : 852018
+                       -
+                         code : |1-
+                          
+                         type : 852298
+                         role : N
+                       -
+                         code : |1-
+                          
+                         type : 851999
+                         role : N
+                       -
+                         code : |1-
+                          PROCÉDURE DemandeMiseAjour(pclObjet est un objet dynamique = null, xProcédure est une procédure = null): boolean
+                          //
+                          	RETOUR = Faux
+                          //
+                          	si pas xProcédure = null ALORS xProcédure()
+                          //
+                          	RENVOYER Vrai
+                          //
+                          CAS ERREUR:
+                          	ToastAfficheErreur
+                         type : 852202
+                       -
+                         type : 852227
+                         enabled : false
+                       -
+                         type : 1310979
+                         enabled : false
+                       -
+                         type : 852228
+                         role : N
+                         enabled : false
+              procedure_templates : []
+              property_templates : []
+          type : 43
+          code_elements :
+           internal_properties : CQAAAAkAAAAvOyfpbFwaM1K97/o4ZrcBkZme+KZevbQ419qcmH9FhAL+A51t745aILkv/zocoLaZc3mjR2wYaG/4Jy6+4hUtSBFyNuJsZf+Z93iZu+bj4jA9pERAyBxRJFHO5sNdq5ZLRuCI6oWaMMkBv8D99yEHN2twSfseKKuxHFTcwhbCKJwpCWPOCjQxtV755g==
+           type_code : 93
+           alias : C16
+           p_codes :
+            -
+              code : |1-
+               
+              type : 851968
+            -
+              code : |1-
+               //Exécute le traitement défini dans le modèle
+               ExécuteAncêtre
+              type : 851980
+            -
+              code : |1-
+               //Exécute le traitement défini dans le modèle
+               ExécuteAncêtre
+              type : 852019
+            -
+              code : |1-
+               //Exécute le traitement défini dans le modèle
+               ExécuteAncêtre
+              type : 852018
+            -
+              code : |1-
+               //Exécute le traitement défini dans le modèle
+               ExécuteAncêtre
+              type : 852298
+              role : N
+            -
+              code : |1-
+               //Exécute le traitement défini dans le modèle
+               ExécuteAncêtre
+              type : 851999
+              role : N
+            -
+              code : |1-
+               //Exécute le traitement défini dans le modèle
+               ExécuteAncêtre
+              type : 852202
+            -
+              type : 852227
+              enabled : false
+            -
+              type : 1310979
+              enabled : false
+            -
+              type : 852228
+              role : N
+              enabled : false
+           procedures :
+            -
+              name : WLR_Initialisation
+              internal_properties : CQAAAAkAAABhlpXn/9N1GL4BziplSJYI+E1rMRgy8cmfFXAl2s4SMOSF9kvZyrwrnMzL9bLd0ddl27e+DqXzidxpxamQc/Dotf07SUT/MAZLjFzP1WsKPx5xvpUDpqcKUeuqEHYDgMQUIBDzNJfT5nb4XWOKIcU2yIp17APOuD0ARGZjMLHtBzw7uG7lsQu3jUa9+m4=
+              procedure_id : 1797175818458425945
+              type_code : 14
+              code : |1-
+               procédure WLR_Initialisation(*)  : boolean
+               //
+               	RETOUR = Faux
+               //
+               	RENVOYER Vrai
+               //
+               CAS ERREUR:
+                   ErreurPropage
+              type : 458752
+            -
+              name : WLR_DemandeMiseAJour
+              internal_properties : CQAAAAkAAABhlpXn/9N1GL4BziplSJYI+E1rMRgy8cmfFXAl2s4SMOSF9kvZyrwrnMzL9bLd0ddl27e+DqXzidxpxamQc/Dotf07SUT/MAZLjFzP1WsKPx5xvpUDpqcKUeuqEHYDgMQUIBDzNJfT5nb4XWOKIcU2yIp17APOuD0ARGZjMLHtBzw7uG7lsQu3jUa9+m4=
+              procedure_id : 1797175818458491481
+              type_code : 14
+              code : |1-
+               PROCÉDURE WLR_DemandeMiseAJour(*) : boolean
+               // Initialise la valeur de retour à `Faux`, indiquant que l'opération n'a pas encore réussi.
+               	RETOUR = Faux
+               // Exécute le traitement défini dans le modèle avec les paramètres passés, ici `MesParamètres`.
+               	ExécuteAncêtre(MesParamètres)
+               // Réinitialise la variable `SAI_Code_de_sécurité` à une chaîne vide, pour effacer le champ de saisie.
+               	SAI_Code_de_sécurité = ""
+               // Affiche un nouveau code de sécurité CAPTCHA.
+               	CaptchaAffiche(CAPTCHA)
+               //
+               	RENVOYER Vrai
+               //
+               CAS ERREUR:
+                   ErreurPropage
+              type : 458752
+              template_refs :
+               - 1797175818460457576
+            -
+              name : WLR_SourceVersPage
+              internal_properties : CQAAAAkAAABhlpXn/9N1GL4BziplSJYI+E1rMRgy8cmfFXAl2s4SMOSF9kvZyrwrnMzL9bLd0ddl27e+DqXzidxpxamQc/Dotf07SUT/MAZLjFzP1WsKPx5xvpUDpqcKUeuqEHYDgMQUIBDzNJfT5nb4XWOKIcU2yIp17APOuD0ARGZjMLHtBzw7uG7lsQu3jUa9+m4=
+              procedure_id : 1797175818458557017
+              type_code : 14
+              code : |1-
+               procédure WLR_SourceVersPage(*)  : boolean
+               //
+               	RETOUR = Faux
+               //
+               	RENVOYER Vrai
+               //
+               CAS ERREUR:
+                   ErreurPropage
+              type : 458752
+            -
+              name : WLR_PopupAffiche
+              internal_properties : CQAAAAkAAABhlpXn/9N1GL4BziplSJYI+E1rMRgy8cmfFXAl2s4SMOSF9kvZyrwrnMzL9bLd0ddl27e+DqXzidxpxamQc/Dotf07SUT/MAZLjFzP1WsKPx5xvpUDpqcKUeuqEHYDgMQUIBDzNJfT5nb4XWOKIcU2yIp17APOuD0ARGZjMLHtBzw7uG7lsQu3jUa9+m4=
+              procedure_id : 1797175818458622553
+              type_code : 14
+              code : |1-
+               // ============================================================================
+               // @brief Affiche une fenêtre popup avec des options prédéfinies et gère le focus sur un champ.
+               //
+               // @details
+               // Cette procédure affiche une fenêtre popup avec les options d'annulation (`popupAnnulable`) et de centrage (`popupCentre`).
+               // Si un champ de focus est spécifié, le focus est automatiquement donné à ce champ après l'affichage de la popup.
+               // En cas d'erreur, celle-ci est propagée via `ErreurPropage`.
+               //
+               // @author
+               // Charly CanDo
+               //
+               // @date
+               // 2025-01-19
+               //
+               // @version
+               // 1.1
+               //
+               // @param
+               // - sPopup (chaîne) : Nom de la popup à afficher.
+               // - xChamp_Focus (chaîne, facultatif) : Nom du champ sur lequel donner le focus après l'affichage de la popup.
+               //   Par défaut, aucun focus n'est donné.
+               //
+               // @return
+               // - Vrai : Si la fenêtre popup a été correctement affichée et le focus appliqué si spécifié.
+               // - Faux : En cas d'erreur.
+               //
+               // @error Gestion des erreurs :
+               // - Si une erreur survient lors de l'affichage de la popup ou de l'attribution du focus, elle est propagée via `ErreurPropage`.
+               //
+               // @example
+               //	// Exemple d'utilisation pour afficher une popup avec focus sur un champ
+               //	SI WLR_PopupAffiche("NomDeMaPopup", "NomDeMonChamp") ALORS
+               //	    Info("La popup a été affichée et le focus attribué.")
+               //	SINON
+               //	    Erreur("Échec lors de l'affichage de la popup ou de l'attribution du focus.")
+               //	FIN
+               //
+               // @note
+               // - La popup est affichée avec les options `popupAnnulable` et `popupCentre`.
+               // - Si le paramètre `xChamp_Focus` est une chaîne vide, aucun focus n'est appliqué.
+               // - Assurez-vous que `sPopup` correspond à une popup valide et que `xChamp_Focus`, s'il est spécifié, désigne un champ valide.
+               //
+               // @license
+               // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+               // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+               // ============================================================================
+               procédure WLR_PopupAffiche(sPopup <utile>, xChamp_Focus est une chaine <utile> = "", nOptionAffichage est un entier <utile> = popupAnnulable + popupCentre, *) : boolean
+               // Initialisation de la variable de retour.
+                   RETOUR = Faux
+               
+               // Affiche la popup avec les options d'annulation et de centrage.
+                   PopupAffiche(sPopup, nOptionAffichage)
+               
+               // Si un champ de focus est spécifié, attribue le focus à ce champ.
+                   SI PAS xChamp_Focus = "" ALORS
+               	// Donne le focus au champ spécifié.
+                       DonneFocus(xChamp_Focus)
+                   FIN
+               
+               // Retourne Vrai si tout s'est bien déroulé.
+                   RENVOYER Vrai
+               //
+               CAS ERREUR:
+                   ErreurPropage
+              type : 458752
+            -
+              name : WLR_RAZ
+              internal_properties : CQAAAAkAAABhlpXn/9N1GL4BziplSJYI+E1rMRgy8cmfFXAl2s4SMOSF9kvZyrwrnMzL9bLd0ddl27e+DqXzidxpxamQc/Dotf07SUT/MAZLjFzP1WsKPx5xvpUDpqcKUeuqEHYDgMQUIBDzNJfT5nb4XWOKIcU2yIp17APOuD0ARGZjMLHtBzw7uG7lsQu3jUa9+m4=
+              procedure_id : 1797175818458688089
+              type_code : 14
+              code : |1-
+               procédure WLR_RAZ(*)  : boolean
+               //
+               	RETOUR = Faux
+               //
+               	RENVOYER Vrai
+               //
+               CAS ERREUR:
+                   ErreurPropage
+              type : 458752
+            -
+              name : WLR_PopupFerme
+              internal_properties : CQAAAAkAAABhlpXn/9N1GL4BziplSJYI+E1rMRgy8cmfFXAl2s4SMOSF9kvZyrwrnMzL9bLd0ddl27e+DqXzidxpxamQc/Dotf07SUT/MAZLjFzP1WsKPx5xvpUDpqcKUeuqEHYDgMQUIBDzNJfT5nb4XWOKIcU2yIp17APOuD0ARGZjMLHtBzw7uG7lsQu3jUa9+m4=
+              procedure_id : 1797175818458753625
+              type_code : 14
+              code : |1-
+               procédure WLR_PopupFerme(): boolean
+               //
+               	RETOUR = Faux
+               //
+               	popupferme
+               //
+               	RENVOYER Vrai
+               //
+               CAS ERREUR:
+                   ErreurPropage 
+              type : 458752
+           templates :
+            -
+              name : CMOD_Dateset
+              identifier : 0x18f0d9e2922fea68
+              code_elements :
+               internal_properties : CQAAAAkAAAAaz3pOim1XFWZR5lSyOHEDZSGCPVaOuDHmzTLAKn7RG/v57xG1sEg9mBG9cKTXO7xBB6IIbJFYtCLPeViIj2cV0R5eFzA5hBy9e6KOUDrFOKfiOTBLOoDlwOWYYYC1hawyd6OciVsAZnfvJ1XUzeeDjHRtwKU+
+               type_code : 93
+               alias : C1
+               p_codes :
+                -
+                  code : |1-
+                   
+                  type : 851968
+                -
+                  code : |1-
+                   //Exécute le traitement défini dans le modèle
+                   ExécuteAncêtre
+                  type : 851980
+                -
+                  code : |1-
+                   //Exécute le traitement défini dans le modèle
+                   ExécuteAncêtre
+                  type : 852019
+                -
+                  code : |1-
+                   //Exécute le traitement défini dans le modèle
+                   ExécuteAncêtre
+                  type : 852018
+                -
+                  code : |1-
+                   //Exécute le traitement défini dans le modèle
+                   ExécuteAncêtre
+                  type : 852298
+                  role : N
+                -
+                  code : |1-
+                   //Exécute le traitement défini dans le modèle
+                   ExécuteAncêtre
+                  type : 851999
+                  role : N
+                -
+                  code : |1-
+                   //Exécute le traitement défini dans le modèle
+                   ExécuteAncêtre
+                  type : 852202
+                -
+                  type : 852227
+                  enabled : false
+                -
+                  type : 1310979
+                  enabled : false
+                -
+                  type : 852228
+                  role : N
+                  enabled : false
+               templates :
+                -
+                  name : CMOD_Dateset
+                  identifier : 0x18f0d9e29230ea68
+                  code_elements :
+                   internal_properties : CQAAAAkAAAC2+6SpXC3jUKMzgZrtVNJf0cTOKNe0bF2c0FcgmqeYt64OirnfRbGXWOQpCTMhigeAzGoL/W0hHDglXNyFTF+7Lr716mz5f1YMZtey2IAauvhehh2T6rdfn6B11ch7ZM5j2+73YZ/hiq7qaGvj/yMsCzg7BfE=
+                   type_code : 93
+                   alias : C1
+                   p_codes :
+                    -
+                      code : |1-
+                       
+                      type : 851968
+                    -
+                      code : |1-
+                       //Exécute le traitement défini dans le modèle
+                       ExécuteAncêtre
+                      type : 851980
+                    -
+                      code : |1-
+                       //Exécute le traitement défini dans le modèle
+                       ExécuteAncêtre
+                      type : 852019
+                    -
+                      code : |1-
+                       //Exécute le traitement défini dans le modèle
+                       ExécuteAncêtre
+                      type : 852018
+                    -
+                      code : |1-
+                       //Exécute le traitement défini dans le modèle
+                       ExécuteAncêtre
+                      type : 852298
+                      role : N
+                    -
+                      code : |1-
+                       //Exécute le traitement défini dans le modèle
+                       ExécuteAncêtre
+                      type : 851999
+                      role : N
+                    -
+                      code : |1-
+                       //Exécute le traitement défini dans le modèle
+                       ExécuteAncêtre
+                      type : 852202
+                    -
+                      type : 852227
+                      enabled : false
+                    -
+                      type : 1310979
+                      enabled : false
+                    -
+                      type : 852228
+                      role : N
+                      enabled : false
+                   templates :
+                    -
+                      name : CMOD_Dateset
+                      identifier : 0x18f0d9e29231ea68
+                      code_elements :
+                       internal_properties : CQAAAAkAAAAGtDG6jE63YPWJeDRnwO+yZKLtjCTmERym6jUGjC8C6ffV4oQr8iwPcWFeMoeW0xU8fY1+6tyWIVu48YmuULZeEq/sgvrDmcKKL8JOXu4YZCZhoyd1IvvtVauyC3aPrDYnPFHdZ3tT6vT/Ybnd
+                       type_code : 93
+                       alias : C1
+                       p_codes :
+                        -
+                          code : |1-
+                           
+                          type : 851968
+                        -
+                          code : |1-
+                           //Exécute le traitement défini dans le modèle
+                           ExécuteAncêtre
+                          type : 851980
+                        -
+                          code : |1-
+                           //Exécute le traitement défini dans le modèle
+                           ExécuteAncêtre
+                          type : 852019
+                        -
+                          code : |1-
+                           //Exécute le traitement défini dans le modèle
+                           ExécuteAncêtre
+                          type : 852018
+                        -
+                          code : |1-
+                           //Exécute le traitement défini dans le modèle
+                           ExécuteAncêtre
+                          type : 852298
+                          role : N
+                        -
+                          code : |1-
+                           //Exécute le traitement défini dans le modèle
+                           ExécuteAncêtre
+                          type : 851999
+                          role : N
+                        -
+                          code : |1-
+                           //Exécute le traitement défini dans le modèle
+                           ExécuteAncêtre
+                          type : 852202
+                        -
+                          type : 852227
+                          enabled : false
+                        -
+                          type : 1310979
+                          enabled : false
+                        -
+                          type : 852228
+                          role : N
+                          enabled : false
+                       templates :
+                        -
+                          name : CMOD_Dateset
+                          identifier : 0x18f0d9e29232ea68
+                          code_elements :
+                           internal_properties : CQAAAAkAAADvUIYpWtoAvV2jUgsWJpOpjgWN+rXXeww4E7TWIj9MfLEYRGw4yO7szT4OGkM8UEwBGGbyIL1oAuhKBH2SIgGcyksUMDYMOXdNPfkWpCF+U1SLQfNzwUEIEHdnY0SCer2zYSLV
+                           type_code : 93
+                           alias : C1
+                           p_codes :
+                            -
+                              code : |1-
+                               
+                              type : 851968
+                            -
+                              code : |1-
+                               //Exécute le traitement défini dans le modèle
+                               ExécuteAncêtre
+                              type : 851980
+                            -
+                              code : |1-
+                               //Exécute le traitement défini dans le modèle
+                               ExécuteAncêtre
+                              type : 852019
+                            -
+                              code : |1-
+                               //Exécute le traitement défini dans le modèle
+                               ExécuteAncêtre
+                              type : 852018
+                            -
+                              code : |1-
+                               //Exécute le traitement défini dans le modèle
+                               ExécuteAncêtre
+                              type : 852298
+                              role : N
+                            -
+                              code : |1-
+                               //Exécute le traitement défini dans le modèle
+                               ExécuteAncêtre
+                              type : 851999
+                              role : N
+                            -
+                              code : |1-
+                               //Exécute le traitement défini dans le modèle
+                               ExécuteAncêtre
+                              type : 852202
+                            -
+                              type : 852227
+                              enabled : false
+                            -
+                              type : 1310979
+                              enabled : false
+                            -
+                              type : 852228
+                              role : N
+                              enabled : false
+                           templates :
+                            -
+                              name : CMOD_Dateset
+                              identifier : 0x18f0d9e29233ea68
+                              code_elements :
+                               internal_properties : CQAAAAkAAACy0Cf52zLNW4+Jg9x9wVfUup1cH79vK9f5GgFTCD/HbhMkMmVbLf2IxvNTcPFw5JeEzDudHCnp/Osyh49HTNU9RA/K+hV9kWTZqHvevec9cqGRfXWCYh1PMBk8XkOyVq+u
+                               type_code : 93
+                               alias : C1
+                               p_codes :
+                                -
+                                  code : |1-
+                                   /*
+                                   Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+                                   <§cs:10§>
+                                   Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+                                   you may not use this file except in compliance with the License.<§cs:10§>
+                                   You may obtain a copy of the License at<§cs:10§>
+                                   <§cs:10§>
+                                   http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+                                   <§cs:10§>
+                                   Unless required by applicable law or agreed to in writing, software<§cs:10§>
+                                   distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+                                   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+                                   See the License for the specific language governing permissions and<§cs:10§>
+                                   limitations under the License.<§cs:10§>
+                                   */
+                                  type : 851968
+                                -
+                                  code : |1-
+                                   
+                                  type : 851980
+                                -
+                                  code : |1-
+                                   
+                                  type : 852019
+                                -
+                                  code : |1-
+                                   
+                                  type : 852018
+                                -
+                                  code : |1-
+                                   
+                                  type : 852298
+                                  role : N
+                                -
+                                  code : |1-
+                                   
+                                  type : 851999
+                                  role : N
+                                -
+                                  code : |1-
+                                   PROCÉDURE DemandeMiseAjour(pclObjet est un objet dynamique = null, xProcédure est une procédure = null): boolean
+                                   //
+                                   	RETOUR = Faux
+                                   //
+                                   	si pas xProcédure = null ALORS xProcédure()
+                                   //
+                                   	RENVOYER Vrai
+                                   //
+                                   CAS ERREUR:
+                                   	ToastAfficheErreur
+                                  type : 852202
+                                -
+                                  type : 852227
+                                  enabled : false
+                                -
+                                  type : 1310979
+                                  enabled : false
+                                -
+                                  type : 852228
+                                  role : N
+                                  enabled : false
+           procedure_templates :
+            -
+              name : WLR_DemandeMiseAJour
+              internal_properties : CQAAAAkAAAAUGUbHajtR7inhl+wDHhgVZ/KAbp3ykivaVlMMTjs0+1L2Yh0D3ZU//ET99efF1lNEHGI/UeWtNIzFKq6rEtEl6HjXjBI3oQzOqKWM9k6crPpgwJfhmEn9ueo7j4KxrpSpoSTBq1WbxJQAfh1ddbVCIdZZZ5M=
+              procedure_id : 1797175818460457576
+              type_code : 14
+              code : |1-
+               procédure WLR_DemandeMiseAJour(*) : boolean
+               //
+               	RETOUR = Faux
+               //
+               	RENVOYER Vrai
+               //
+               CAS ERREUR:
+                   ErreurPropage 
+              type : 458752
+           property_templates : []
+       type : 90
+       code_elements :
+        internal_properties : CQAAAAkAAAC7n1udwDCOV7YZ896cmptVBSVqtGKaaXCEi2q8IBedNJq+o91Nn+7SKKF3B7rc8H6Ju1Hrv6SAmM84l74Gig198EFSBuKsMeu9g5y953pHvkz5UCBs7Jg92G2i2v8Rb+JnklwE9rm2/I1dA+S5W0Uj05ckBT/S5Of9qOBIdkIehHgNZYeqdpiVKcJdeg==
+        type_code : 120
+        alias : C5
+        p_codes :
+         -
+           type : 852298
+           role : N
+         -
+           type : 851999
+           role : N
+         -
+           type : 852279
+           role : N
+         -
+           type : 852227
+           enabled : false
+         -
+           type : 1310979
+           enabled : false
+         -
+           type : 852228
+           role : N
+           enabled : false
+    type : 42
+    code_elements :
+     type_code : 92
+     alias : C1
+     p_codes :
+      -
+        code : |1-
+         
+        type : 851968
+      -
+        code : |1-
+         //Exécute le traitement défini dans le modèle
+         ExécuteAncêtre
+        type : 851980
+      -
+        code : |1-
+         //Exécute le traitement défini dans le modèle
+         ExécuteAncêtre
+        type : 852019
+      -
+        code : |1-
+         //Exécute le traitement défini dans le modèle
+         ExécuteAncêtre
+        type : 852018
+      -
+        code : |1-
+         //Exécute le traitement défini dans le modèle
+         ExécuteAncêtre
+        type : 852298
+        role : N
+      -
+        code : |1-
+         //Exécute le traitement défini dans le modèle
+         ExécuteAncêtre
+        type : 851999
+        role : N
+      -
+        code : |1-
+         //Exécute le traitement défini dans le modèle
+         ExécuteAncêtre
+        type : 852202
+      -
+        type : 852227
+        enabled : false
+      -
+        type : 1310979
+        enabled : false
+      -
+        type : 852228
+        role : N
+        enabled : false
+     templates :
+      -
+        name : WLR_WB_MDLC_Produit_EnModeTest_Dataset
+        identifier : 0x18f0d9e2921cea2a
+        code_elements :
+         internal_properties : CQAAAAkAAAAvOyfpbFwaM1K97/o4ZrcBkZme+KZevbQ419qcmH9FhAL+A51t745aILkv/zocoLaZc3mjR2wYaG/4Jy6+4hUtSBFyNuJsZf+Z93iZu+bj4jA9pERAyBxRJFHO5sNdq5ZLRuCI6oWaMMkBv8D99yEHN2twSfseKKuxHFTcwhbCKJwpCWPOCjQxtV755g==
+         type_code : 92
+         alias : C1
+         p_codes :
+          -
+            code : |1-
+             
+            type : 851968
+          -
+            code : |1-
+             //Exécute le traitement défini dans le modèle
+             ExécuteAncêtre
+            type : 851980
+          -
+            code : |1-
+             //Exécute le traitement défini dans le modèle
+             ExécuteAncêtre
+            type : 852019
+          -
+            code : |1-
+             //Exécute le traitement défini dans le modèle
+             ExécuteAncêtre
+            type : 852018
+          -
+            code : |1-
+             //Exécute le traitement défini dans le modèle
+             ExécuteAncêtre
+            type : 852298
+            role : N
+          -
+            code : |1-
+             //Exécute le traitement défini dans le modèle
+             ExécuteAncêtre
+            type : 851999
+            role : N
+          -
+            code : |1-
+             //Exécute le traitement défini dans le modèle
+             ExécuteAncêtre
+            type : 852202
+          -
+            type : 852227
+            enabled : false
+          -
+            type : 1310979
+            enabled : false
+          -
+            type : 852228
+            role : N
+            enabled : false
+         templates :
+          -
+            name : WLR_WB_MDLC_Produit_EnModeTest_Dataset
+            identifier : 0x18f0d9e2921dea2a
+            code_elements :
+             internal_properties : CQAAAAkAAACy0Cf52zLNW4+Jg9x9wVfUup1cH79vK9f5GgFTCD/HbhMkMmVbLf2IxvNTcPFw5JeEzDudHCnp/Osyh49HTNU9RA/K+hV9kWTZqHvevec9cqGRfXWCYh1PMBk8XkOyVq+u
+             type_code : 92
+             alias : C1
+             p_codes :
+              -
+                code : |1-
+                 /*
+                 Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+                 <§cs:10§>
+                 Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+                 you may not use this file except in compliance with the License.<§cs:10§>
+                 You may obtain a copy of the License at<§cs:10§>
+                 <§cs:10§>
+                 http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+                 <§cs:10§>
+                 Unless required by applicable law or agreed to in writing, software<§cs:10§>
+                 distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+                 WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+                 See the License for the specific language governing permissions and<§cs:10§>
+                 limitations under the License.<§cs:10§>
+                 */
+                type : 851968
+              -
+                code : |1-
+                 
+                type : 851980
+              -
+                code : |1-
+                 
+                type : 852019
+              -
+                code : |1-
+                 
+                type : 852018
+              -
+                code : |1-
+                 
+                type : 852298
+                role : N
+              -
+                code : |1-
+                 
+                type : 851999
+                role : N
+              -
+                code : |1-
+                 PROCÉDURE DemandeMiseAjour(pclObjet est un objet dynamique = null, xProcédure est une procédure = null): boolean
+                 //
+                 	RETOUR = Faux
+                 //
+                 	si pas xProcédure = null ALORS xProcédure()
+                 //
+                 	RENVOYER Vrai
+                 //
+                 CAS ERREUR:
+                 	ToastAfficheErreur
+                type : 852202
+              -
+                type : 852227
+                enabled : false
+              -
+                type : 1310979
+                enabled : false
+              -
+                type : 852228
+                role : N
+                enabled : false
+ type : 1
+ languages :
+  - fr-FR
+ code_elements :
+  type_code : 91
+  p_codes :
+   -
+     type : 852298
+     role : N
+   -
+     type : 851999
+     role : N
+   -
+     type : 852000
+     role : N
+   -
+     internal_properties : CQAAAAkAAADG7EYx945mW2f5mAXBhJRpHpUN1nY1gFZwx72yjzprZY7ceJP4DEtk6zYJd85fkRuDIM6G2QZRRQOaewcmb2fDK6myzP0DRecDJY9oGAcOtIsA7uk3oA==
+     type : 852167
+   -
+     type : 852169
+     role : N
+   -
+     type : 852225
+     role : N
+   -
+     internal_properties : CQAAAAkAAADG7EYx945mW2f5mAXBhJRpHpUN1nY1gFZwx72yjzprZY7ceJP4DEtk6zYJd85fkRuDIM6G2QZRRQOaewcmb2fDK6myzP0DRecDJY9oGAcOtIsA7uk3oA==
+     type : 852227
+   -
+     type : 1310979
+     enabled : false
+   -
+     type : 852228
+     role : N
+  procedures :
+   -
+     name : WLR_Initialisation
+     internal_properties : CQAAAAkAAABhlpXn/9N1GL4BziplSJYI+E1rMRgy8cmfFXAl2s4SMOSF9kvZyrwrnMzL9bLd0ddl27e+DqXzidxpxamQc/Dotf07SUT/MAZLjFzP1WsKPx5xvpUDpqcKUeuqEHYDgMQUIBDzNJfT5nb4XWOKIcU2yIp17APOuD0ARGZjMLHtBzw7uG7lsQu3jUa9+m4=
+     procedure_id : 1697108257660125331
+     type_code : 14
+     code : |1-
+      procédure WLR_Initialisation(*)  : boolean
+      //
+      	RETOUR = Faux
+      //
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : WLR_DemandeMiseAJour
+     internal_properties : CQAAAAkAAABhlpXn/9N1GL4BziplSJYI+E1rMRgy8cmfFXAl2s4SMOSF9kvZyrwrnMzL9bLd0ddl27e+DqXzidxpxamQc/Dotf07SUT/MAZLjFzP1WsKPx5xvpUDpqcKUeuqEHYDgMQUIBDzNJfT5nb4XWOKIcU2yIp17APOuD0ARGZjMLHtBzw7uG7lsQu3jUa9+m4=
+     procedure_id : 1697108257660190867
+     type_code : 14
+     code : |1-
+      procédure WLR_DemandeMiseAJour(*) : boolean
+      //
+      	RETOUR = Faux
+      //
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage 
+     type : 458752
+   -
+     name : WLR_SourceVersPage
+     internal_properties : CQAAAAkAAABhlpXn/9N1GL4BziplSJYI+E1rMRgy8cmfFXAl2s4SMOSF9kvZyrwrnMzL9bLd0ddl27e+DqXzidxpxamQc/Dotf07SUT/MAZLjFzP1WsKPx5xvpUDpqcKUeuqEHYDgMQUIBDzNJfT5nb4XWOKIcU2yIp17APOuD0ARGZjMLHtBzw7uG7lsQu3jUa9+m4=
+     procedure_id : 1697108257660256403
+     type_code : 14
+     code : |1-
+      procédure WLR_SourceVersPage(*)  : boolean
+      //
+      	RETOUR = Faux
+      //
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : WLR_RAZ
+     internal_properties : CQAAAAkAAABhlpXn/9N1GL4BziplSJYI+E1rMRgy8cmfFXAl2s4SMOSF9kvZyrwrnMzL9bLd0ddl27e+DqXzidxpxamQc/Dotf07SUT/MAZLjFzP1WsKPx5xvpUDpqcKUeuqEHYDgMQUIBDzNJfT5nb4XWOKIcU2yIp17APOuD0ARGZjMLHtBzw7uG7lsQu3jUa9+m4=
+     procedure_id : 1710845075269549512
+     type_code : 14
+     code : |1-
+      procédure WLR_RAZ(*)  : boolean
+      //
+      	RETOUR = Faux
+      //
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAABosNZWzsteSaI4Z6/Vlpgr6l7LDMrMYDZI4vkCzbBlohqJGKBMjRVlUpEoxfWPMG1EVxNQ4gaKn3s0hBYLj0To+Qs52ifCiLaze93nTYBEOUFxMuAFo5HgWjmPPHhAZAmJXG977atsimIAzBCovCAKx/V7/hQdc6Oa81wZJ5uRfQiNxq/g3ntSr5AUACh/Q+Wt2GQR
+  original_name : WLR_WB_MDLC_SansNom1
+resources :
+ string_res :
+  identifier : 0x178d56f8fb49c46b
+  internal_properties : CQAAAAkAAACJEIt2RMp8t1bA7tbVoSN0Cjk6IhdtHrHGsiNBUsqkNJS0tp52SCyjdEFbeE6az2/GBgIebque0k+Khg==
+webification :
+ internal_properties : CQAAAAkAAACYzxT95H3qP7nIys4LqA==
+custom_note :
+ internal_properties : CQAAAAkAAAC68/W0/adbG0nFCRhrE42B5HRnbDzVHaz86sSQyxlBk7I=

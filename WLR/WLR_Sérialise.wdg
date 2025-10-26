@@ -1,0 +1,226 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : WLR_Sérialise
+ major_version : 29
+ minor_version : 0
+ type : 7
+ description : ""
+ subtype : 0
+procedure_set :
+ identifier : 0x17c21ccd06babd73
+ internal_properties : CQAAAAkAAABGLu41kG7fjQV3iS4F72qmnKaNh5694reolNKIW0iw
+ code_elements :
+  type_code : 31
+  p_codes :
+   -
+     code : |1-
+      /*
+      	Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      	<§cs:10§>
+      	Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      	you may not use this file except in compliance with the License.<§cs:10§>
+      	You may obtain a copy of the License at<§cs:10§>
+      	<§cs:10§>
+      	http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      	<§cs:10§>
+      	Unless required by applicable law or agreed to in writing, software<§cs:10§>
+      	distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      	WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+      	See the License for the specific language governing permissions and<§cs:10§>
+      	limitations under the License.<§cs:10§>
+      */
+     type : 720896
+   -
+     code : |1-
+      
+     type : 720898
+  procedures :
+   -
+     name : SérialiseObjetVersJSON
+     procedure_id : 1711962475261050227
+     type_code : 15
+     code : |1-
+      // ============================================================================
+      // @brief Convertit un objet dynamique en JSON via une sérialisation XML intermédiaire.
+      // 
+      // @author 
+      // Charly CanDo
+      // 
+      // @date 
+      // 2024-12-22
+      // 
+      // @version 
+      // 1.0
+      // 
+      // @details 
+      // Cette procédure sérialise un objet dynamique en XML, puis convertit le document XML 
+      // obtenu en JSON. Cette méthode permet de contourner les limitations actuelles de 
+      // la sérialisation JSON directe dans les versions 2024/4 de Webdev et Windev.
+      //
+      // @param _pclObjet (objet dynamique) 
+      // L'objet à sérialiser. Ce paramètre doit être un objet valide et sérialisable.
+      //
+      // @return (JSON) 
+      // - Un objet JSON valide résultant de la conversion.
+      // - Un JSON vide si une erreur survient.
+      //
+      // @note 
+      // - Cette procédure utilise une sérialisation intermédiaire au format XML pour contourner 
+      //   les dysfonctionnements identifiés dans la version 2024/4 des outils Webdev et Windev.
+      // - En cas de problème, la procédure utilise `CAS ERREUR` pour gérer et propager les erreurs.
+      //
+      // @example 
+      //	// Exemple d'utilisation
+      // 		pclObjet est un objet dynamique
+      // 		xJSON est un json = SérialiseObjetVersJSON(pclObjet)
+      //
+      // @license 
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure SérialiseObjetVersJSON(_pclObjet est un objet dynamique) : JSON
+      //
+      	_ est un json
+      	retour = _
+      //
+      	renvoyer ChaîneVersJSON(XMLVersJSON(SérialiseObjetVersXML(_pclObjet)))
+      //
+      cas erreur:
+      	erreurpropage
+      
+      /*
+      	Dans la version 2024/4 de Webdev et Windev, la sérialisation JSON comporte des dysfonctionnements,<§cs:10§>
+      	une solution courante et d’effectuer la conversion en XML, puis en JSON.<§cs:10§>
+      	22/12/2024 : Charly CanDo<§cs:10§>
+      */
+     type : 458752
+   -
+     name : SérialiseObjetVersJSONChaîne
+     procedure_id : 1711962475261115763
+     type_code : 15
+     code : |1-
+      // ============================================================================
+      // @brief Sérialise un objet dynamique en une chaîne JSON.
+      // 
+      // @author 
+      // Charly CanDo
+      // 
+      // @date 
+      // 2024-
+      // 
+      // @version 
+      // 2025-01-12
+      // 
+      // @details 
+      // Cette procédure prend un objet dynamique, le sérialise au format JSON 
+      // et retourne une chaîne JSON formatée. En cas de problème lors de la sérialisation, 
+      // une gestion d'erreur via `CAS ERREUR` est mise en œuvre.
+      //
+      // @param _pclObjet (objet dynamique) 
+      // L'objet à sérialiser en JSON. Ce paramètre doit être un objet valide et sérialisable.
+      //
+      // @return (chaîne ANSI) 
+      // - Une chaîne JSON formatée si la sérialisation réussit.
+      // - Une chaîne vide "{}" si une erreur survient.
+      //
+      // @note 
+      // - Cette procédure repose sur `SérialiseObjetVersJSON` pour effectuer la conversion initiale.
+      // - La gestion des erreurs utilise `CAS ERREUR`, qui propage les erreurs détectées.
+      // - Le formatage de la chaîne JSON est influencé par le paramètre `psdMiseEnForme`.
+      //
+      // @example 
+      //	// Exemple d'utilisation
+      // 		pclObjet est un objet dynamique
+      // 		Trace(SérialiseObjetVersJSONChaîne(pclObjet))
+      //
+      // @license 
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure SérialiseObjetVersJSONChaîne(_pclObjet est un objet dynamique) : chaîne ANSI
+      //
+      	renvoyer JSONVersChaîne(SérialiseObjetVersJSON(_pclObjet), psdMiseEnForme)
+      //
+      CAS ERREUR:
+      //
+      	ErreurPropage
+      //
+      	renvoyer "{}"
+     type : 458752
+   -
+     name : SérialiseObjetVersXML
+     procedure_id : 1711962475261181299
+     type_code : 15
+     code : |1-
+      // ============================================================================
+      // @brief Sérialise un objet dynamique en un document XML (xmlDocument).
+      // 
+      // @author 
+      // Charly CanDo
+      // 
+      // @date 
+      // 2024-12-24
+      // 
+      // @version 
+      // 1.1
+      // 
+      // @details 
+      // Cette procédure prend un objet dynamique, le sérialise au format XML, 
+      // et retourne un document XML valide. La sérialisation utilise un buffer temporaire 
+      // pour stocker les données avant de les convertir en un document XML via XMLOuvre.
+      //
+      // @param _pclObjet (objet dynamique) 
+      // L'objet à sérialiser en XML. Ce paramètre doit être un objet valide et sérialisable.
+      //
+      // @return (xmlDocument) 
+      // - Un document XML correctement formaté si la sérialisation réussit.
+      // - Un xmlDocument vide si une erreur se produit.
+      //
+      // @note 
+      // - En cas de problème lors de la sérialisation ou de l'ouverture du document XML, 
+      //   la procédure propage l'erreur via `CAS ERREUR`.
+      // - L'objet passé en paramètre doit être non nul et correctement initialisé.
+      // - La procédure dépend de la disponibilité des fonctions Serialize et XMLOuvre.
+      //
+      // @example 
+      //
+      // Exemple d'utilisation
+      // pclObjet est un objet dynamique
+      // xmlDoc est un xmlDocument = SérialiseObjetVersXML(pclObjet)
+      //
+      // bufBuffer est un buffer
+      // Serialize(xmlDoc, bufBuffer, psdMiseEnForme + psdXMLAgrégé)
+      // Trace(AnsiVersUnicode(bufBuffer))
+      //
+      // @license 
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure prive SérialiseObjetVersXML(_pclObjet est un objet dynamique) : xmlDocument
+      //
+      	_xmlDocument est un xmlDocument
+      	retour = _xmlDocument
+      //
+      	bufBuffer est un buffer
+      //
+      	Serialize(_pclObjet, bufBuffer, psdXMLAgrégé)
+      //
+      	_xmlDocument = XMLOuvre(bufBuffer, depuisChaîne)
+      //
+      	renvoyer _xmlDocument
+      //
+      CAS ERREUR:
+      	ErreurPropage
+     type : 458752
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : WLRapti_COL_SansNom1
+resources :
+ string_res :
+  identifier : 0x17680d550015c513
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

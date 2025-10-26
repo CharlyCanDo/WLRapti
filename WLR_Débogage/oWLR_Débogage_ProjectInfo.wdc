@@ -1,0 +1,440 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : oWLR_Débogage_ProjectInfo
+ major_version : 29
+ minor_version : 0
+ type : 4
+ description : ""
+ subtype : 0
+class :
+ identifier : 0x18e945d37563a0ba
+ internal_properties : CQAAAAkAAAB2/vstTMCJbS/hlxjFxirSqKvCUuv8YxgpWyl7S3iA
+ code_elements :
+  type_code : 10
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may not use this file except in compliance with the License.<§cs:10§>
+      You may obtain a copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law or agreed to in writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+      See the License for the specific language governing permissions and<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+      
+      // https://doc.pcsoft.fr/fr-FR/?3064004
+      oWLR_Débogage_ProjectInfo est une Classe
+      	herite de oWLR_Débogage
+      //
+      privee
+      	<bloc ProjectInfo>
+      	// Adresse Internet définie lors de la création de l'exécutable, de la bibliothèque ou du composant.
+      		mp_AdresseInternet 				est une chaine, serialize = "m_AdresseInternet"
+      	// Adresse Internet définie lors de la création de l'exécutable, de la bibliothèque ou du composant.
+      		mp_AdresseInternetApplication	est une chaine, serialize = "m_AdresseInternetApplication"
+      	// Nom physique sans extension du fichier .WDD utilisé par le projet ou le composant.
+      		mp_Analyse						est une chaine, serialize = "m_Analyse"
+      	// Chemin du répertoire de données des Centres de Contrôle défini lors de la création de l'exécutable, de la bibliothèque ou du composant.
+      		mp_CheminDonnéesCC				est une chaine, serialize = "m_CheminDonnéesCC"
+      	// Chemin du répertoire de données des Centres de Contrôle défini lors de la création de l'exécutable, de la bibliothèque ou du composant.
+      		mp_CheminDonnéesCCApplication	est une chaine, serialize = "m_CheminDonnéesCCApplication"
+      	// Nom de la configuration de projet qui a permis de générer l'exécutable ou le composant en cours d'exécution.
+      		mp_Configuration				est une chaine, serialize = "m_Configuration"
+      	// 	Copyright défini lors de la création de l'exécutable.
+      		mp_Copyright					est une chaine, serialize = "m_Copyright"
+      	// Date de génération de la bibliothèque (WDL) de l'application ou du composant.
+      		mp_DateGénération				est une chaine, serialize = "m_DateGénération"
+      	// Description de la société définie lors de la création de l'exécutable.
+      		mp_Description					est une chaine, serialize = "m_Description"
+      	// Émail défini lors de la création de l'exécutable, de la bibliothèque ou du composant.
+      		mp_Email						est une chaine, serialize = "m_Email"
+      	// Émail défini lors de la création de l'exécutable, de la bibliothèque ou du composant.
+      		mp_EmailApplication				est une chaine, serialize = "m_EmailApplication"
+      	// Nom de l'exécutable spécifié lors de la création de l'exécutable.
+      		mp_NomEXE						est une chaîne, serialize = "m_NomEXE"
+      	// Nom du projet
+      		mp_NomProjet					est une chaine, serialize = "m_NomProjet"
+      	// Nom du projet dans lequel est appelée la fonction ProjetInfo.
+      		mp_NomProjetCourant				est une chaine, serialize = "m_NomProjetCourant"
+      	// Nom réel du site déployé (cas d'un site WEBDEV lors d'un déploiement multi-site).
+      		mp_NomSiteDéployé				est une chaîne, serialize = "m_NomSiteDéployé"
+      	// Numéro de contexte de la page à afficher dans le fichier d'aide des nouveautés.
+      		mp_NouveautésContexteAide		est une chaine, serialize = "m_NouveautésContexteAide"
+      	// 	Nom du fichier d'aide des nouveautés.
+      		mp_NouveautésNomAide			est une chaine, serialize = "m_NouveautésNomAide"
+      	// Chemin dans la base de registre dans lequel il est possible de sauver des informations spécifiques au projet.
+      		mp_Registre						est une chaine, serialize = "m_Registre"
+      	// Nom de la société spécifié lors de la création de l'exécutable.
+      		mp_Société						est une chaine, serialize = "m_Société"	
+      	<FIN>
+      fin
+     type : 131072
+   -
+     code : |1-
+      
+     type : 131074
+  procedures :
+   -
+     name : Constructeur
+     procedure_id : 1795042700993798330
+     type_code : 27
+     code : |1-
+      procédure Constructeur()
+      //
+      	oWLR_Débogage:'Constructeur'(WLR_Débogage_Type_Project)
+      //
+      	:mp_AdresseInternet 			= projectinfo(piAdresseInternet)
+      	:mp_AdresseInternetApplication	= projectinfo(piAdresseInternetApplication)
+      	:mp_Analyse						= ProjectInfo(piAnalyse)
+      //	:mp_Analyse_Version				= ""
+      //	:mp_CheminDonnéesCC				= ProjectInfo(piCheminDonnéesCC	)
+      //	:mp_CheminDonnéesCCApplication	= ProjectInfo(piCheminDonnéesCCApplication)
+      	:mp_Configuration				= ProjectInfo(piConfiguration)
+      	:mp_Copyright					= ProjectInfo(piCopyright)
+      	:mp_DateGénération				= ProjectInfo(piDateGénération)
+      	:mp_Description					= ProjectInfo(piDescription)
+      	:mp_Email						= ProjectInfo(piEmail)
+      	:mp_EmailApplication			= ProjectInfo(piEmailApplication)
+      	:mp_NomEXE						= ProjectInfo(piNomEXE)
+      	:mp_NomProjet					= ProjectInfo(piNomProjet)
+      	:mp_NomProjetCourant			= ProjectInfo(piNomProjetCourant)
+      	:mp_NomSiteDéployé				= ProjectInfo(piNomSiteDéployé)
+      <compile si TypeConfiguration=ApplicationWindows>
+      	:mp_NouveautésContexteAide		= ProjectInfo(piNouveautésContexteAide)	
+      <fin>
+      <COMPILE SI TypeConfiguration=ApplicationWindows>
+      	:mp_NouveautésNomAide			= ProjectInfo(piNouveautésNomAide)
+      <fin>
+      	:mp_Registre					= ProjectInfo(piRegistre)
+      	:mp_Société						= ProjectInfo(piSociété)
+      //
+      cas erreur:
+      	erreurpropage
+     type : 589824
+   -
+     name : Destructeur
+     procedure_id : 1795042700993863866
+     type_code : 28
+     code : |1-
+      procédure Destructeur()
+     type : 655360
+   -
+     name : VersJSON
+     procedure_id : 1795341386209282673
+     type_code : 12
+     code : |1-
+      procédure publique globale VersJSON() : JSON
+      //
+      	_ est un json
+      	retour = _
+      //
+      	cWLR_Débogage_ProjectInfo est un oWLR_Débogage_ProjectInfo
+      //
+      	renvoyer cWLR_Débogage_ProjectInfo.SérialiseVersJSON()
+      //
+      cas erreur:
+      	erreurpropage
+     type : 458752
+  properties :
+   -
+     name : m_AdresseInternet
+     identifier : 0x18e9473f75672d71
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_AdresseInternet() : chaîne Unicode
+         	renvoyer :mp_AdresseInternet
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_AdresseInternetApplication
+     identifier : 0x18e9474375683d4f
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_AdresseInternetApplication() : chaîne Unicode
+         	renvoyer :mp_AdresseInternetApplication
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_Analyse
+     identifier : 0x18e947487569502c
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_Analyse() : chaîne Unicode
+         	renvoyer :mp_Analyse
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_CheminDonnéesCC
+     identifier : 0x18e9474c756a600a
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_CheminDonnéesCC() : chaîne Unicode
+         	renvoyer :mp_CheminDonnéesCC
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_CheminDonnéesCCApplication
+     identifier : 0x18e94750756b7094
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_CheminDonnéesCCApplication() : chaîne Unicode
+         	renvoyer :mp_CheminDonnéesCCApplication
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_Configuration
+     identifier : 0x18e94755756c82b5
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_Configuration() : chaîne Unicode
+         	renvoyer :mp_Configuration
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_Copyright
+     identifier : 0x18e94759756d933f
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_Copyright() : chaîne Unicode
+         	renvoyer :mp_Copyright
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : mp_DateGénération
+     identifier : 0x18e9475e756ea689
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique mp_DateGénération() : chaîne Unicode
+         	renvoyer :mp_DateGénération
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_Description
+     identifier : 0x18e94765756fc0d7
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_Description() : chaîne Unicode
+         	renvoyer :mp_Description
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_Email
+     identifier : 0x18e947697570d0c5
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_Email() : chaîne Unicode
+         	renvoyer :mp_Email
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_EmailApplication
+     identifier : 0x18e947747571fde0
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_EmailApplication() : chaîne Unicode
+         	renvoyer :mp_EmailApplication
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_NomEXE
+     identifier : 0x18e9477875720d51
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_NomEXE() : chaîne Unicode
+         	renvoyer :mp_NomEXE
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : mp_NomProjet
+     identifier : 0x18e9477c75731d11
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique mp_NomProjet() : chaîne Unicode
+         
+         renvoyer :mp_NomProjet
+        type : 1966080
+     template_refs : []
+   -
+     name : m_NomProjetCourant
+     identifier : 0x18e9478275743387
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_NomProjetCourant() : chaîne Unicode
+         	renvoyer :mp_NomProjetCourant
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_NomSiteDéployé
+     identifier : 0x18e947867575422d
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_NomSiteDéployé() : chaîne Unicode
+         	renvoyer :mp_NomSiteDéployé
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_NouveautésContexteAide
+     identifier : 0x18e9478975765085
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_NouveautésContexteAide() : chaîne Unicode
+         	renvoyer :mp_NouveautésContexteAide
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_NouveautésNomAide
+     identifier : 0x18e9478e75776257
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_NouveautésNomAide() : chaîne Unicode
+         	renvoyer :mp_NouveautésNomAide
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_Registre
+     identifier : 0x18e9479275787061
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_Registre() : chaîne Unicode
+         	renvoyer :mp_Registre
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_Société
+     identifier : 0x18e9479675798139
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_Société() : chaîne Unicode
+         	renvoyer :mp_Société
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : Classe1
+resources :
+ string_res :
+  identifier : 0x18e945cc756082a3
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

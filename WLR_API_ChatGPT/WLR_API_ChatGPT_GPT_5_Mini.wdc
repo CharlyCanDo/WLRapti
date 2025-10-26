@@ -1,0 +1,131 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : WLR_API_ChatGPT_GPT_5_Mini
+ major_version : 29
+ minor_version : 0
+ type : 4
+ description : ""
+ subtype : 0
+class :
+ identifier : 0x18fb1e9be0d0cb87
+ internal_properties : CQAAAAkAAAB2/vstTMCJbS/hlxjFxirSqKvCUuv8YxgpWyl7S3iA
+ code_elements :
+  type_code : 10
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may NOT Use This file except IN compliance WITH the License.<§cs:10§>
+      You may obtain À copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law OR agreed TO IN writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS of ANY KIND, either express OR implied.<§cs:10§>
+      See the License FOR the specific language governing permissions AND<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+      
+      WLR_API_ChatGPT_GPT_5_Mini est une Classe
+      	hérite de WLR_API_ChatGPT_v1_responses
+      FIN
+     type : 131072
+   -
+     code : |1-
+      
+     type : 131074
+  procedures :
+   -
+     name : Constructeur
+     procedure_id : 1800066130905320327
+     type_code : 27
+     code : |1-
+      procédure Constructeur(sOPENAI_API_KEY est une chaine ansi = WLR_OpenAI.OPENAI_API_KEY)
+      //
+      	WLR_API_ChatGPT_v1_responses:'Constructeur'("gpt-5-mini", sOPENAI_API_KEY)
+      //
+      cas erreur:
+      	erreurpropage
+     type : 589824
+   -
+     name : Destructeur
+     procedure_id : 1800066130905385863
+     type_code : 28
+     code : |1-
+      procédure Destructeur()
+     type : 655360
+  properties :
+   -
+     name : Description
+     identifier : 0x18fb1e9be0d1cb87
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+          procédure virtual Description()  : chaîne Unicode
+         //
+         	RETOUR = [
+         	�⚡ Modèle : gpt-5-mini
+         
+         	@brief
+         		gpt-5-mini est la version compacte, rapide et économique du modèle gpt-5.
+         		Il conserve une grande partie de la puissance de raisonnement du modèle principal tout en offrant une latence réduite et un coût bien inférieur, idéal pour les applications à fort trafic ou les services IA temps réel.
+         	
+         	@details	
+         		Repose sur la même architecture que gpt-5, mais allégée et optimisée pour un usage intensif à faible coût.	
+         		Gère le texte, les images et les requêtes multimodales simples, tout en maintenant une excellente compréhension contextuelle.
+         		Fenêtre contextuelle étendue (jusqu’à 128 000 tokens), assurant une continuité et une cohérence élevée sur de longues interactions.
+         	
+         		Convient parfaitement aux cas d’usage suivants :
+         	
+         		Chatbots interactifs à faible latence,
+         			Agents conversationnels embarqués ou mobiles,
+         			Analyse rapide de texte ou documents courts,	
+         			Pré-analyse de contenu avant traitement par gpt-5,
+         			Automatisation légère et microservices.
+         			Sa vitesse d’exécution est environ 3 à 4 fois supérieure à celle de gpt-5, tout en conservant un haut niveau de qualité.
+         	
+         		Recommandé pour les intégrations SaaS, les services API publics et les assistants virtuels nécessitant des réponses immédiates.
+         	
+         	@tarification indicative (2025-10)	
+         		Type	Prix (1 000 tokens)
+         		Entrée	≈ 0,0005 $
+         		Sortie	≈ 0,002 $
+         		
+         	@note
+         		gpt-5-mini est le choix optimal pour les applications en production nécessitant une grande réactivité et un coût réduit.
+         		Il reprend la logique adaptative de gpt-5 tout en sacrifiant légèrement la profondeur de raisonnement pour un gain considérable de performance et de stabilité.
+         		
+         		C’est le modèle recommandé pour :		
+         			les services client automatisés,		
+         			les assistants web et applications mobiles,
+         		
+         		les traitements simultanés à grande échelle.
+         		Sa fiabilité et son efficacité en font le modèle d’équilibre idéal entre gpt-4o-mini et gpt-5.
+         	]
+         //
+         CAS ERREUR:
+         	ErreurPropage
+         	RENVOYER ""
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : Classe1
+resources :
+ string_res :
+  identifier : 0x18fb1e9ce0d4cfcd
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

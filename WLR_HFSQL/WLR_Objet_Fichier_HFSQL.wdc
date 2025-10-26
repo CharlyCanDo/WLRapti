@@ -1,0 +1,490 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : WLR_Objet_Fichier_HFSQL
+ major_version : 29
+ minor_version : 0
+ type : 4
+ description : ""
+ subtype : 0
+class :
+ identifier : 0x177449352f77dadb
+ internal_properties : CQAAAAkAAAB2/vstTMCJbS/hlxjFxirSqKvCUuv8YxgpWyl7S3iA
+ code_elements :
+  type_code : 10
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may not use this file except in compliance with the License.<§cs:10§>
+      You may obtain a copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law or agreed to in writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+      See the License for the specific language governing permissions and<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+      
+      WLR_Objet_Fichier_HFSQL est une Classe
+      	herite de WLR_Objet_Fichier
+      fin
+     type : 131072
+   -
+     code : |1-
+      
+     type : 131074
+  procedures :
+   -
+     name : Constructeur
+     procedure_id : 1690056252949322475
+     type_code : 27
+     code : |1-
+      procédure Constructeur()
+     type : 589824
+   -
+     name : Constructeur
+     procedure_id : 1690056252949322475
+     type_code : 27
+     code : |1-
+      // ============================================================================
+      // @brief
+      // Initialise un objet en fonction de son identifiant primaire ou crée un nouvel enregistrement.
+      //
+      // @details
+      // Cette méthode initialise un objet en fonction de son identifiant primaire (`xIDPrimaire`) :
+      // - Si un identifiant primaire valide est fourni :
+      //   - L'enregistrement correspondant est recherché dans le fichier mappé.
+      //   - Si l'enregistrement est trouvé, les membres de l'objet sont initialisés avec ses valeurs.
+      //   - Si aucun enregistrement n'est trouvé, une erreur est déclenchée.
+      // - Si l'identifiant primaire est invalide ou nul :
+      //   - L'objet est considéré comme un nouvel enregistrement, et les valeurs par défaut de la description de l'analyse du fichier sont appliquées.
+      //
+      // En cas d'erreur, une erreur est capturée et propagée pour éviter une interruption.
+      //
+      // @auteur
+      // Charly CanDo
+      //
+      // @date
+      // 2025-01-19
+      //
+      // @version
+      // 1.3
+      //
+      // @param
+      // - **xIDPrimaire** (*UUID ou Entier*) : Identifiant primaire pour rechercher un enregistrement ou indiquer un nouvel objet.
+      //
+      // @return
+      // Aucun retour explicite. L'objet est initialisé en fonction des paramètres.
+      //
+      // @error
+      // - Une erreur est levée et propagée si :
+      //   - L'identifiant primaire fourni est valide mais aucun enregistrement correspondant n'est trouvé.
+      //   - Une autre erreur survient lors de l'initialisation.
+      //
+      // @example
+      // // Exemple d'utilisation
+      // MonObjet = allouer un MaClasse(UUID_MonEnregistrement)
+      // SI MonObjet <> Null ALORS
+      //    Info("L'objet a été initialisé avec succès.")
+      // SINON
+      //    Erreur("Échec de l'initialisation de l'objet.")
+      // FIN
+      //
+      // @note
+      // - Les valeurs par défaut sont appliquées uniquement si l'identifiant primaire est invalide ou nul.
+      // - En cas de succès, les membres de l'objet sont automatiquement synchronisés avec les rubriques de l'enregistrement.
+      //
+      // @license
+      // Apache License 2.0. Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure Constructeur(local xIDPrimaire est une chaine)
+      // Vérifie si l'identifiant primaire est invalide ou correspond à une nouvelle entrée
+          SI (VérifieUUID(xIDPrimaire) _AND_ xIDPrimaire DANS (Nil_UUID, Nil_UUID_256)) _OU_ Val(xIDPrimaire = 0) ALORS
+      	// Applique les valeurs par défaut pour un nouvel enregistrement.
+      	// Ces valeurs sont définies dans la description du fichier de données dans l'éditeur d'analyses.
+              HRAZ(:AttributMapping)     		
+          SINON
+      	// Recherche dans le fichier mappé en fonction de la clé primaire fournie.
+              HLitRecherche(:AttributMapping, :AttributMappingCléUnique, xIDPrimaire, hIdentique)
+              
+      	// Déclenche une erreur si aucun enregistrement correspondant n'est trouvé alors qu'un identifiant valide est fourni.
+              SI PAS HTrouve ALORS 
+                  ErreurDéclenche(1, "L'identifiant primaire '[%xIDPrimaire%]' du fichier '[%:AttributMapping%]' n'a pas été trouvé.")
+                  RETOUR	
+              FIN
+          FIN
+      
+      // Transfère les valeurs des rubriques de l'enregistrement vers les membres de l'objet.
+          FichierVersMémoire(objet, :AttributMapping)
+      
+      CAS ERREUR:
+          ErreurPropage
+     type : 589825
+   -
+     name : Destructeur
+     procedure_id : 1690056252949388011
+     type_code : 28
+     code : |1-
+      procédure Destructeur()
+     type : 655360
+   -
+     name : Enregistre
+     procedure_id : 1690065564823187574
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      //
+      // Redéfinition de la méthode WLR_Objet_Fichier.Enregistre
+      //
+      // @brief
+      // Enregistre un objet dans le fichier mappé en respectant les étapes de traitement spécifiques.
+      //
+      // @details
+      // Cette méthode redéfinit `WLR_Objet_Fichier.Enregistre` pour gérer l'enregistrement d'un objet dans le fichier 
+      // de données mappé. Les étapes principales incluent :
+      // 1. Appel des triggers applicatifs avant l'enregistrement pour préparer les données ou effectuer des vérifications.
+      // 2. Enregistrement de l'objet dans le fichier via HFSQL (mise à jour ou ajout selon l'état de l'enregistrement).
+      // 3. Appel des triggers applicatifs après l'enregistrement pour des actions supplémentaires.
+      //
+      // Chaque étape est encapsulée dans des blocs distincts :
+      // - **Triggers applicatifs avant** : Appelle `Enregistre_Trigger_Avant`.
+      // - **Bloc HFSQL** : Recherche, met à jour ou ajoute l'enregistrement.
+      // - **Triggers applicatifs après** : Appelle `Enregistre_Trigger_Après`.
+      //
+      // En cas d'erreur, une exception est capturée et propagée pour permettre un traitement approprié.
+      //
+      // @auteur
+      // Charly CanDo
+      //
+      // @date
+      // 2025-01-10
+      //
+      // @version
+      // 1.1
+      //
+      // @return
+      // - **Vrai** : Si l'enregistrement est effectué avec succès.
+      // - **Faux** : En cas d'échec.
+      //
+      // @error
+      // - Une erreur est levée et propagée si une erreur survient lors de l'exécution des triggers ou du moteur HFSQL.
+      //
+      // @example
+      // // Exemple d'utilisation
+      // SI MonObjet.Enregistre() ALORS
+      //    Info("L'objet a été enregistré avec succès.")
+      // SINON
+      //    Erreur("Échec de l'enregistrement de l'objet.")
+      // FIN
+      //
+      // @note
+      // - La méthode appelle les triggers applicatifs pour étendre les traitements avant et après l'enregistrement.
+      // - Le fichier mappé est automatiquement mis à jour après chaque opération HFSQL (ajout ou mise à jour).
+      //
+      // @license
+      // Apache License 2.0. Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      PROCÉDURE VIRTUAL Enregistre() : boolean
+      // Initialisation du retour par défaut à Faux (échec de l'enregistrement).  
+      	RETOUR = Faux
+      // Bloc pour les triggers applicatifs avant l'enregistrement. 
+      	<BLOC Trigger applicatifs (1/2)>
+      		:Enregistre_Trigger_Avant()
+      	<FIN>
+      // Bloc de gestion du moteur HFSQL
+      	<BLOC HFSQL>
+      	// Recherche de l'objet dans le fichier mappé en utilisant la clé unique.  
+      		HlitRecherche(:AttributMapping, :AttributMappingCléUnique, :AttributMappingCléUniqueValeur, hIdentique)
+      	// Enregistrement de l'objet en mémoire dans le fichier mappé.  
+      		MémoireVersFichier(objet, :AttributMapping)
+      	// Si l'objet est trouvé dans le fichier, il est mis à jour, sinon il est ajouté.  
+      		SI HTrouve ALORS
+      		// Mise à jour de l'enregistrement existant  
+      			HModifie(:AttributMapping)
+      		SINON
+      		// Ajout d'un nouvel enregistrement 
+      			HAjoute(:AttributMapping)
+      		FIN
+      	// Mise à jour de l'objet en mémoire après l'enregistrement dans le fichier mappé.  
+      		FichierVersMémoire(objet, :AttributMapping)
+      	<FIN>
+      // Bloc pour les triggers applicatifs après l'enregistrement.  
+      	<BLOC Trigger applicatifs (1/2)>
+      		:Enregistre_Trigger_Aprés()
+      	<FIN>
+      // Si tout s'est bien passé, retourne Vrai pour indiquer un succès.
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+      	ErreurPropage
+     type : 458752
+   -
+     name : Enregistre_Trigger_Aprés_ParDéfaut
+     procedure_id : 1690065594888031417
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      //
+      // Redéfinition de la méthode WLR_Objet_Fichier.Enregistre_Trigger_Aprés_ParDéfaut
+      //
+      // @brief
+      // Met à jour l'attribut "ParDefaut" d'un enregistrement après son enregistrement.
+      //
+      // @details
+      // Cette méthode redéfinit `WLR_Objet_Fichier.Enregistre_Trigger_Après_ParDéfaut` pour gérer 
+      // la logique d'attribut "ParDefaut" après l'enregistrement d'un objet. 
+      // Les étapes principales sont :
+      // 1. Vérification si la variable `m_ParDefaut` est définie dans la structure de l'objet.
+      // 2. Si l'attribut est actif (`Vrai`), une requête SQL est exécutée pour réinitialiser la colonne 
+      //    "ParDefaut" dans tous les enregistrements sauf celui actuellement traité.
+      // 3. Libération des ressources utilisées.
+      //
+      // En cas d'erreur, une erreur est capturée et propagée pour permettre un traitement ultérieur.
+      //
+      // @auteur
+      // Charly CanDo
+      //
+      // @date
+      // 2025-01-10
+      //
+      // @version
+      // 1.0
+      //
+      // @return
+      // - **Vrai** : Si l'attribut "ParDefaut" a été mis à jour avec succès.
+      // - **Faux** : En cas d'échec.
+      //
+      // @error
+      // - Une erreur est levée et propagée si une erreur survient lors de l'exécution de la requête SQL.
+      //
+      // @example
+      // // Exemple d'utilisation
+      // SI MonObjet.Enregistre_Trigger_Après_ParDéfaut() ALORS
+      //    Info("L'attribut 'ParDefaut' a été mis à jour avec succès.")
+      // SINON
+      //    Erreur("Échec lors de la mise à jour de l'attribut 'ParDefaut'.")
+      // FIN
+      //
+      // @note
+      // - Cette méthode s'assure qu'un seul enregistrement est marqué comme "ParDefaut".
+      // - Tous les autres enregistrements ont leur attribut "ParDefaut" réinitialisé à 0.
+      // - La méthode utilise une requête SQL pour garantir l'intégrité des données.
+      //
+      // @license
+      // Apache License 2.0. Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      PROCÉDURE VIRTUAL privee Enregistre_Trigger_Aprés_ParDéfaut() : boolean
+      // Initialise la valeur de retour à Faux pour indiquer une erreur par défaut.
+          RETOUR = Faux
+      // Récupère la définition de l'objet courant à partir de sa variable associée.
+          xDéfinition est une Définition = RécupèreDéfinition(objet)
+      // Vérifie si la variable ":m_ParDefaut" est présente dans la définition de l'objet et définie comme active (Vrai) 
+          SI TableauCherche(xDéfinition..Variable, tcLinéaire, ":Nom", "m_ParDefaut") <> -1 _AND_ {":m_ParDefaut", indVariable} = Vrai ALORS
+      	// Initialise une source de données pour exécuter les opérations nécessaires sur la base.
+              sdSourceDonnée est une Source de Données
+          // Exécute une requête SQL pour réinitialiser la colonne "ParDefaut" (hors de l'enregistrement courant).
+              HExécuteRequêteSQL(sdSourceDonnée, hVérifieIntégrité + hVérifieDoublon,
+              [
+                  UPDATE
+                      [%:AttributMapping%]
+                  SET
+                      ParDefaut = 0
+                  where
+                      [%:AttributMapping%].[%:AttributMappingCléUnique%] <> '[%:AttributMappingCléUniqueValeur%]'
+              ])
+      	// Annule la déclaration de la source de données pour libérer les ressources utilisées.
+              sdSourceDonnée.AnnuleDéclaration()
+          FIN
+      // Retourne Vrai pour indiquer que l'opération a été effectuée avec succès.
+          RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : Enregistre_Trigger_Avant_Indice
+     procedure_id : 1690065624952874743
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      //
+      // Redéfinition de la méthode WLR_Objet_Fichier.Enregistre_Trigger_Avant_Indice
+      //
+      // @brief
+      // Met à jour automatiquement l'indice d'un enregistrement avant son enregistrement.
+      //
+      // @details
+      // Cette méthode redéfinit `WLR_Objet_Fichier.Enregistre_Trigger_Avant_Indice` pour vérifier 
+      // et mettre à jour l'indice (`m_Indice`) d'un enregistrement avant qu'il ne soit enregistré. 
+      // Les étapes principales sont :
+      // 1. Vérification si la variable `m_Indice` est définie dans la structure de l'objet.
+      // 2. Si l'indice actuel est égal à zéro, exécution d'une requête SQL pour récupérer 
+      //    la valeur maximale de la colonne `Indice`.
+      // 3. Incrémentation de la valeur maximale pour définir un nouvel indice unique.
+      //
+      // En cas d'erreur, l'erreur est capturée et propagée.
+      //
+      // @auteur
+      // Charly CanDo
+      //
+      // @date
+      // 2025-01-10
+      //
+      // @version
+      // 1.0
+      //
+      // @return
+      // - **Vrai** : Si l'indice a été mis à jour ou si aucune mise à jour n'était nécessaire.
+      // - **Faux** : En cas d'échec.
+      //
+      // @error
+      // - Une exception est levée et propagée si une erreur survient lors de l'exécution de la requête SQL.
+      //
+      // @example
+      // // Exemple d'utilisation
+      // SI MonObjet.Enregistre_Trigger_Avant_Indice() ALORS
+      //    Info("L'indice a été mis à jour avec succès.")
+      // SINON
+      //    Erreur("Échec lors de la mise à jour de l'indice.")
+      // FIN
+      //
+      // @note
+      // - La méthode utilise une requête SQL pour déterminer le prochain indice unique.
+      // - L'indice est incrémenté uniquement si sa valeur initiale est zéro.
+      //
+      // @license
+      // Apache License 2.0. Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      PROCÉDURE VIRTUAL privee Enregistre_Trigger_Avant_Indice() : boolean
+      // Initialise la valeur de retour à Faux pour indiquer une erreur par défaut.
+      	RETOUR = Faux
+      // Récupère la définition de l'objet courant.
+      	xDéfinition est une Définition = RécupèreDéfinition(objet)
+      // Vérifie si la variable "m_Indice" est présente dans la définition et si l'indice actuel est égal à zéro.
+      	SI TableauCherche(xDéfinition..Variable, tcLinéaire, ":Nom", "m_Indice") <> -1 _AND_ {":m_Indice", indVariable} = 0 ALORS
+      	// Déclare une source de données pour exécuter une requête SQL.
+      		sdSourceDonnée est une Source de Données
+      	// Exécute une requête SQL pour récupérer la valeur maximale de la colonne "Indice" dans le fichier mappé.
+      		HExécuteRequêteSQL(sdSourceDonnée, hRequêteDéfaut,
+      		[
+      			SELECT
+      				Max(Indice) as Indice
+      			FROM
+      				[%:AttributMapping%]	
+      		])
+      	// Incrémente la valeur maximale pour définir le nouvel indice.
+      		{":m_Indice", indVariable} = sdSourceDonnée.Indice + 1
+      	//
+      		sdSourceDonnée.AnnuleDéclaration()
+      	FIN
+      // Retourne Vrai pour indiquer que la procédure s'est exécutée avec succès.
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : Supprime
+     internal_properties : CQAAAAkAAABEZAZwFcH2aWGOIRA9BOUn0OfGoDr7asCR2Jy81xars+QZjLxAOSX5T1lMb+dVoZJAvVYxeIATlhRSsmk4crBbhPzCtXXiRGsRk4dGM2iQ5QQ4te9jh+y7ehNz0zzFDXz62OGY7zE/VCbwb3ax2nq5qUlI5lCUHQHF29+5oOxQHF6HWUclWZHOXJ5XouvoHHA6D5j+apO/nmF7qkP92QtQpAIsysQAweIK3zs7ED+6mjH7cw/t8tsCeP/I8w==
+     procedure_id : 1690066187593722285
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      //
+      // Redéfinition de la méthode WLR_Objet_Fichier.Supprime
+      //
+      // @brief
+      // Supprime un enregistrement de la base de données en respectant les contraintes définies.
+      //
+      // @details
+      // Cette méthode redéfinit `WLR_Objet_Fichier.Supprime` pour effectuer la suppression d'un enregistrement 
+      // dans la base de données associée. Elle vérifie les contraintes avant de procéder à la suppression, notamment :
+      // - Si l'élément est défini comme élément par défaut (`:m_ParDefaut`), la suppression est bloquée.
+      // - Si l'enregistrement n'existe pas dans la base de données, la méthode retourne immédiatement `Faux`.
+      //
+      // Une fois les vérifications effectuées, l'enregistrement est supprimé, la mémoire associée est réinitialisée,
+      // et les modifications sont sauvegardées pour garantir une synchronisation complète.
+      //
+      // @auteur
+      // Charly CanDo
+      //
+      // @date
+      // 2025-01-10
+      //
+      // @version
+      // 1.0
+      //
+      // @return
+      // - **Vrai** : Si la suppression est effectuée avec succès.
+      // - **Faux** : Si la suppression échoue pour une raison quelconque.
+      //
+      // @error
+      // - **715** : L'élément ne peut pas être supprimé car il est défini comme élément par défaut.
+      // - Une erreur est levée et propagée si une autre erreur survient.
+      //
+      // @example
+      // // Exemple d'utilisation
+      // SI MonObjet.Supprime() ALORS
+      //    Info("L'objet a été supprimé avec succès.")
+      // SINON
+      //    Erreur("Échec de la suppression de l'objet.")
+      // FIN
+      //
+      // @note
+      // - Cette méthode empêche la suppression des éléments marqués comme par défaut (`:m_ParDefaut`).
+      // - Les zones mémoire associées sont réinitialisées après suppression pour éviter tout conflit.
+      //
+      // @license
+      // Apache License 2.0. Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      PROCÉDURE virtual Supprime()  : boolean
+      // Initialise la valeur de retour à `Faux`, indiquant un échec par défaut de l'opération de suppression.
+          RETOUR = Faux
+      
+      // Récupère la définition de l'objet courant à partir de sa variable associée, pour accéder aux informations de configuration.
+          xDéfinition est une Définition = RécupèreDéfinition(objet)
+      
+      // Vérifie si l'attribut `:m_ParDefaut` est présent et défini comme actif (Vrai). Si c'est le cas, la suppression est bloquée.
+      // Un message d'erreur clair est retourné pour guider l'utilisateur.
+          SI TableauCherche(xDéfinition..Variable, tcLinéaire, ":Nom", "m_ParDefaut") <> -1 _AND_ {":m_ParDefaut", indVariable} = Vrai ALORS
+              ErreurDéclenche(715, "Impossible de supprimer cet élément car il est défini comme élément par défaut. Veuillez attribuer un autre élément comme par défaut avant de procéder à sa suppression.")
+              RETOUR    	
+          FIN
+      
+      // Recherche l'enregistrement dans le fichier de données mappé en utilisant la clé unique. Si l'enregistrement est introuvable, retourne `Faux`.
+          HRecherche(:AttributMapping, :AttributMappingCléUnique, :AttributMappingCléUniqueValeur, hIdentique) 
+          SI PAS HTrouve ALORS RETOUR
+      
+      // Supprime l'enregistrement trouvé dans le fichier mappé.
+          HSupprime(:AttributMapping, HNumEnr(:AttributMapping))
+      
+      // Réinitialise les zones mémoires associées au fichier mappé pour garantir une synchronisation correcte après suppression.
+          HRAZ(:AttributMapping)
+      
+      // Sauvegarde les modifications du fichier mappé dans l'objet mémoire pour persistance des changements.
+          FichierVersMémoire(objet, :AttributMapping)
+      
+      // Si toutes les étapes sont réussies, retourne `Vrai`, indiquant que l'opération de suppression a été effectuée avec succès.
+          RENVOYER Vrai
+      
+      // Gestion des erreurs : propage toute erreurs levée pour traitement ultérieur.
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : Classe1
+resources :
+ string_res :
+  identifier : 0x1773f81a161708d7
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

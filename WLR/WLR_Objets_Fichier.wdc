@@ -1,0 +1,503 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : WLR_Objets_Fichier
+ major_version : 29
+ minor_version : 0
+ type : 4
+ description : ""
+ subtype : 0
+class :
+ identifier : 0x177449ba2f89e5af
+ internal_properties : CQAAAAkAAAB2/vstTMCJbS/hlxjFxirSqKvCUuv8YxgpWyl7S3iA
+ code_elements :
+  type_code : 10
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may not use this file except in compliance with the License.<§cs:10§>
+      You may obtain a copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law or agreed to in writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+      See the License for the specific language governing permissions and<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+      
+      WLR_Objets_Fichier est une Classe
+      	hérite de WLR_Objets
+      	hérite de WLR_Extension_Définition_Fichier_Hérite
+      //
+      PRIVÉE
+      //
+      	m_pclRequête est un WLR_Requête dynamique
+      fin
+     type : 131072
+   -
+     code : |1-
+      
+     type : 131074
+  procedures :
+   -
+     name : Constructeur
+     procedure_id : 1690056824181155247
+     type_code : 27
+     code : |1-
+      procédure Constructeur(sAttributMapping est une chaine, sTableauTrieMembre est une chaine = "DepuisAnalyse")
+      // Appelle le constructeur de la classe parente WLR_Objets avec le mapping d’attributs fourni.
+      	WLR_Objets:'Constructeur'(sAttributMapping)
+      	
+      // Appelle le constructeur de la classe parente WLR_Extension_Définition_Fichier_Hérite pour initialiser la structure des définitions de fichier.
+      	WLR_Extension_Définition_Fichier_Hérite:'Constructeur'(sAttributMapping)
+      	
+      // Si la valeur du membre de tri est "DepuisAnalyse", récupère automatiquement la chaîne de tri générée à partir des rubriques de l’analyse via m_Trie_Colonne.
+      	SI sTableauTrieMembre ~= "DepuisAnalyse" ALORS
+      		:m_TableauTrieMembre = :AttributDéfinitionFichier.m_pclRubriques.m_Trie_Colonne
+      	SINON
+      // Sinon, assigne directement la valeur passée en paramètre.
+      		:m_TableauTrieMembre = sTableauTrieMembre
+      	FIN
+      
+      // Propage toute erreur survenue lors de la construction de l’objet.
+      CAS ERREUR:
+          ErreurPropage
+     type : 589824
+   -
+     name : Destructeur
+     procedure_id : 1690056824181220783
+     type_code : 28
+     code : |1-
+      procédure Destructeur()
+     type : 655360
+   -
+     name : Requête_Execute
+     procedure_id : 1690057743306008976
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief
+      // Prépare et exécute une requête SQL en fonction des données définies.
+      //
+      // @details
+      // Cette procédure sélectionne la méthode d'exécution appropriée pour une requête SQL :
+      // - Si une requête paramétrée (`:m_Requête.m_REQ`) est définie, son code SQL est utilisé.
+      // - Si un code SQL direct (`:m_Requête.m_CodeSQL`) est spécifié, il est exécuté directement.
+      // 
+      // Si aucune méthode valide n'est définie, une erreur explicite est déclenchée.
+      // La procédure transmet ensuite le code SQL à `Requête_Execute_CodeSQL` pour son exécution.
+      //
+      // @author
+      // Charly CanDo
+      //
+      // @date
+      // 2025-01-10
+      //
+      // @version
+      // 1.4
+      //
+      // @return
+      // - **Nombre d'occurrences** : Si la requête est exécutée avec succès.
+      // - **-1** : En cas d'échec.
+      //
+      // @error
+      // - Aucune méthode d'exécution valide définie :
+      //   - Ni requête paramétrée (`:m_Requête.m_REQ`).
+      //   - Ni code SQL direct (`:m_Requête.m_CodeSQL`).
+      // - Erreurs HFSQL lors de l'exécution ou du traitement des résultats.
+      //
+      // @example
+      // // Exemple d'utilisation
+      // SI Requête_Execute() > 0 ALORS
+      //    Info("Requête exécutée avec succès, résultats traités.")
+      // SINON
+      //    Erreur("Erreur lors de l'exécution de la requête.")
+      // FIN
+      //
+      // @note
+      // - Vérifie automatiquement la méthode d'exécution valide (requête ou SQL direct).
+      // - Propage les erreurs rencontrées pour un traitement ultérieur.
+      //
+      // @license
+      // Apache License 2.0. Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure abstraite Requête_Execute() : entier
+     type : 458752
+   -
+     name : Requête_Prépare
+     procedure_id : 1690059817777006507
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief
+      // Prépare une requête SQL en associant les paramètres définis à leurs valeurs.
+      //
+      // @details
+      // Cette procédure associe automatiquement les paramètres définis dans 
+      // `:m_Requête.m_Paramètres.m_tab` à leur valeur correspondante dans la source SQL.
+      // Seuls les paramètres ayant une valeur non vide (`m_Valeur`) sont pris en compte.
+      //
+      // En cas d'erreur, la procédure capture et propage l'exception pour permettre
+      // un traitement ultérieur.
+      //
+      // @version
+      // 1.3
+      //
+      // @return
+      // - **Vrai** : Si tous les paramètres ont été correctement associés.
+      // - **Faux** : En cas d'échec.
+      //
+      // @error
+      // - Une exception est déclenchée si une erreur survient lors de l'association des paramètres.
+      // - Les erreurs sont propagées pour un traitement ultérieur.
+      //
+      // @example
+      // // Exemple d'utilisation
+      // SI Requête_Prépare() ALORS
+      //    Info("Requête préparée avec succès.")
+      // SINON
+      //    Erreur("Échec de la préparation de la requête.")
+      // FIN
+      //
+      // @note
+      // - Seuls les paramètres ayant une valeur non vide (`m_Valeur`) sont associés.
+      // - Les erreurs rencontrées lors de l'association des paramètres sont propagées.
+      //
+      // @license
+      // Apache License 2.0. Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure Requête_Prépare(pclWLR_Requête est un WLR_Requête dynamique = :m_requete) : boolean
+      // Initialisation de la valeur de retour à Faux (indique un échec par défaut).
+          RETOUR = Faux
+      
+      <BLOC Étape 1 : Association des paramètres>
+      	// Parcourt tous les paramètres définis dans `:m_Requête.m_Paramètres.m_tab`.
+      	// Seuls les paramètres ayant une valeur non vide (`m_Valeur`) sont traités.
+      	    POUR TOUT cParamètre DE pclWLR_Requête.m_Paramètres.m_tab AVEC cParamètre.m_Valeur <> ""
+      	    // Associe la valeur du paramètre à son nom correspondant dans la source SQL.
+      	        {":pclWLR_Requête.m_CodeSQLSourceDonnée.[%cParamètre.m_Nom%]"} = cParamètre.m_Valeur
+      	    FIN
+      <FIN>
+      
+      // Retourne Vrai pour indiquer que la préparation s'est déroulée avec succès.
+          RENVOYER Vrai
+      
+      // Gestion des erreurs : capture et propage les exceptions rencontrées.
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : Charge
+     procedure_id : 1690087061004177183
+     type_code : 12
+     code : |1-
+      procédure abstraite Charge(pclWLR_Requête est un WLR_Requête dynamique) : entier
+     type : 458752
+   -
+     name : Charge_Activer
+     procedure_id : 1690087129733172826
+     type_code : 12
+     code : |1-
+      procédure protégée abstraite Charge_Activer() : boolean
+     type : 458752
+   -
+     name : Charge_Tout
+     procedure_id : 1690087176987327396
+     type_code : 12
+     code : |1-
+      procédure protégée abstraite Charge_Tout() : boolean
+     type : 458752
+   -
+     name : Cherche_Depuis_Rubrique
+     procedure_id : 1690087237126385698
+     type_code : 12
+     code : |1-
+      procédure protegee abstraite Cherche_Depuis_Rubrique(sRubrique est une chaine, vValeur = vrai) : ?
+     type : 458752
+   -
+     name : Cherche_ParDéfaut
+     procedure_id : 1690087275790537514
+     type_code : 12
+     code : |1-
+      procédure protégée abstraite Cherche_ParDéfaut() : ?
+     type : 458752
+   -
+     name : Charge_Depuis_Rubrique
+     procedure_id : 1690088332372727420
+     type_code : 12
+     code : |1-
+      procédure protégée abstraite Charge_Depuis_Rubrique(sRubrique est une chaine, local sValeur est une chaine = 1, bAllocationDynamique est un boolean = faux) : boolean
+     type : 458752
+   -
+     name : Cherche
+     internal_properties : CQAAAAkAAABF/H5N0T01Xc2HLbtqrr/zd60+TOekBP3xubjHar8nGJeT55FwAwQzw0YmlVqNdOq36XtuE34fumc3YXjfgbu4Rt0w5FwZN9jefAVR5fhxghm/UKraqktr0vrZEqhibeXQNbfiLJuK47H6B/5s7l1XDjcNZxRn582F9jRcnCBPJB2TmmBwncSKai5j6pSPO4NxzcAeMSeIxmSSQ3386kV8pq36lHD8D2rbl/EHCxSrBJJYaxCsuhr96w==
+     procedure_id : 1690099873728287513
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief
+      // Recherche un objet dans la base de données à partir de son identifiant primaire.
+      //
+      // @details
+      // Cette méthode redéfinit `WLR_Objets.Cherche` pour effectuer une recherche basée 
+      // sur l'identifiant primaire (`xIDPrimaire`) fourni. La procédure suit les étapes suivantes :
+      // - Réinitialisation de l'objet cible (`m_objet`) pour garantir une recherche propre.
+      // - Assignation de l'identifiant primaire (`xIDPrimaire`) à l'objet.
+      // - Appel de la méthode de recherche pour localiser l'objet correspondant.
+      //
+      // En cas d'erreur, une exception est capturée et propagée pour permettre un traitement approprié.
+      //
+      // @auteur
+      // Charly CanDo
+      //
+      // @date
+      // 2025-01-10
+      //
+      // @version
+      // 1.0
+      //
+      // @return
+      // - L'objet correspondant à l'identifiant primaire s'il est trouvé.
+      // - `Null` si l'objet n'est pas trouvé ou en cas d'échec.
+      //
+      // @error
+      // - Une exception est déclenchée si une erreur survient lors de la recherche.
+      // - Les erreurs sont propagées pour un traitement ultérieur.
+      //
+      // @example
+      // // Exemple d'utilisation
+      // ObjetCherché = Cherche(123)
+      // SI ObjetCherché <> Null ALORS
+      //    Info("Objet trouvé :", ObjetCherché)
+      // SINON
+      //    Erreur("Objet introuvable pour l'ID fourni.")
+      // FIN
+      //
+      // @note
+      // - La variable associée à l'objet est réinitialisée avant la recherche pour éviter les conflits.
+      // - L'identifiant primaire doit être valide et correspondre à une entrée existante dans la base.
+      //
+      // @license
+      // Apache License 2.0. Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      PROCÉDURE virtuelle Cherche(xIDPrimaire) : ?
+      // Initialisation de la valeur de retour à Null.
+          RETOUR = Null 
+      // Réinitialisation de la variable associée à l'objet (m_objet) pour garantir une recherche propre.  
+      	VariableRAZ({":m_objet", indVariable})
+      // Assignation de l'IDPrimaire passé en paramètre à l'objet.  	
+          {":m_objet", indVariable}:AttributMappingCléUniqueValeur = xIDPrimaire 
+       // Appel à la fonction de recherche pour trouver l'objet à l'aide de l'identifiant primaire.     
+          RENVOYER :Cherche({":m_objet", indVariable}) 
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : Cherche
+     internal_properties : CQAAAAkAAACrurqRLzk1ICvg7vI/k+EuMbztfaogSnOFGkfZG/f2gtYUmWw47o5Oaj7Bsdl3yMT07s3KFWhDDx+HdMpxsg8E0jK1g1duOsvb/ZG91QznK4cFN6xCxUmIdVmT/MJt+g04kdA6Vf+N7lm4/pZvj+yViEPw22Hn6DbhrseAC0V+gFez/Yh7x1l7Fo56XJtsNomLmYlijMHF2wjqNged1TaqMNNDQvUMtv3luTgP9k3u+HqxEby0JlfIjbU=
+     procedure_id : 1690099873728287513
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief
+      // Recherche un objet dans un tableau dynamique ou le charge depuis une rubrique.
+      //
+      // @details
+      // Cette procédure effectue une recherche en deux étapes :
+      // 1. Recherche dans le tableau dynamique `m_tab` en utilisant une correspondance linéaire basée sur la clé unique de l'objet.
+      // 2. Si l'objet n'est pas trouvé dans `m_tab`, il est chargé directement depuis la rubrique associée.
+      //
+      // Les étapes de recherche s'arrêtent dès que l'objet est trouvé ou après la tentative de chargement.
+      //
+      // @auteur
+      // Charly CanDo
+      //
+      // @date
+      // 2025-01-10
+      //
+      // @version
+      // 1.0
+      //
+      // @param
+      // - **_pclObjet** (*objet dynamique*) : L'objet à rechercher, contenant sa clé unique et sa valeur associée.
+      //
+      // @return
+      // - **Objet trouvé** : Si l'objet est localisé dans le tableau ou après le chargement.
+      // - **Null** : Si l'objet n'est pas trouvé.
+      //
+      // @error
+      // - Les erreurs survenant lors de la recherche ou du chargement sont propagées via `ErreurPropage`.
+      //
+      // @example
+      // // Exemple d'utilisation
+      // pclObjet est un objet dynamique
+      // pclObjet:AttributMappingCléUnique = "ID"
+      // pclObjet:AttributMappingCléUniqueValeur = 42
+      // SI Cherche(pclObjet) <> Null ALORS
+      //    Info("Objet trouvé !")
+      // SINON
+      //    Erreur("Objet introuvable.")
+      // FIN
+      //
+      // @note
+      // - La recherche est basée sur la clé unique de l'objet (_pclObjet:AttributMappingCléUnique).
+      // - Si la recherche échoue dans `m_tab`, la méthode `Charge_Depuis_Rubrique` est utilisée pour tenter un chargement.
+      //
+      // @license
+      // Apache License 2.0. Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure virtuelle Cherche(_pclObjet est un objet dynamique) : ?
+      // Initialise la valeur de retour à `Null`, indiquant que la recherche n'a pas encore trouvé d'objet.
+          RETOUR = Null
+      
+      // Boucle permettant deux tentatives : recherche dans le tableau et tentative de chargement.
+          BOUCLE(2)
+      	// Recherche l'objet dans le tableau dynamique `m_tab` en utilisant une recherche linéaire.
+              nI est un entier = TableauCherche({":m_tab", indVariable}, tcLinéaire, "m_" + _pclObjet:AttributMappingCléUnique, _pclObjet:AttributMappingCléUniqueValeur)
+              
+          // Si l'objet est trouvé, retourne l'objet correspondant depuis `m_tab`.
+              SI nI <> -1 ALORS
+                  RENVOYER {":m_tab[[%nI%]]", indVariable}
+              FIN
+      
+          // Passe à l'étape suivante si l'objet n'a pas été trouvé dans `m_tab`.
+              CONTINUE:    
+              // Tente de charger l'objet depuis la rubrique en utilisant sa clé unique et sa valeur.
+      	        :Charge_Depuis_Rubrique(_pclObjet:AttributMappingCléUnique, _pclObjet:AttributMappingCléUniqueValeur)
+          FIN
+      
+      // Gestion des erreurs : propage les erreurs rencontrées.
+      CAS ERREUR:
+          ErreurPropage
+     type : 458753
+   -
+     name : Charge_Requête_Execute
+     procedure_id : 1691448200031065550
+     type_code : 12
+     code : |1-
+      procédure abstraite Charge_Requête_Execute(pclWLR_Requête est un WLR_Requête dynamique = :m_requete) : boolean
+     type : 458752
+   -
+     name : Recherche_FullText
+     procedure_id : 1699291459277085542
+     type_code : 12
+     code : |1-
+      procédure protégée Recherche_FullText(sValeur est une chaine <utile>, nLimit est un entier <utile> = 100, nOffset est un entier <utile> = 0) : boolean
+      //
+      	retour = faux
+      //
+      	dbgAssertion(Faux, "Cette fonction doit être surchargée pour être utilisée correctement. Veuillez surcharger cette procédure.")
+      // Gestion des erreurs : propage les erreurs rencontrées.
+      CAS ERREUR:
+          ErreurPropage	
+     type : 458752
+   -
+     name : Charge_Sauf
+     procedure_id : 1794927258091224445
+     type_code : 12
+     code : |1-
+      procédure protegee Charge_Sauf(tabIDPrimaires <utile>) : booléen
+      //
+      	RETOUR = Faux
+      //
+      	dbgAssertion(Faux, "Cette fonction doit être surchargée pour être utilisée correctement. Veuillez surcharger cette procédure.")
+      // Gestion des erreurs : propage les erreurs rencontrées.
+      CAS ERREUR:
+          ErreurPropage	
+     type : 458752
+  properties :
+   -
+     name : m_Requête
+     identifier : 0x17744b642fbe6467
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         // ============================================================================
+         // @brief
+         // Retourne l'objet de type `WLR_Requête` associé à la classe.
+         //
+         // @details
+         // Cette méthode retourne l'objet `:m_pclRequête` associé à la classe. 
+         // Si l'objet n'a pas encore été initialisé (valeur `Null`), il est créé dynamiquement en mémoire.
+         // 
+         // En cas d'erreur, une exception est capturée et propagée. Si une erreur est rencontrée, 
+         // la méthode retourne un nouvel objet `WLR_Requête` pour éviter une interruption.
+         //
+         // @auteur
+         // Charly CanDo
+         //
+         // @date
+         // 2025-01-10
+         //
+         // @version
+         // 1.0
+         //
+         // @return
+         // - Un objet de type `WLR_Requête`.
+         // - Un nouvel objet de type `WLR_Requête` en cas d'erreur.
+         //
+         // @error
+         // - Une exception est propagée si une erreur survient lors de l'exécution.
+         //
+         // @example
+         // // Exemple d'utilisation
+         // Requête = m_Requête()
+         // SI Requête <> Null ALORS
+         //    Info("L'objet Requête a été retourné avec succès.")
+         // SINON
+         //    Erreur("Échec lors de l'obtention de l'objet Requête.")
+         // FIN
+         //
+         // @note
+         // - Si l'objet `:m_pclRequête` est déjà initialisé, il est retourné sans nouvelle allocation.
+         // - En cas d'erreur, un nouvel objet est créé pour garantir le bon fonctionnement.
+         //
+         // @license
+         // Apache License 2.0. Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         procédure publique m_Requête() : WLR_Requête
+         // Vérifie si l'objet `:m_pclRequête` est null (non initialisé).
+             SI :m_pclRequête = Null ALORS
+             // Si l'objet est null, alloue un nouvel objet de type `WLR_Requête`.
+                 :m_pclRequête = allouer un WLR_Requête
+             FIN
+         
+         // Retourne l'objet `:m_pclRequête`.
+             RENVOYER :m_pclRequête
+         
+         // Gestion des erreurs : capture et propage les exceptions rencontrées.
+         CAS ERREUR:
+             ErreurPropage
+         
+         // En cas d'erreur, retourne un nouvel objet de type `WLR_Requête`.
+             RENVOYER allouer un WLR_Requête
+        type : 1966080
+      -
+        code : |1-
+         procédure publique m_Requête(_pclRequête est WLR_Requête)
+         //
+         	:m_pclRequête = _pclRequête
+         //
+         CAS ERREUR:
+             ErreurPropage 
+        type : 2031616
+     template_refs : []
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : Classe1
+resources :
+ string_res :
+  identifier : 0x177446c22e8d49b3
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

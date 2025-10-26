@@ -1,0 +1,138 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : Fournisseur_G
+ major_version : 29
+ minor_version : 0
+ type : 7
+ description : ""
+ subtype : 0
+procedure_set :
+ identifier : 0x178d207339fdce3b
+ internal_properties : CQAAAAkAAABGLu41kG7fjQV3iS4F72qmnKaNh5694reolNKIW0iw
+ code_elements :
+  type_code : 31
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may not use this file except in compliance with the License.<§cs:10§>
+      You may obtain a copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law or agreed to in writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+      See the License for the specific language governing permissions and<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+     type : 720896
+   -
+     code : |1-
+      
+     type : 720898
+  procedures :
+   -
+     name : Fournisseur_EnModeTest_Initialisation_Dataset
+     procedure_id : 1697048730466666552
+     type_code : 15
+     code : |1-
+      // ============================================================================
+      // @brief Initialise le dataset en mode test pour les fournisseurs.
+      //
+      // @details
+      // Cette procédure initialise les données fictives pour un environnement de test dédié 
+      // aux fournisseurs. Elle vérifie si l'application est en mode test avant d'effectuer les 
+      // opérations. En cas d'exécution hors mode test, une erreur est déclenchée et la procédure 
+      // est interrompue. Les étapes incluent la création ou réinitialisation de la table 
+      // `Fournisseur` et l'insertion d'un jeu de données fictives pour les tests.
+      //
+      // @author
+      // Charly CanDo
+      //
+      // @date
+      // 2025-01-19
+      //
+      // @version
+      // 1.0
+      //
+      // @return
+      // - **Vrai** : Si l'initialisation des données fictives des fournisseurs a réussi.
+      // - **Faux** : Si la procédure est exécutée en dehors du mode test ou qu'une erreur survient.
+      //
+      // @error
+      // - Déclenche une erreur si la procédure est exécutée en dehors du mode test.
+      // - Propage les erreurs rencontrées lors de la création ou de l'exécution des requêtes SQL.
+      //
+      // @example
+      // // Exemple d'utilisation
+      // SI Fournisseur_EnModeTest_Initialisation_Dataset() ALORS
+      //     Info("Données de test pour les fournisseurs initialisées avec succès.")
+      // SINON
+      //     Erreur("Échec de l'initialisation des données de test pour les fournisseurs.")
+      // FIN
+      //
+      // @note
+      // - Cette procédure est strictement réservée au mode test.
+      // - Les données insérées sont fictives et réservées à des fins de tests uniquement.
+      //
+      // @license
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure Fournisseur_EnModeTest_Initialisation_Dataset(): boolean
+      // Initialise la variable de retour à Faux pour signaler un échec par défaut.
+      	RETOUR = Faux
+      
+      // Vérifie si l'application est en mode test.
+      // Si ce n'est pas le cas, déclenche une erreur et interrompt l'exécution.
+      	SI PAS EnModeTest() ALORS
+          // Déclenche une erreur indiquant que cette fonctionnalité est réservée au mode test.
+      	    ErreurDéclenche(1, "Cette fonctionnalité est disponible uniquement en mode test.")
+          // Retourne immédiatement sans exécuter la suite de la procédure.
+      	    RETOUR
+      	FIN
+      
+      // Supprime tous les enregistrements existants dans la table `Fournisseur`.
+      // Cette étape permet de garantir que la table est vide avant l'insertion des nouvelles données.
+      	HSupprimeTout(Fournisseur)
+      //
+      	xREQ est une requête SQL = [
+      	
+      		INSERT INTO Fournisseur (Nom, Courriel, Téléphone_FR, Note) VALUES
+      			('Tech Factory', 'contact@techfactory.com', '0623547689', '<span style="color:green;">Fournisseur fiable, livraisons rapides.</span>'),
+      			('Artisan Bois', 'info@artisanbois.fr', '0493846572', '<span style="color:orange;">Problème récent avec une livraison.</span>'),
+      			('Global Import', 'support@globalimport.net', '0532947682', '<span style="color:green;">Bon historique de collaboration.</span>'),
+      			('Technosmart', 'sales@technosmart.com', '0457689234', '<span style="color:orange;">Relancer pour mise à jour des contrats.</span>'),
+      			('Soleil Énergies', 'contact@soleilenergies.fr', '0789456723', '<span style="color:green;">Spécialisé dans les panneaux solaires.</span>'),
+      			('Mode & Style', 'fashion@modeetstyle.fr', '0612938476', '<span style="color:red;">Retards fréquents sur les commandes.</span>'),
+      			('Créa Design', 'design@creadesign.com', '0549384756', '<span style="color:green;">Fournisseur innovant, produits de qualité.</span>'),
+      			('Délices Gourmet', 'info@delicesgourmet.com', '0632947584', '<span style="color:orange;">Commande annulée récemment.</span>'),
+      			('ABC Entreprise', 'contact@abc-entreprise.fr', '0593846751', '<span style="color:green;">Client historique, bon relationnel.</span>'),
+      			('Jardins & Co', 'support@jardinsco.fr', '0729384756', '<span style="color:green;">Livraisons régulières sans problème.</span>');
+      	]
+      
+      // Exécute la requête SQL précédemment définie pour insérer les enregistrements dans la table.
+      	HExécuteRequêteSQL(xREQ, hVérifieDoublon + hVérifieIntégrité)
+      
+      // Si tout s'est bien déroulé, retourne Vrai pour signaler le succès de la procédure.
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage 
+     type : 458752
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : WLR_COL_SansNom1
+resources :
+ string_res :
+  identifier : 0x178d205839fa654f
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

@@ -1,0 +1,143 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : WLR_Format
+ major_version : 29
+ minor_version : 0
+ type : 7
+ description : ""
+ subtype : 0
+procedure_set :
+ identifier : 0x180aa36c08595f03
+ internal_properties : CQAAAAkAAABGLu41kG7fjQV3iS4F72qmnKaNh5694reolNKIW0iw
+ code_elements :
+  type_code : 31
+  p_codes :
+   -
+     code : |1-
+      
+     type : 720896
+   -
+     code : |1-
+      
+     type : 720898
+  procedures :
+   -
+     name : FormatNomPrénom
+     procedure_id : 1732376781263647049
+     type_code : 15
+     code : |1-
+      // ============================================================================
+      // @brief
+      // Formate une chaîne représentant un nom et prénom avec une capitalisation correcte.
+      //
+      // @details
+      // Cette procédure prend une chaîne de caractères (souvent un nom complet) et applique
+      // un ensemble de règles de nettoyage et de mise en forme :
+      // - Suppression des caractères d'espacement invisibles ou problématiques (espaces insécables).
+      // - Réduction des espaces multiples à un seul espace.
+      // - Suppression des espaces en début et fin de chaîne.
+      // - Conversion en minuscules, puis mise en majuscule de la première lettre de chaque segment.
+      // - Traitement intelligent des séparateurs d’usage courant : espaces et tirets.
+      // 
+      // L’objectif est d’uniformiser l’affichage et le stockage des noms pour
+      // une meilleure lisibilité et cohérence (ex. : "  jEAN-paul   duRAND" → "Jean-Paul Durand").
+      //
+      // @author
+      // Charly CanDo
+      //
+      // @date
+      // 2025-04-24
+      //
+      // @version
+      // 1.0
+      //
+      // @param
+      // - **sNomPrénom** (*chaîne*) : Chaîne représentant un nom et prénom à formater.
+      //
+      // @return
+      // - Chaîne : nom et prénom formatés avec capitalisation et espacement normalisés.
+      //
+      // @error
+      // - Toute erreur système survenant durant les traitements est automatiquement propagée
+      //   via `CAS ERREUR`.
+      //
+      // @example
+      // // Exemple de nom mal formaté corrigé automatiquement
+      // Info(FormatNomPrénom("  jEAN-paul   duRAND  ")) // Affichera : "Jean-Paul Durand"
+      //
+      // @note
+      // - Le traitement est purement typographique (pas de validation sémantique ou linguistique).
+      // - Les espaces de largeur nulle ne sont pas traités dans cette version (voir ligne commentée).
+      // - Peut être enrichi pour d'autres séparateurs selon les besoins (apostrophes, etc.).
+      //
+      // @license
+      // Apache License 2.0. Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure FormatNomPrénom(sNomPrénom est une chaine) : chaine
+      // Initialise la variable de retour à une chaîne vide
+      	RETOUR = ""
+      
+      // Copie de la chaîne d’origine pour traitement
+      	sNomPrénomFormaté est une chaîne = sNomPrénom
+      
+      // Remplace les espaces insécables (Caract(160)) par des espaces standards
+      	sNomPrénomFormaté = Remplace(sNomPrénomFormaté, Caract(160), " ")
+      
+      // Supprime les espaces multiples en les remplaçant par un seul espace
+      	sNomPrénomFormaté = RegexRemplace(sNomPrénomFormaté, "\s+", " ")
+      
+      // Supprime les espaces en début et en fin de chaîne
+      	sNomPrénomFormaté = SansEspace(sNomPrénomFormaté)
+      
+      // Convertit toute la chaîne en minuscules
+      	sNomPrénomFormaté = Minuscule(sNomPrénomFormaté)
+      
+      // Met une majuscule à chaque mot séparé par un espace
+      	sNomPrénomFormaté = _FormatMajusculeSelonCaractère(sNomPrénomFormaté, " ")
+      
+      // Met une majuscule à chaque segment séparé par un tiret
+      	sNomPrénomFormaté = _FormatMajusculeSelonCaractère(sNomPrénomFormaté, "-")
+      
+      	PROCÉDURE INTERNE _FormatMajusculeSelonCaractère(_sPhrase est une chaîne, _sCaractère est une chaîne) : chaîne
+      	// Initialise la variable de retour
+      		RETOUR = ""
+      		
+      	// Déclare un tableau pour stocker les mots découpés
+      		__tabMots est un tableau de chaîne
+      		ChaîneVersTableau(_sPhrase, __tabMots, [_sCaractère])
+      		
+      	// Initialise la chaîne finale à retourner
+      		__sRetour est une chaîne
+      		
+      	// Parcourt chaque mot pour appliquer la majuscule sur la première lettre
+      		POUR TOUT __sMot DE __tabMots
+      			__sRetour += [_sCaractère] + Majuscule(__sMot[[1]]) + __sMot[[2 À]]
+      		FIN
+      		
+      	// Retourne la chaîne reformatée
+      		renvoyer __sRetour
+      		
+      	//
+      		CAS ERREUR:
+      			ErreurPropage		
+      	FIN
+      
+      // Retourne la chaîne formatée complète
+      	RENVOYER sNomPrénomFormaté
+      
+      //
+      CAS ERREUR:
+      	ErreurPropage
+     type : 458752
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : WLR_COL_SansNom1
+resources :
+ string_res :
+  identifier : 0x180aa36608574aa0
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

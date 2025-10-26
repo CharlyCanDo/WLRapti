@@ -1,0 +1,224 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : MWLRFichierA
+ major_version : 29
+ minor_version : 0
+ type : 4
+ description : ""
+ subtype : 0
+class :
+ identifier : 0x176eba444dee67b9
+ internal_properties : CQAAAAkAAAB2/vstTMCJbS/hlxjFxirSqKvCUuv8YxgpWyl7S3iA
+ code_elements :
+  type_code : 10
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may not use this file except in compliance with the License.<§cs:10§>
+      You may obtain a copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law or agreed to in writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+      See the License for the specific language governing permissions and<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+      MWLRFichierA est une Classe, mapping = WLRFichierA
+      	hérite de wlr_objet_fichier_hfsql
+      //
+      	<MAPPING>
+      	m_Indice		est un entier sans signe sur 8 octets	<mapping=Indice>
+      	m_Activer		est un booléen							<mapping=Activer>
+      	m_ParDefaut		est un booléen							<mapping=ParDefaut>
+      	m_IDPrimaire	est UUID								<mapping=IDPrimaire, clé unique>
+      	<FIN>
+      
+      privee
+      	m_pclWLRFichierBs est un mWLRFichierBs dynamique
+      fin
+     type : 131072
+   -
+     code : |1-
+      
+     type : 131074
+  procedures :
+   -
+     name : Constructeur
+     procedure_id : 1688491712838592441
+     type_code : 27
+     code : |1-
+      // ============================================================================
+      // @brief
+      // Initialise un objet en appliquant ou non les valeurs par défaut définies dans l'éditeur d'analyses.
+      //
+      // @details
+      // Cette méthode permet d'initialiser un objet en appliquant les valeurs par défaut définies dans l'éditeur d'analyses, 
+      // en fonction du paramètre `bHRAZ`. 
+      // 
+      // **Étapes principales** :
+      // - Si `bHRAZ` est **Vrai** :
+      //   - Appelle la méthode `Constructeur_HRAZ` de la classe parent, qui applique les valeurs par défaut 
+      //     définies dans l'éditeur d'analyses aux rubriques du fichier mappé.
+      // - Si `bHRAZ` est **Faux** :
+      //   - L'objet conserve son état actuel, sans réinitialisation.
+      //
+      // En cas d'erreur, une erreur est capturée et propagée pour permettre un traitement approprié.
+      //
+      // @auteur
+      // Charly CanDo
+      //
+      // @date
+      // 2025-01-10
+      //
+      // @version
+      // 1.3
+      //
+      // @param
+      // - **bHRAZ** (*boolean*, optionnel) : 
+      //   - **Vrai** (par défaut) : Applique les valeurs par défaut définies dans l'éditeur d'analyses.
+      //   - **Faux** : Ne modifie pas les valeurs actuelles de l'objet.
+      //
+      // @return
+      // Aucun retour explicite. L'objet est initialisé en fonction du paramètre.
+      //
+      // @error
+      // - Une erreur est capturée et propagée si une erreur survient lors de l'appel à `Constructeur_HRAZ`.
+      //
+      // @example
+      // // Exemple d'utilisation
+      // // Initialisation avec application des valeurs par défaut.
+      // MonObjet = allouer un MaClasse(Vrai)
+      // 
+      // // Initialisation sans appliquer les valeurs par défaut.
+      // MonObjet = allouer un MaClasse(Faux)
+      //
+      // @note
+      // - Les valeurs par défaut appliquées sont celles définies dans l'éditeur d'analyses.
+      // - La méthode `Constructeur_HRAZ` est utilisée pour garantir la synchronisation des rubriques avec les membres.
+      //
+      // @license
+      // Apache License 2.0. Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure Constructeur(bHRAZ est un boolean = Vrai)
+      // Vérifie si la réinitialisation des valeurs par défaut doit être effectuée.
+          SI bHRAZ ALORS
+          // Appelle la méthode `Constructeur_HRAZ` de la classe parent pour appliquer les valeurs par défaut.
+              WLR_Objet_Fichier_HFSQL:Constructeur_HRAZ()
+          FIN
+      
+      // Gestion des erreurs : capture et propage les erreurs rencontrées.
+      CAS ERREUR:
+          ErreurPropage
+     type : 589824
+   -
+     name : Constructeur
+     procedure_id : 1688491712838592441
+     type_code : 27
+     code : |1-
+      // ============================================================================
+      // @brief
+      // Initialise un objet en utilisant son identifiant primaire.
+      //
+      // @details
+      // Cette méthode appelle le constructeur de la classe parent `WLR_Objet_Fichier_HFSQL` pour initialiser un objet 
+      // en fonction de l'identifiant primaire fourni. Si l'identifiant primaire est valide, l'objet est synchronisé 
+      // avec les données du fichier mappé. En cas d'erreur, une erreur est capturée et propagée.
+      //
+      // @auteur
+      // Charly CanDo
+      //
+      // @date
+      // 2025-01-10
+      //
+      // @version
+      // 1.0
+      //
+      // @param
+      // - **xIDPrimaire** (*UUID ou Entier*) : L'identifiant primaire utilisé pour rechercher et initialiser l'objet.
+      //
+      // @return
+      // Aucun retour explicite. L'objet est initialisé en fonction des données associées à l'identifiant primaire.
+      //
+      // @error
+      // - Une erreur est capturée et propagée si une erreur survient lors de l'appel au constructeur de la classe parent.
+      //
+      // @example
+      // // Exemple d'utilisation
+      // MonObjet = allouer un MaClasse(UUID_MonEnregistrement)
+      // SI MonObjet <> Null ALORS
+      //    Info("L'objet a été initialisé avec succès.")
+      // SINON
+      //    Erreur("Échec de l'initialisation de l'objet.")
+      // FIN
+      //
+      // @note
+      // - Le constructeur parent est utilisé pour synchroniser l'objet avec les données du fichier mappé.
+      // - Si l'identifiant primaire est invalide ou introuvable, une erreur est déclenchée par la classe parent.
+      //
+      // @license
+      // Apache License 2.0. Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure Constructeur(xIDPrimaire)
+      // Appelle le constructeur de la classe parent `WLR_Objet_Fichier_HFSQL` 
+      // en transmettant l'identifiant primaire pour initialiser l'objet.
+          WLR_Objet_Fichier_HFSQL:'Constructeur'(xIDPrimaire)
+      
+      // Gestion des erreurs : capture et propage les erreurs rencontrées.
+      CAS ERREUR:
+          ErreurPropage
+     type : 589825
+   -
+     name : Destructeur
+     procedure_id : 1688491712838657977
+     type_code : 28
+     code : |1-
+      procédure Destructeur()
+     type : 655360
+  properties :
+   -
+     name : pclWLRFichierBs
+     identifier : 0x1782e00f23d7200e
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique pclWLRFichierBs() : MWLRFichierBs
+         //
+         	RENVOYER :Propriété_Récupère(:m_pclWLRFichierBs)
+         //
+         CAS ERREUR:
+         //
+             ErreurPropage()
+         //    
+           	RENVOYER allouer un MWLRFichierBs  
+        type : 1966080
+      -
+        code : |1-
+         procédure publique pclWLRFichierBs(Valeur est un MWLRFichierBs dynamique)
+         //
+         	:Propriété_Affectation(Valeur)
+         //
+         CAS ERREUR:
+             ErreurPropage
+        type : 2031616
+     template_refs : []
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : Classe1
+resources :
+ string_res :
+  identifier : 0x176eba3e4deb4ea3
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ
+associated_test :
+ name : WLR_TEST_MWLRFichierA.wxt

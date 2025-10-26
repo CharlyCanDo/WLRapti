@@ -1,0 +1,173 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : WLR_PAGEMOD_Test
+ major_version : 29
+ minor_version : 0
+ type : 65541
+ description : ""
+ subtype : 0
+page :
+ name : WLR_PAGEMOD_Test
+ identifier : 0x2769a9930220202d
+ internal_properties : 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
+ properties : {}
+ controls :
+  -
+    name : NAV
+    identifier : 0x2769a9930221202d
+    internal_properties : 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
+    properties :
+     x : 6
+     y : 6
+     width : 968
+     height : 60
+    cells :
+     -
+       identifier : 0x2769a9930222202d
+       internal_properties : CQAAAAkAAAALW680KsBUmy/QIaxJKaMqVLtBJUI5SK7Qxuzy1Gkaj82kqAlPRnYleGSEiAzlO4OtlI67if/vPlwzYdXWnZKe24Gq3F1Ajw8FYJ0sFcWt9uajSlJYXcxFpR9u6dMHtRS496P+EcDHe1jMMEOhCWPXnxHSExxvHDyrRGRE/qe73MqJdpsMDuM1xvSbzZr5W9+GC0XkMwJXK4lpnFz7VRZ//xb+Xd6EVfl7JqTamzyRg/V3ziRtRlXL2e2AgVenC5mWEAclzPER+rb8yeSp4eVIPlNncCS4CRyZ13E9SRmoAkO/TyV14WYCkc89nqfoD3u1LgUQAPpsCBdbamIfSq7VHXOh5/tap75zEUt+8W/Fu9BsT0c74q6Khzwe19X2bA==
+       type : 115
+     -
+       identifier : 0x2769a9930223202d
+       internal_properties : CQAAAAkAAADjY0ccgvhcM0e4OVSBkeviHHOJ3QrBQJbY/vSK/IEylyVMwLFnPj7dEEzc0OQtg9tV7FYzEccHRsSLCa0+FQrmc+lCxHXYN4e96FXUzW3VTq770sogZaQtDbcWYVufLbwQn/tmaRjvk/C0iOtZcSsvx9Fyw9x/DDw7ZERkzof7zDqZ5hvcjgPlBuSrHXopy9fu460c+9ovw9FRxPTjLY73R+7G9UY8DTGjbmwSw/RZy72/hvyFbn3zMbXYaX+PI7GOCA8ttMnp0l5UkdyhGS0QZnsfyNzAESSR3wml8UGAWju3t01d+X4a+WdFll8gV8N9dt3IWKIUsM+DAopHMkZttYtJT4PSHzb7aRO2KScNA5i0Bx9TilYyfyR2v/3eBA==
+       type : 115
+     -
+       identifier : 0x2769a9930224202d
+       internal_properties : CQAAAAkAAACO6Tit1ddtdpo+vwsC7m90ntj1IPEfXvCgxSYyzdHTPxh4y211wWkoPrj3sDvtyL3QtxYr6YgStkUBsdfnTmxtFu0svX34+OURGD3No2WA9Gbe+SxdPKhYcRPwk2EJOFHDzuDliZhcdHCXMAGQNXm213g38Z92UTFESG/S418g6zojGb72u9mTJXgMdAdR5DOWpUgRPIkFYiGHWkhvF9V0Pczktv1X9SA3Wjg4cbxutHHXrlWIEznspa2AzVPNlgA4bCOowdIlr/jy/2KPkYYR1oVpsUen6UlB57ENIUuR7X25uQ7Y+IK35bmv8172MAJNJLYkOry/gFjnOckHVBFP0Mw2dllg5tQhlYOYxSvjPQn9RHdgj74ezCCdYMfl1lrXwK95wT9/rIY=
+       controls :
+        -
+          name : IMG_WEBDEV
+          identifier : 0x2769a9930225202d
+          internal_properties : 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
+          properties :
+           x : 6
+           y : 6
+           width : 230
+           height : 48
+          type : 22
+          code_elements :
+           type_code : 57
+           alias : M2
+           p_codes :
+            -
+              type : 851999
+              role : N
+            -
+              type : 851998
+              role : N
+            -
+              type : 851984
+              enabled : false
+            -
+              type : 1310736
+              enabled : false
+            -
+              type : 852149
+              role : N
+              enabled : false
+       type : 115
+    type : 117
+    controls : []
+    code_elements :
+     type_code : 141
+     alias : M1
+     p_codes : []
+ type : 1
+ languages :
+  - fr-FR
+ code_elements :
+  type_code : 38
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may not use this file except in compliance with the License.<§cs:10§>
+      You may obtain a copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law or agreed to in writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+      See the License for the specific language governing permissions and<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+     type : 851968
+   -
+     code : |1-
+      
+     type : 851996
+   -
+     type : 852300
+     enabled : false
+   -
+     type : 852017
+     enabled : false
+   -
+     type : 852119
+     enabled : false
+   -
+     code : |1-
+      
+     type : 852298
+     role : N
+   -
+     code : |1-
+      
+     type : 851999
+     role : N
+   -
+     code : |1-
+      
+     type : 852000
+     role : N
+   -
+     type : 852232
+     enabled : false
+   -
+     code : |1-
+      
+     type : 852202
+   -
+     type : 852167
+     enabled : false
+   -
+     type : 852169
+     role : N
+     enabled : false
+   -
+     type : 852225
+     role : N
+     enabled : false
+   -
+     type : 852227
+     enabled : false
+   -
+     type : 1310979
+     enabled : false
+   -
+     type : 852228
+     role : N
+     enabled : false
+   -
+     code : |1-
+      
+     type : 851970
+   -
+     code : |1-
+      
+     type : 851979
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : WLRapti_PAGEMOD_SansNom1
+resources :
+ string_res :
+  identifier : 0x1769a994006a230b
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+webification :
+ internal_properties : CQAAAAkAAACYzxT95H3qP7nIys4LqA==
+custom_note :
+ internal_properties : CQAAAAkAAAC68/W0/adbG0nFCRhrE42B5HRnbDzVHaz86sSQyxlBk7I=

@@ -1,0 +1,119 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : Commande_G
+ major_version : 29
+ minor_version : 0
+ type : 7
+ description : ""
+ subtype : 0
+procedure_set :
+ identifier : 0x17964875be36e78e
+ internal_properties : CQAAAAkAAABGLu41kG7fjQV3iS4F72qmnKaNh5694reolNKIW0iw
+ code_elements :
+  type_code : 31
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may not use this file except in compliance with the License.<§cs:10§>
+      You may obtain a copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law or agreed to in writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+      See the License for the specific language governing permissions and<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+     type : 720896
+   -
+     code : |1-
+      
+     type : 720898
+  procedures :
+   -
+     name : Commande_EnModeTest_Initialisation_Dataset
+     procedure_id : 1699625579918649230
+     type_code : 15
+     code : |1-
+      procédure Commande_EnModeTest_Initialisation_Dataset(): boolean
+      // Initialise la variable de retour à Faux pour signaler un échec par défaut.
+      	RETOUR = Faux
+      
+      // Vérifie si le programme n'est pas en mode test.
+      	SI PAS EnModeTest() ALORS
+      	// Déclenche une erreur avec un message clair indiquant que la fonctionnalité est restreinte au mode test.
+      	    ErreurDéclenche(1, "Cette fonctionnalité est disponible uniquement en mode test.")
+      	    
+      	// Retourne immédiatement sans exécuter le reste du traitement.
+      	    RETOUR
+      	FIN
+      
+      // Supprime tous les enregistrements nécessaire
+      	HSupprimeTout(Client) ; HSupprimeTout(Fournisseur) ; HSupprimetout(produit) ; hsupprimetout(Commande) ; hsupprimetout(Commande_Détail)
+      //
+      	xREQ est une requête SQL = [
+      	-- Table Client<§cs:6§>
+      		INSERT INTO Client (IDPrimaire, Nom, Courriel, Téléphone_FR, Note) VALUES<§cs:6§>
+      		(1, 'Booba', 'booba@rapgame.fr', '0612345678', 'Le Duc de Boulogne'),<§cs:6§>
+      		(2, 'Kopp', 'kopp@rapgame.fr', '0698765432', 'BBoy Kopp, toujours dans le turfu'),<§cs:6§>
+      		(3, 'B2O', 'b2o@rapgame.fr', '0634567890', 'Le Rap Game à son sommet'),<§cs:6§>
+      		(4, '92i Boss', 'boss92i@rapgame.fr', '0654321987', 'Leader du 92i Crew');<§cs:6§>
+      		<§cs:6§>
+      	-- Table Fournisseur<§cs:6§>
+      		INSERT INTO Fournisseur (IDPrimaire, Nom, Courriel, Téléphone_FR, Note) VALUES<§cs:6§>
+      		(1, '92i Supply', 'contact@92i.fr', '0156789101', 'Fournisseur officiel des rappeurs'),<§cs:6§>
+      		(2, 'Ultra Corp', 'contact@ultra.fr', '0156789102', 'Matériel pour les Ultras'),<§cs:6§>
+      		(3, 'Pirate Clothing', 'pirate@style.fr', '0156789103', 'Habille les pirates des temps modernes'),<§cs:6§>
+      		(4, 'Duc Enterprises', 'duc@enterprises.fr', '0156789104', 'La classe incarnée');<§cs:6§>
+      		<§cs:6§>
+      	-- Table Produit<§cs:6§>
+      		INSERT INTO Produit (IDPrimaire, Fournisseur_IDPrimaire, Nom, Prix_Achat_HT, Note) VALUES<§cs:6§>
+      		(1, 1, 'T-Shirt ULTRA', 25.50, 'T-Shirt officiel'),<§cs:6§>
+      		(2, 2, 'Casquette 92i', 19.99, 'Casquette iconique'),<§cs:6§>
+      		(3, 3, 'Hoodie Pirate', 45.00, 'Confortable et stylé'),<§cs:6§>
+      		(4, 4, 'Chaîne en or', 120.00, 'Le style rappeur ultime');<§cs:6§>
+      		<§cs:6§>
+      	-- Table Commande<§cs:6§>
+      		INSERT INTO Commande (IDPrimaire, Client_IDPrimaire, Numéro) VALUES<§cs:6§>
+      		(1, 1, 'CMD001'),<§cs:6§>
+      		(2, 2, 'CMD002'),<§cs:6§>
+      		(3, 3, 'CMD003'),<§cs:6§>
+      		(4, 4, 'CMD004');<§cs:6§>
+      		<§cs:6§>
+      	-- Table Commande_Détail<§cs:6§>
+      		INSERT INTO Commande_Détail (IDPrimaire, Commande_IDPrimaire, Produit_IDPrimaire, Quantité) VALUES<§cs:6§>
+      		(1, 1, 1, 2),<§cs:6§>
+      		(2, 1, 2, 1),<§cs:6§>
+      		(3, 2, 1, 3),<§cs:6§>
+      		(4, 2, 2, 1),<§cs:6§>
+      		(5, 3, 3, 2),<§cs:6§>
+      		(6, 3, 4, 1),<§cs:6§>
+      		(7, 4, 3, 3),<§cs:6§>
+      		(8, 4, 4, 2);<§cs:6§>
+      	]
+      
+      // Exécute la requête SQL définie précédemment.
+      	HExécuteRequêteSQL(xREQ, hVérifieDoublon + hVérifieIntégrité)
+      //
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage 
+     type : 458752
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : WLR_COL_SansNom1
+resources :
+ string_res :
+  identifier : 0x17964877be38eeb2
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

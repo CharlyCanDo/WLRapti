@@ -1,0 +1,130 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : WLR_Courriel
+ major_version : 29
+ minor_version : 0
+ type : 7
+ description : ""
+ subtype : 0
+procedure_set :
+ identifier : 0x178c09b633d9f81a
+ internal_properties : CQAAAAkAAABGLu41kG7fjQV3iS4F72qmnKaNh5694reolNKIW0iw
+ code_elements :
+  type_code : 31
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may NOT Use This file except IN compliance WITH the License.<§cs:10§>
+      You may obtain À copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law OR agreed TO IN writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS of ANY KIND, either express OR implied.<§cs:10§>
+      See the License FOR the specific language governing permissions AND<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+     type : 720896
+   -
+     code : |1-
+      
+     type : 720898
+  procedures :
+   -
+     name : VérifieCourriel
+     procedure_id : 1696742009569251677
+     type_code : 15
+     code : |1-
+      // ============================================================================
+      // @brief
+      // Vérifie si une chaîne de caractères correspond à une adresse courriel valide 
+      // selon les standards de la RFC 5322.
+      //
+      // @details
+      // Cette procédure utilise une expression régulière pour valider le format d'une 
+      // adresse courriel. Si l'adresse courriel est vide après ce nettoyage, 
+      // la procédure retourne immédiatement Vrai. Sinon, la validation est effectuée via une 
+      // regex conforme à la RFC 5322.
+      //
+      // En cas de format invalide, une erreur personnalisée est déclenchée et propagée.
+      //
+      // @note
+      // - La regex utilisée respecte les principaux standards de la RFC 5322 pour les adresses courriel.
+      // - Les caractères autorisés avant le `@` incluent : lettres, chiffres, et certains caractères 
+      //   spéciaux (`!#$%&'*+/=?^_`{|}~.-`).
+      // - Les domaines doivent inclure au moins une extension valide (2 caractères ou plus).
+      //
+      // @exception
+      // - Une erreur personnalisée est déclenchée avec le code `1` si l'adresse courriel n'est pas valide.
+      // - Les autres erreurs système capturées sont propagées via `ErreurPropage`.
+      //
+      // @param
+      // - sCourriel (chaîne) : Adresse courriel à valider.
+      //
+      // @return
+      // - Booléen : 
+      //   - Vrai si l'adresse courriel est valide ou vide après suppression des espaces.
+      //   - Faux si une erreur est capturée ou si le format est invalide.
+      //
+      // @error Gestion des erreurs :
+      // - Une exception est levée si le format de l'adresse courriel est incorrect.
+      // - Toute erreur système est propagée via `ErreurPropage`.
+      //
+      // @example
+      // PROCÉDURE PUBLIQUE ExempleUtilisation()
+      //     // Exemple avec une adresse courriel valide
+      //     SI VérifieCourriel("test@example.com") ALORS
+      //         Trace("Courriel valide.")
+      //     SINON
+      //         Trace("Courriel invalide.")
+      //     FIN
+      //
+      //     // Exemple avec une chaîne vide
+      //     SI VérifieCourriel("") ALORS
+      //         Trace("Courriel valide (vide).")
+      //     FIN
+      // FINPROC
+      //
+      // @license
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure VérifieCourriel(sCourriel est une chaine) : boolean
+      // Initialisation de la valeur de retour à Faux.
+      	RETOUR = Faux
+      	
+      // Si la chaîne est vide après suppression des espaces, retourne immédiatement Vrai.
+      	si sCourriel ~= "" alors renvoyer vrai
+      	
+      // Utilisation d'une expression régulière pour valider le format du courriel.
+      // La regex respecte les principaux standards de la RFC 5322 :
+      // - Partie locale (avant le @) : accepte des lettres, chiffres et caractères spéciaux autorisés.
+      // - Domaine (après le @) : accepte des noms de domaine avec des extensions valides (au moins 2 caractères).
+      	SI PAS RegexVérifie(sCourriel, "^(?:[a-zA-Z0-9!#$%&'*+/=?^_`{|}~](?:[a-zA-Z0-9!#$%&'*+/=?^_`{|}~.-]*[a-zA-Z0-9!#$%&'*+/=?^_`{|}~])?)@(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}$") ALORS
+      	// Déclenche une erreur personnalisée si le format du courriel est invalide.
+      		ErreurDéclenche(1, "Une erreur est survenue lors de la vérification du courriel : '[%sCourriel%]'")
+      		RETOUR
+      	FIN
+      //
+      	renvoyer vrai
+      //
+      CAS ERREUR:
+          ErreurPropage 
+     type : 458752
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : WLR_COL_SansNom1
+resources :
+ string_res :
+  identifier : 0x178c09a033d7a085
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

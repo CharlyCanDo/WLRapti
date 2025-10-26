@@ -1,0 +1,194 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : WLR_HFSQL_G
+ major_version : 29
+ minor_version : 0
+ type : 7
+ description : ""
+ subtype : 0
+procedure_set :
+ identifier : 0x1769abd20104e77d
+ internal_properties : CQAAAAkAAABGLu41kG7fjQV3iS4F72qmnKaNh5694reolNKIW0iw
+ code_elements :
+  type_code : 31
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may not use this file except in compliance with the License.<§cs:10§>
+      You may obtain a copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law or agreed to in writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+      See the License for the specific language governing permissions and<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+      globale
+      public
+      //	
+      	gcnxCONNEXION						est une connection
+      	gsCONNEXION_BaseDeDonnée_Suffixe	est une chaine ansi	<serveur uniquement, indétectable>		
+      //
+      	gsSERVEUR							est une chaine ansi	<serveur uniquement>
+      local
+      privee
+      	gsSERVEUR_Utilisateur	est une chaine	<serveur uniquement>
+      	gsSERVEUR_MotDePasse	est une chaine	<serveur uniquement, indétectable>
+     type : 720896
+   -
+     code : |1-
+      
+     type : 720898
+  procedures :
+   -
+     name : HOuvreConnexion_WLR
+     procedure_id : 1687068458170574811
+     type_code : 15
+     code : |1-
+      // ============================================================================
+      // @brief Ouvre une connexion à une base de données HFSQL.
+      // 
+      // @author 
+      // Charly CanDo
+      // 
+      // @date 
+      // 2024-12-22
+      // 
+      // @version 
+      // 1.0
+      // 
+      // @details 
+      // Cette procédure configure et ouvre une connexion HFSQL en fonction du mode 
+      // d'exécution actuel ("Développement" ou "Production"). La configuration du serveur, 
+      // de la base de données, des utilisateurs et des paramètres de cryptage est effectuée 
+      // avant d’ouvrir la connexion et d’optimiser les paramètres de la base.
+      // En cas de problème, une gestion d'erreur est mise en œuvre.
+      //
+      // @param sBaseDeDonnée (chaîne ANSI) 
+      // Le nom de la base de données à connecter. 
+      // Si la base de donnée n'existe pas elle est crée.
+      //
+      // @return (boolean) 
+      // - **Vrai** : Si la connexion est établie avec succès.
+      // - **Faux** : Si une erreur empêche l'ouverture de la connexion.
+      //
+      // @error Gestion des erreurs :
+      // - Déclenche une erreur si la configuration actuelle n'est pas reconnue.
+      // - Propage les erreurs survenues lors de l’ouverture de la connexion ou 
+      //   des opérations associées (création, modification ou mise à jour).
+      //
+      // @preconditions 
+      // - Les variables globales `gsSERVEUR`, `gsSERVEUR_Utilisateur` et `gsSERVEUR_MotDePasse` 
+      //   doivent être définies correctement avant l'appel.
+      // - La configuration "Développement" ou "Production" doit être correctement paramétrée.
+      //
+      // @postconditions 
+      // - Une connexion active est établie, et les opérations d’optimisation sont effectuées 
+      //   (création des fichiers, mise à jour des liaisons et structures).
+      //
+      // @example 
+      // // Exemple d'utilisation
+      // SI HOuvreConnexion_WLRapti("BaseRapti") ALORS
+      //    Info("Connexion établie avec succès.")
+      // SINON
+      //    Info("Échec de la connexion à la base de données.")
+      // FIN
+      //
+      // @note 
+      // - Les blocs de configuration sont personnalisés en fonction de `piConfiguration`.
+      // - Le cryptage utilisé est **AES256** pour une sécurité maximale.
+      // - La procédure utilise `HChangeConnexion` pour appliquer la connexion à toutes 
+      //   les bases HFSQL associées.
+      //
+      // @license 
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure HOuvreConnexion_WLR(sBaseDeDonnée est une chaine ansi) : boolean
+      //
+      	RETOUR = Faux
+      //
+      	selon projectinfo(piConfiguration)
+      	//
+      		CAS [~ "Développement"	: Configuration_LocalHost()
+      		cas [~ "Production"		: Configuration_PCSCloud()
+      	//
+      		AUTRE CAS
+      			ErreurDéclenche(1, "Configuration [%ProjectInfo(piConfiguration)%] inconnue.")
+      			retour
+      	FIN
+      //
+      	gcnxCONNEXION.Serveur 		= gsSERVEUR
+      	gcnxCONNEXION.BaseDeDonnées = sBaseDeDonnée
+      //
+      	gcnxCONNEXION.Utilisateur 	= gsSERVEUR_Utilisateur
+      	gcnxCONNEXION.MotDePasse 	= DonneGUID() // gsSERVEUR_MotDePasse
+      //
+      	gcnxCONNEXION.Provider		= hAccèsHFClientServeur
+      	gcnxCONNEXION.Cryptage		= hCryptageAES256
+      //
+      	HChangeConnexion("*", gcnxCONNEXION)
+      //
+      	HOuvreConnexion(gcnxCONNEXION)
+      //
+      	<bloc #Optimisation>
+      		HCréationSiInexistant("*")
+      		HModifieStructure("*")
+      		HMiseAJourLiaison("*")
+      	<FIN>
+      //
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage(herreurinfo(hErrComplet))
+     type : 458752
+   -
+     name : Configuration_LocalHost
+     procedure_id : 1687068458170640347
+     type_code : 15
+     code : |1-
+      procédure Configuration_LocalHost() : boolean
+      //
+      	RETOUR = Faux
+      //
+      	gsSERVEUR				= "localhost"
+      	gsSERVEUR_Utilisateur 	= "admin"
+      	gsSERVEUR_MotDePasse	= ""
+      //
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : Configuration_PCSCloud
+     procedure_id : 1687068458170705883
+     type_code : 15
+     code : |1-
+      procédure Configuration_PCSCloud() : boolean
+      //
+      	RETOUR = Faux
+      //
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : WLRapti_COL_SansNom1
+resources :
+ string_res :
+  identifier : 0x176828e600b873d9
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

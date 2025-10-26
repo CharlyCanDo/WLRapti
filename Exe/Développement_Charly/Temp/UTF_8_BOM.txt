@@ -1,0 +1,16 @@
+		Bonjour UTF-8 !
+		Voici un échantillon de texte multilingue entièrement encodé en UTF-8 :
+		- Français : é è à ç œ û î ï
+		- Allemand : Übermäßig äußere Größen
+		- Espagnol : ¡Hola! ¿Cómo estás?
+		- Portugais : João trabalha na manhã
+		- Polonais : Zażółć gęślą jaźń
+		- Russe : Привет, как дела?
+		- Grec : Καλημέρα κόσμε
+		- Arabe : مرحبا بالعالم
+		- Hébreu : שלום עולם
+		- Chinois : 你好世界
+		- Japonais : こんにちは世界
+		- Coréen : 안녕하세요 세계
+		
+		UTF-8 gère tous ces caractères sans BOM.

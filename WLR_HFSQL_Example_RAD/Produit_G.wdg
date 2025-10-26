@@ -1,0 +1,176 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : Produit_G
+ major_version : 29
+ minor_version : 0
+ type : 7
+ description : ""
+ subtype : 0
+procedure_set :
+ identifier : 0x178d570efc101a4b
+ internal_properties : CQAAAAkAAABGLu41kG7fjQV3iS4F72qmnKaNh5694reolNKIW0iw
+ code_elements :
+  type_code : 31
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may not use this file except in compliance with the License.<§cs:10§>
+      You may obtain a copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law or agreed to in writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+      See the License for the specific language governing permissions and<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+     type : 720896
+   -
+     code : |1-
+      
+     type : 720898
+  procedures :
+   -
+     name : Produit_EnModeTest_Initialisation_Dataset
+     procedure_id : 1697108356458682955
+     type_code : 15
+     code : |1-
+      procédure Produit_EnModeTest_Initialisation_Dataset(): boolean
+      // Initialise la variable de retour à Faux pour signaler un échec par défaut.
+      	RETOUR = Faux
+      
+      // Vérifie si l'application est en mode test.
+      // Si ce n'est pas le cas, déclenche une erreur et interrompt l'exécution.
+      	SI PAS EnModeTest() ALORS
+          // Déclenche une erreur indiquant que cette fonctionnalité est réservée au mode test.
+      	    ErreurDéclenche(1, "Cette fonctionnalité est disponible uniquement en mode test.")
+          // Retourne immédiatement sans exécuter la suite de la procédure.
+      	    RETOUR
+      	FIN
+      
+      // Supprime tous les enregistrements existants dans la table `Produit`.
+      // Cette étape permet de garantir que la table est vide avant l'insertion des nouvelles données.
+      	HSupprimeTout(Produit)
+      //
+      	xREQ est une requête SQL = [
+      		INSERT INTO Produit (Nom, Prix_Achat_HT, Note) VALUES
+      		('Produit Unique 88', 80863.85, '<span style="color:silver;">Un bijou digne des plus grands corsaires</span>'),
+      		('T-shirt ''Piraterie''', 13482.83, '<span style="color:indigo;">Pour briller comme un trésor</span>'),
+      		('Portefeuille ''Captain Keeper''', 14709.35, '<span style="color:darkblue;">Pour t''hydrater en mer</span>'),
+      		('Short ''Corsaire Look''', 14587.92, '<span style="color:red;">Rejoins l''équipage des pirates</span>'),
+      		('Sandales ''Crew Relax''', 93934.77, '<span style="color:silver;">Un bijou digne des plus grands corsaires</span>'),
+      		('Casquette ''BBY Crew''', 56002.14, '<span style="color:indigo;">Pour briller comme un trésor</span>'),
+      		('Pantalon ''Crew Ready''', 31005.86, '<span style="color:darkred;">La marque des vrais capitaines</span>'),
+      		('Montre ''Corsaire Élégant''', 81498.84, '<span style="color:darkred;">La marque des vrais capitaines</span>'),
+      		('Collier ''Black Spirit''', 54152.94, '<span style="color:darkred;">La marque  des vrais capitaines</span>'),
+      		('Casquette ''Black Captain''', 50745.34, '<span style="color:indigo;">Pour briller comme un trésor</span>'),
+      		('Montre ''Équipage Élite''', 49188.75, '<span style="color:blue;">Pour un style légendaire</span>'),
+      		('Boucle d''oreille ''Trésor Caché''', 83500.73, '<span style="color:gold;">Pour dominer l''océan des regards</span>'),
+      		('Produit Unique 66', 21530.16, '<span style="color:teal;">Pour transporter tes trésors</span>'),
+      		('Produit Unique 86', 98575.53, '<span style="color:darkred;">La marque des vrais capitaines</span>'),
+      		('Produit Unique 80', 13874.65, '<span style="color:darkred;">La marque des vrais capitaines</span>'),
+      		('Produit Unique 74', 91051.62, '<span style="color:darkblue;">Pour t''hydrater en mer</span>'),
+      		('Lunettes ''Black Wave''', 75862.17, '<span style="color:green;">Un must pour l''hiver des flibustiers</span>'),
+      		('Produit Unique 67', 47369.3, '<span style="color:green;">Un must pour l''hiver des flibustiers</span>'),
+      		('Portefeuille ''Piraterie Keeper''', 63864.21, '<span style="color:darkblue;">Pour t''hydrater en mer</span>'),
+      		('Chaîne ''Ocean Wave''', 54823.78, '<span style="color:green;">Un must pour l''hiver des flibustiers</span>'),
+      		('Écharpe ''Pirate Warmth''', 33695.96, '<span style="color:darkblue;">Pour t''hydrater en mer</span>'),
+      		('Produit Unique 61', 55218.41, '<span style="color:green;">Un must pour l''hiver des flibustiers</span>'),
+      		('Sweat ''Boulogne Legends''', 21363.32, '<span style="color:red;">Rejoins l''équipage des pirates</span>'),
+      		('Chapeau ''Corsaire Swag''', 12580.46, '<span style="color:red;">Rejoins l''équipage des pirates</span>'),
+      		('Bracelet ''Trésor Volé''', 51263.0, '<span style="color:gold;">Pour dominer l''océan des regards</span>'),
+      		('Produit Unique 75', 62210.9, '<span style="color:indigo;">Pour briller comme un trésor</span>'),
+      		('Sacoche ''Piraterie Édition''', 83597.03, '<span style="color:teal;">Pour transporter tes trésors</span>'),
+      		('Produit Unique 92', 83643.32, '<span style="color:purple;">L''élégance de la piraterie</span>'),
+      		('Produit Unique 65', 74063.78, '<span style="color:indigo;">Pour briller comme un trésor</span>'),
+      		('Haut ''Black Legend''', 44742.21, '<span style="color:teal;">Pour transporter tes trésors</span>'),
+      		('Collier ''Captain Shine''', 50222.01, '<span style="color:darkred;">La marque des vrais capitaines</span>'),
+      		('Lunettes ''Corsaire Élégant''', 97244.18, '<span style="color:blue;">Pour un style légendaire</span>'),
+      		('Polo ''92i Club''', 69541.75, '<span style="color:teal;">Pour transporter tes trésors</span>'),
+      		('Produit Unique 69', 72386.7, '<span style="color:darkred;">La marque des vrais capitaines</span>'),
+      		('Hoodie ''92i Legend''', 86894.21, '<span style="color:purple;">L''élégance de la piraterie</span>'),
+      		('Produit Unique 64', 47170.0, '<span style="color:darkred;">La marque des vrais capitaines</span>'),
+      		('Produit Unique 82', 22958.93, '<span style="color:silver;">Un bijou digne des plus grands corsaires</span>'),
+      		('Pantalon ''Ocean Look''', 83017.36, '<span style="color:blue;">Pour un style légendaire</span>'),
+      		('Sweat ''Pirate Style''', 46964.07, '<span style="color:indigo;">Pour briller comme un trésor</span>'),
+      		('Chaussures ''Pirate Boots''', 80790.8, '<span style="color:darkblue;">Pour t''hydrater en mer</span>'),
+      		('Lunettes ''Cargo Vision''', 26005.25, '<span style="color:silver;">Un bijou digne des plus grands corsaires</span>'),
+      		('Bracelet ''Trésor Éclatant''', 87818.67, '<span style="color:purple;">L''élégance de la piraterie</span>'),
+      		('Sandales ''Captain Comfort''', 34466.03, '<span style="color:purple;">L''élégance de la piraterie</span>'),
+      		('Boucle d''oreille ''Secret Shine''', 60440.29, '<span style="color:blue;">Pour un style légendaire</span>'),
+      		('Casquette ''Corsaire Edition''', 49619.2, '<span style="color:gold;">Pour dominer l''océan des regards</span>'),
+      		('Produit Unique 87', 51814.63, '<span style="color:darkblue;">Pour t''hydrater en mer</span>'),
+      		('Blouson ''Corsaire Style''', 57042.18, '<span style="color:silver;">Un bijou digne des plus grands corsaires</span>'),
+      		('Veste ''Crew Ready''', 53429.2, '<span style="color:blue;">Pour un style légendaire</span>'),
+      		('Ceinture ''Captain''s Belt''', 77643.16, '<span style="color:blue;">Pour un style légendaire</span>'),
+      		('Jean ''Black Denim''', 84981.05, '<span style="color:darkblue;">Pour t''hydrater en mer</span>'),
+      		('Produit Unique 77', 82845.21, '<span style="color:silver;">Un bijou digne des plus grands corsaires</span>'),
+      		('Produit Unique 72', 42377.17, '<span style="color:green;">Un must pour l''hiver des flibustiers</span>'),
+      		('Pantalon ''D.U.C Legend''', 93908.62, '<span style="color:darkred;">La marque des vrais capitaines</span>'),
+      		('Haut ''Équipage Noir''', 68423.83, '<span style="color:red;">Rejoins l''équipage des pirates</span>'),
+      		('Sac ''Ocean Dreams''', 32814.59, '<span style="color:indigo;">Pour briller comme un trésor</span>'),
+      		('Produit Unique 90', 11511.43, '<span style="color:darkblue;">Pour t''hydrater en mer</span>'),
+      		('Chapeau ''Pirate Crew''', 49733.25, '<span style="color:darkred;">La marque des vrais capitaines</span>'),
+      		('Produit Unique 68', 78106.7, '<span style="color:silver;">Un bijou digne des plus grands corsaires</span>'),
+      		('Bracelet ''Ocean Shine''', 19583.46, '<span style="color:purple;">L''élégance de la piraterie</span>'),
+      		('Sacoche ''Pirate Bag''', 70664.36, '<span style="color:darkred;">La marque des vrais capitaines</span>'),
+      		('Montre ''Black Pearl Edition''', 22098.52, '<span style="color:green;">Un must pour l''hiver des flibustiers</span>'),
+      		('Blouson ''Pirate Moderne''', 84889.59, '<span style="color:darkred;">La marque des vrais capitaines</span>'),
+      		('Produit Unique 63', 35052.27, '<span style="color:indigo;">Pour briller comme un trésor</span>'),
+      		('Produit Unique 91', 70662.42, '<span style="color:red;">Rejoins l''équipage des pirates</span>'),
+      		('Produit Unique 73', 94382.76, '<span style="color:silver;">Un bijou digne des plus grands corsaires</span>'),
+      		('Sweat ''Pirate Fit''', 23608.86, '<span style="color:darkred;">La marque des vrais capitaines</span>'),
+      		('Pendentif ''Black Flag''', 20503.26, '<span style="color:blue;">Pour un style légendaire</span>'),
+      		('Chaussures ''Captain Sneakers''', 95912.62, '<span style="color:blue;">Pour un style légendaire</span>'),
+      		('Produit Unique 76', 26211.33, '<span style="color:purple;">L''élégance de la piraterie</span>'),
+      		('Sac ''Crew Gear''', 57496.82, '<span style="color:green;">Un must pour l''hiver des flibustiers</span>'),
+      		('Chemise ''Black Elegance''', 62107.86, '<span style="color:darkred;">La marque des vrais capitaines</span>'),
+      		('Produit Unique 89', 36300.93, '<span style="color:red;">Rejoins l''équipage des pirates</span>'),
+      		('Veste ''D.U.C Style''', 88827.2, '<span style="color:darkblue;">Pour t''hydrater en mer</span>'),
+      		('Écharpe ''Noir Élégant''', 43261.45, '<span style="color:purple;">L''élégance de la piraterie</span>'),
+      		('Produit Unique 70', 72639.36, '<span style="color:teal;">Pour transporter tes trésors</span>'),
+      		('Gourde ''Pirate Life''', 96211.63, '<span style="color:blue;">Pour un style légendaire</span>'),
+      		('Produit Unique 81', 65504.44, '<span style="color:darkblue;">Pour t''hydrater en mer</span>'),
+      		('Produit Unique 62', 89795.43, '<span style="color:silver;">Un bijou digne des plus grands corsaires</span>'),
+      		('Produit Unique 85', 58941.49, '<span style="color:silver;">Un bijou digne des plus grands corsaires</span>'),
+      		('Bague ''Captain''s Signet''', 38945.99, '<span style="color:darkblue;">Pour t''hydrater en mer</span>'),
+      		('Chemise ''D.U.C Classique''', 93202.18, '<span style="color:teal;">Pour transporter tes trésors</span>'),
+      		('Produit Unique 78', 11708.3, '<span style="color:gold;">Pour dominer l''océan des regards</span>'),
+      		('Sac ''Pirate Dreams''', 18477.5, '<span style="color:indigo;">Pour briller comme un trésor</span>'),
+      		('Produit Unique 71', 43769.55, '<span style="color:silver;">Un bijou digne des plus grands corsaires</span>'),
+      		('Produit Unique 84', 46521.34, '<span style="color:silver;">Un bijou digne des plus grands corsaires</span>'),
+      		('Chapeau ''Corsaire Noir''', 97254.75, '<span style="color:purple;">L''élégance de la piraterie</span>'),
+      		('Produit Unique 79', 33238.34, '<span style="color:indigo;">Pour briller comme un trésor</span>'),
+      		('Short ''Piraterie Casual''', 13558.81, '<span style="color:blue;">Pour un style légendaire</span>'),
+      		('Polo ''Équipage Style''', 12232.05, '<span style="color:indigo;">Pour briller comme un trésor</span>'),
+      		('Produit Unique 83', 27795.31, '<span style="color:purple;">L''élégance de la piraterie</span>'),
+      		('Gants ''Pirate Gear''', 30693.31, '<span style="color:darkblue;">Pour t''hydrater en mer</span>'),
+      		('Jean ''Crew Fit''', 38361.65, '<span style="color:red;">Rejoins l''équipage des pirates</span>');	
+      	]
+      
+      // Exécute la requête SQL précédemment définie pour insérer les enregistrements dans la table.
+      	HExécuteRequêteSQL(xREQ, hVérifieDoublon + hVérifieIntégrité)
+      
+      // Si tout s'est bien déroulé, retourne Vrai pour signaler le succès de la procédure.
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage 
+     type : 458752
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : WLR_COL_SansNom1
+resources :
+ string_res :
+  identifier : 0x178d5710fc1224bb
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

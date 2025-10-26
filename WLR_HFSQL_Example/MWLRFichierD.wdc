@@ -1,0 +1,143 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : MWLRFichierD
+ major_version : 29
+ minor_version : 0
+ type : 4
+ description : ""
+ subtype : 0
+class :
+ identifier : 0x176eba8d4e0684b2
+ internal_properties : CQAAAAkAAAB2/vstTMCJbS/hlxjFxirSqKvCUuv8YxgpWyl7S3iA
+ code_elements :
+  type_code : 10
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may not use this file except in compliance with the License.<§cs:10§>
+      You may obtain a copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law or agreed to in writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+      See the License for the specific language governing permissions and<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+      MWLRFichierD est une Classe, mapping = WLRFichierD
+      	hérite de WLR_Objet_Fichier_hfsql
+      //
+      	<MAPPING>
+      	m_IDPrimaire				est UUID					<mapping=IDPrimaire, clé unique>
+      	m_WLRFichierB_IDPrimaire	est UUID					<mapping=WLRFichierB_IDPrimaire>
+      	m_WLRFichierC_IDPrimaire	est un entier sur 8 octets	<mapping=WLRFichierC_IDPrimaire>
+      	<FIN>
+      //
+      PRIVÉE
+      	m_pclWLRFichierB est un mWLRFichierB dynamique
+      	m_pclWLRFichierC est un mWLRFichierC dynamique
+      fin
+     type : 131072
+   -
+     code : |1-
+      
+     type : 131074
+  procedures :
+   -
+     name : Constructeur
+     procedure_id : 1688492026372785330
+     type_code : 27
+     code : |1-
+      procédure Constructeur()
+     type : 589824
+   -
+     name : Constructeur
+     procedure_id : 1688492026372785330
+     type_code : 27
+     code : |1-
+      procédure Constructeur(xIDPrimaire)
+      //
+      	WLR_Objet_Fichier_HFSQL:'Constructeur'(xIDPrimaire)
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 589825
+   -
+     name : Destructeur
+     procedure_id : 1688492026372850866
+     type_code : 28
+     code : |1-
+      procédure Destructeur()
+     type : 655360
+  properties :
+   -
+     name : pclWLRFichierB
+     identifier : 0x1772905003989668
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique pclWLRFichierB() : MWLRFichierB
+         //
+         	RENVOYER :Propriété_Récupère(:m_pclWLRFichierB)
+         //
+         CAS ERREUR:
+         //
+             ErreurPropage()
+         //    
+           	renvoyer allouer un MWLRFichierB
+        type : 1966080
+      -
+        code : |1-
+         procédure publique pclWLRFichierB(Valeur)
+         //
+         	:Propriété_Affectation(Valeur)
+         //
+         CAS ERREUR:
+             ErreurPropage
+        type : 2031616
+     template_refs : []
+   -
+     name : pclWLRFichierC
+     identifier : 0x1772905c0399c596
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique pclWLRFichierC() : MWLRFichierC
+         //
+         	RENVOYER :Propriété_Récupère(:m_pclWLRFichierC)
+         //
+         CAS ERREUR:
+         //
+             ErreurPropage()
+         //    
+           	RENVOYER allouer un MWLRFichierC
+        type : 1966080
+      -
+        code : |1-
+         procédure publique pclWLRFichierC(Valeur)
+         //
+         	:Propriété_Affectation(Valeur)
+         //
+         CAS ERREUR:
+             ErreurPropage
+        type : 2031616
+     template_refs : []
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : Classe1
+resources :
+ string_res :
+  identifier : 0x176eba8a4e03765a
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

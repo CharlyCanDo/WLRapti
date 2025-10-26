@@ -1,0 +1,219 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : oWLR_Débogage_OLD
+ major_version : 29
+ minor_version : 0
+ type : 4
+ description : ""
+ subtype : 0
+class :
+ identifier : 0x18e96e548585da48
+ internal_properties : CQAAAAkAAAB2/vstTMCJbS/hlxjFxirSqKvCUuv8YxgpWyl7S3iA
+ code_elements :
+  type_code : 10
+  p_codes :
+   -
+     code : |1-
+      oWLR_Débogage_OLD est une Classe
+      //
+      	herite de WLR_o
+      //
+      public
+      //
+      	mp_WLR_Débogage_Type est un WLR_Débogage_Type
+      fin
+     type : 131072
+   -
+     code : |1-
+      
+     type : 131074
+  procedures :
+   -
+     name : Constructeur
+     procedure_id : 1795087235780565576
+     type_code : 27
+     code : |1-
+      procédure Constructeur(eWLR_Débogage_Type est un WLR_Débogage_Type)
+      //
+      	:mp_WLR_Débogage_Type = eWLR_Débogage_Type
+      //
+      cas erreur:
+      	erreurpropage
+     type : 589824
+   -
+     name : Destructeur
+     procedure_id : 1795087235780631112
+     type_code : 28
+     code : |1-
+      procédure Destructeur()
+     type : 655360
+   -
+     name : Texte
+     procedure_id : 1795087235780696648
+     type_code : 12
+     code : |1-
+      procédure Texte() : chaine
+      //
+      	retour = ""
+      ////
+      //	sTexte est une chaine
+      ////
+      //	sTexte += :m_Titre
+      ////
+      //	sTexte += RC + :m_Message
+      ////
+      //	sTexte += RC + :m_Pile + RC
+      ////
+      // 	sTexte += RC + gPoliceGras() + "Informations spécifique sur le projet en cours d'exécution :" + gPoliceGras(Faux) 
+      ////
+      //	sTexte += RC + :m_ProjectInfo.SérialiseVersJSONChaîne()
+      //// 	
+      //	si :m_ErreurInfo.m_errCodeSystème <> 0 ALORS
+      //		sTexte += RC + gPoliceGras() + "Informations spécifique sur l'erreur :" + gPoliceGras(Faux) 
+      //		sTexte += RC + :m_ErreurInfo.SérialiseVersJSONChaîne()		
+      //	FIN
+      ////// 	
+      ////	si :m_hErreurInfo.
+      ////	sTexte += RC + gPoliceGras() + "Informations spécifique sur l'erreur HFSQL:" + gPoliceGras(Faux) 
+      ////	sTexte += RC + :m_hErreurInfo.SérialiseVersJSONChaîne()
+      ////
+      //// 	sTexte += RC + gPoliceGras() + "Informations spécifique sur l'exception:" + gPoliceGras(Faux) 
+      //// 	
+      ////	sTexte += RC + :m_ExceptionInfo.SérialiseVersJSONChaîne()
+      ////
+      ////	trace(JSONVersChaîne(:m_ErreurInfo.SérialiseVersJSON(), psdMiseEnForme))
+      ////
+      //	renvoyer sTexte
+      ////
+      //cas erreur:
+      //	erreurpropage
+     type : 458752
+  properties :
+   -
+     name : m_Titre
+     identifier : 0x18e96e548586da48
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure privee m_Titre() : chaine
+         ////
+         //	retour = ""
+         ////
+         //	sTitre est une chaine
+         ////
+         //	sTitre = gPoliceGras() + gPoliceSoulignée() + :m_ProjectInfo:mp_NomProjet + gPoliceSoulignée(Faux) + gPoliceGras(Faux)
+         ////
+         //	renvoyer sTitre
+         ////
+         //cas erreur:
+         //	erreurpropage
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_Message
+     identifier : 0x18e96e548587da48
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_Message() : chaîne Unicode
+         ////
+         //	renvoyer = ""
+         ////
+         //	si :mp_Message ~= "" ALORS
+         //	//
+         //		selon :m_Type
+         //		//
+         //			CAS Audit_
+         //				ErreurDéclenche(1, "Le message de l'audit est vide.")
+         //				retour
+         //		//				
+         //			CAS Erreur_
+         //				:mp_Message = ErreurInfo(errComplet)
+         //		//	
+         //			CAS HErreur_
+         //				:mp_Message = HErreurInfo(hErrComplet)
+         //		//	
+         //			CAS Exception_
+         //				:mp_Message = ExceptionINfo(errComplet)
+         //		FIN
+         //	FIN
+         ////
+         //	renvoyer :mp_Message
+         ////
+         //cas erreur:
+         //	erreurpropage
+        type : 1966080
+      -
+        code : |1-
+         procédure publique m_Message(sMessage est chaîne Unicode)
+         ////
+         //	:mp_Message= sMessage
+         ////
+         //cas erreur:
+         //	erreurpropage
+        type : 2031616
+     template_refs : []
+   -
+     name : m_Pile
+     identifier : 0x18e96e548588da48
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure privee m_Pile() : chaine
+         //
+         	RETOUR = ""
+         //
+         	sTexte est une chaine
+         //
+         	sTexte += "Pile : "
+         //
+         	sTexte += [RC] + dbgInfo(dbgPile)
+         //
+         	RENVOYER sTexte
+         //
+         CAS ERREUR:
+         	ErreurPropage
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_WLR_Débogage_Type
+     identifier : 0x18e96ead85b0367c
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_WLR_Débogage_Type() : WLR_Débogage_Type
+         //
+         	renvoyer :mp_WLR_Débogage_Type
+         //
+         cas erreur:
+         	erreurpropage
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : Classe1
+resources :
+ string_res :
+  identifier : 0x18e96e56858ce1d9
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

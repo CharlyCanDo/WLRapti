@@ -1,0 +1,4 @@
+Bonjour UTF-8 sans BOM!
+Français : é è à ç œ û î ï
+中文: 你好世界
+日本語: こんにちは

@@ -1,0 +1,131 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : MParametrage
+ major_version : 29
+ minor_version : 0
+ type : 4
+ description : ""
+ subtype : 0
+class :
+ identifier : 0x176834070031eb2b
+ internal_properties : CQAAAAkAAAB2/vstTMCJbS/hlxjFxirSqKvCUuv8YxgpWyl7S3iA
+ code_elements :
+  type_code : 10
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may not use this file except in compliance with the License.<§cs:10§>
+      You may obtain a copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law or agreed to in writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+      See the License for the specific language governing permissions and<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+      MParametrage est une Classe <mapping=Parametrage>
+      	hérite de WLR_Objet_Fichier_HFSQL
+      //
+      	// Le code se trouvant entre <MAPPING> et <FIN> est généré automatiquement.
+      	// Il sera effacé et recréé entièrement à chaque génération depuis le menu contextuel
+      	// du fichier dans l'explorateur de projet ou dans l'analyse "..Regénérer la classe modèle"
+      	<MAPPING>
+      	m_Indice		est un entier sans signe sur 8 octets	<mapping=Indice>
+      	m_ParDefaut		est un booléen							<mapping=ParDefaut>
+      	m_Activer		est un booléen							<mapping=Activer>
+      	m_IDPrimaire	est UUID								<mapping=IDPrimaire, clé unique>
+      	m_Nom			est une chaîne ANSI						<mapping=Nom>
+      	m_Couleur		est une chaîne ANSI						<mapping=Couleur>
+      	m_CouleurFond	est une chaîne ANSI						<mapping=CouleurFond>
+      	<FIN>
+      //
+      protegee
+      	m_pclDéfinition est une définition
+      FIN
+     type : 131072
+   -
+     code : |1-
+      
+     type : 131074
+  procedures :
+   -
+     name : Constructeur
+     procedure_id : 1686655265123003179
+     type_code : 27
+     code : |1-
+      PROCEDURE Constructeur()
+      // 
+      //	:m_pclDéfinition = RécupèreDéfinition(objet)
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 589824
+   -
+     name : Constructeur
+     procedure_id : 1686655265123003179
+     type_code : 27
+     code : |1-
+      // @brief Constructeur de l'objet avec gestion d'identifiant primaire.
+      // Cette procédure initialise un objet en appelant la fonction 'Constructeur' 
+      // du module WLR_HFSQL avec l'identifiant primaire spécifié. En cas d'erreur, 
+      // elle propage cette dernière.
+      //
+      // @param[in] xIDPrimaire Identifiant primaire utilisé pour l'initialisation de l'objet.
+      //
+      // @details
+      // - La procédure appelle la fonction `HLitRecherche` pour rechercher un enregistrement 
+      //   correspondant à l'identifiant primaire dans le fichier mappé.
+      // - Si aucun enregistrement n'est trouvé, elle applique des valeurs par défaut définies 
+      //   dans l'éditeur d'analyses via `HRAZ`.
+      // - Les membres de l'objet sont ensuite initialisés à partir des rubriques de l'enregistrement via `FichierVersMémoire`.
+      //
+      // @return Aucun. En cas d'erreur, l'erreur est propagée via `ErreurPropage`.
+      //
+      // @note
+      // - Cette procédure repose sur l'intégration avec le module WLR_HFSQL.
+      //
+      // @example
+      // ```
+      // xIDPrimaire = 12345;
+      // Constructeur(xIDPrimaire);
+      // ```
+      //
+      // @license Sous licence propriétaire ou selon les termes spécifiés par le projet.
+      procédure Constructeur(xIDPrimaire) 
+      // 
+      //	:m_pclDéfinition = RécupèreDéfinition(objet)
+      //
+      	WLR_Objet_Fichier_HFSQL:'Constructeur'(xIDPrimaire)
+      //
+      CAS ERREUR:
+          ErreurPropage 
+     type : 589825
+   -
+     name : Destructeur
+     procedure_id : 1686655265123068715
+     type_code : 28
+     code : |1-
+      PROCEDURE Destructeur()
+     type : 655360
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : Classe1
+resources :
+ string_res :
+  identifier : 0x181202850006c2e1
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+  strings :
+   -
+     text : {}
+     index : 0
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

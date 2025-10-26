@@ -1,0 +1,972 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : WLR_Objets_Fichier_HFSQL
+ major_version : 29
+ minor_version : 0
+ type : 4
+ description : ""
+ subtype : 0
+class :
+ identifier : 0x177449c52f8c10a7
+ internal_properties : CQAAAAkAAAB2/vstTMCJbS/hlxjFxirSqKvCUuv8YxgpWyl7S3iA
+ code_elements :
+  type_code : 10
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may not use this file except in compliance with the License.<§cs:10§>
+      You may obtain a copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law or agreed to in writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+      See the License for the specific language governing permissions and<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+      
+      WLR_Objets_Fichier_HFSQL est une Classe
+      	herite de WLR_Objets_Fichier
+      fin
+     type : 131072
+   -
+     code : |1-
+      
+     type : 131074
+  procedures :
+   -
+     name : Constructeur
+     procedure_id : 1690056871426003111
+     type_code : 27
+     code : |1-
+      procédure Constructeur(sAttributMapping est une chaine, sTableauTrieMembre est une chaine = "DepuisAnalyse")
+      //
+      	WLR_Objets_Fichier:'Constructeur'(sAttributMapping, sTableauTrieMembre)
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 589824
+   -
+     name : Destructeur
+     procedure_id : 1690056871426068647
+     type_code : 28
+     code : |1-
+      procédure Destructeur()
+     type : 655360
+   -
+     name : Charge
+     procedure_id : 1690087503443583695
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief
+      // Redéfinition de la méthode `Charge` pour exécuter une requête SQL ou paramétrée.
+      //
+      // @details
+      // Cette méthode exécute les étapes nécessaires pour charger des données en utilisant 
+      // un objet `WLR_Requête` dynamique. Elle inclut :
+      // 1. La préparation de la requête via la méthode `Charge_Requête_Prépare`.
+      // 2. L'exécution de la requête via la méthode `Charge_Requête_Execute`.
+      //
+      // Si une erreur survient à n'importe quelle étape, elle est capturée et propagée.
+      //
+      // @override
+      // Cette méthode redéfinit la méthode `WLR_Objets_Fichier.Charge`.
+      //
+      // @author
+      // Charly CanDo
+      //
+      // @date
+      // 2025-01-04
+      //
+      // @version
+      // 1.0
+      //
+      // @param pclWLR_Requête : WLR_Requête dynamique
+      // Objet contenant les informations sur la requête à préparer et exécuter.
+      //
+      // @return
+      // - Vrai : si toutes les étapes de préparation et d'exécution ont été réalisées avec succès.
+      // - Faux : en cas d'échec.
+      //
+      // @error
+      // - Erreur si une anomalie est rencontrée lors de la préparation ou de l'exécution 
+      //   de la requête.
+      // - Les erreurs sont propagées pour un traitement en amont.
+      //
+      // @example
+      // Charge(pclWLR_Requête)
+      // Cette méthode prépare la requête définie dans l'objet `pclWLR_Requête`,
+      // puis exécute la requête pour charger les données associées.
+      //
+      // @note
+      // Cette méthode sert de point d'entrée pour le processus complet de préparation 
+      // et d'exécution des requêtes SQL ou paramétrées, en s'appuyant sur des méthodes internes.
+      //
+      // @license
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      // Redéfinition de la méthode WLR_Objets_Fichier.Charge
+      PROCÉDURE virtual protegee Charge(pclWLR_Requête est un WLR_Requête dynamique) : boolean
+      // Initialise la valeur de retour par défaut à -1, indiquant une erreur.
+      	RETOUR = faux
+      	
+      // Appelle la méthode de préparation de la requête. 
+      // Cette étape configure les paramètres ou initialise les ressources nécessaires avant l'exécution.
+          :Requête_Prépare(pclWLR_Requête)
+      
+      // Appelle la méthode d'exécution de la requête.
+      // Cette étape exécute la logique définie dans la requête SQL ou paramétrée et traite les résultats.
+          :Charge_Requête_Execute(pclWLR_Requête)
+      //
+      	renvoyer vrai
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : Charge_Requête_Execute
+     procedure_id : 1691433236172187907
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief
+      // Exécution d'une requête SQL en fonction de la méthode spécifiée.
+      //
+      // @details
+      // Cette procédure exécute une requête SQL ou une requête paramétrée selon 
+      // les données disponibles dans l'objet dynamique `pclWLR_Requête`. 
+      // Les méthodes prises en charge :
+      // - Requête paramétrée via `pclWLR_Requête.m_REQ` : La requête est exécutée 
+      //   en appelant la procédure `Charge_Requête_Execute_REQ`.
+      // - Code SQL direct via `pclWLR_Requête.m_CodeSQL` : Le code SQL est exécuté 
+      //   en appelant la procédure `Charge_Requête_Execute_CodeSQL`.
+      //
+      // Si aucune méthode valide n'est définie, une erreur explicite est déclenchée.
+      //
+      // @author
+      // Charly CanDo
+      //
+      // @date
+      // 2025-01-04
+      //
+      // @version
+      // 1.1
+      //
+      // @param pclWLR_Requête : WLR_Requête dynamique
+      // Objet contenant les informations sur la requête à exécuter, y compris 
+      // la méthode (requête paramétrée ou code SQL direct).
+      //
+      // @return
+      // - Vrai : si la requête a été exécutée avec succès.
+      // - Faux : en cas d'échec.
+      //
+      // @error
+      // - Erreur si aucune méthode d'exécution valide n'est spécifiée dans l'objet.
+      // - Erreur si une anomalie est rencontrée lors de l'exécution de la requête.
+      //
+      // @example
+      // Charge_Requête_Execute(pclWLR_Requête)
+      // Cette procédure exécutera la requête définie dans l'objet dynamique 
+      // `pclWLR_Requête`, en utilisant soit une requête paramétrée, soit 
+      // un code SQL direct.
+      //
+      // @note
+      // Cette procédure agit comme un point d'entrée central pour l'exécution des 
+      // requêtes SQL, permettant une gestion uniforme des différentes méthodes.
+      //
+      // @license
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure virtual privee Charge_Requête_Execute(pclWLR_Requête est un WLR_Requête dynamique = :m_requete) : boolean
+      // Initialise la valeur de retour à `Faux` pour indiquer un échec par défaut.
+          RETOUR = Faux
+      
+      	<BLOC Étape 1 : Exécution de la requête SQL>
+      	// Exécute la requête SQL via HFSQL avec la source de données temporaire.
+      	    HExécuteRequêteSQL(pclWLR_Requête.m_CodeSQLSourceDonnée, hRequêteDéfaut, pclWLR_Requête.m_CodeSQL)
+      	
+      	// Si le mode débogage est activé, capture le code SQL réellement exécuté pour une éventuelle analyse.
+      	    SI dbgActiveAssertion ALORS
+      	    // Enregistre le code SQL exécuté dans `m_CodeSQLExécuté` pour le suivi.
+      	        pclWLR_Requête.m_CodeSQLExécuté = pclWLR_Requête.m_CodeSQLSourceDonnée..CodeSQLExécuté
+      	    FIN
+      	<FIN>
+      
+      	<BLOC Étape 2 : Gestion des résultats SQL>
+      	// Récupère la classe de l'objet associé à l'enregistrement actuel.
+      	    sObjetClasse est une chaîne = {":m_objet", indVariable}..Classe
+      	
+      	// Vérifie le nombre d'enregistrements retournés par la requête SQL.
+      	    SELON HNbEnr(pclWLR_Requête.m_CodeSQLSourceDonnée)
+      	    
+      	    // Si aucun enregistrement n'est trouvé, retourne.
+      	        CAS 0 :
+      	            RETOUR
+      	    
+      	    // Si un seul enregistrement est trouvé, le crée ou le met à jour dans le tableau.
+      	        CAS 1 :
+      	        // Recherche l'index d'un enregistrement existant dans le tableau des résultats.
+      	            nTableauCherche est un entier = TableauCherche({":m_tab", indVariable}, tcLinéaire, "m_" + {":m_objet:AttributMappingCléUnique", indVariable}, {"pclWLR_Requête.m_CodeSQLSourceDonnée.IDPrimaire", indRubrique})
+      	            
+      	        // Supprime l'enregistrement existant s'il est trouvé.
+      	            SI nTableauCherche <> -1 ALORS TableauSupprime({":m_tab", indVariable}, nTableauCherche)
+      	
+      	        // Initialise une variable pour l'index du nouvel élément ajouté dans le tableau.
+      	            nTableauAjoute est un entier
+      	
+      	        // Ajoute l'enregistrement selon le mode d'allocation défini.
+      	            SELON Vrai
+      	                CAS pclWLR_Requête.m_AllocationRubrique
+      	                // Allocation par rubrique : crée une instance de la classe associée et copie les données.
+      	                    nTableauAjoute = TableauAjoute({":m_tab", indVariable}, allouer un sObjetClasse())
+      	                    FichierVersMémoire({":m_tab[[%nTableauAjoute%]]", indVariable}, pclWLR_Requête.m_CodeSQLSourceDonnée)
+      	                
+      	                CAS pclWLR_Requête.m_AllocationDynamique
+      	                // Allocation dynamique : crée un objet avec l'ID primaire.
+      	                    nTableauAjoute = TableauAjoute({":m_tab", indVariable}, allouer un sObjetClasse({"pclWLR_Requête.m_CodeSQLSourceDonnée.IDPrimaire", indRubrique}))
+      	                
+      	                AUTRE CAS
+      	                // Déclenche une erreur si le mode d'allocation est invalide ou non spécifié.
+      	                    ErreurDéclenche(1, "Mode d'allocation non spécifié ou invalide. Utilisez 'AllocationRubrique' ou 'AllocationDynamique'.")
+      	                    RETOUR
+      	            FIN
+      	
+      	    // Si plusieurs enregistrements sont retournés, les traite selon le mode d'allocation.
+      	        AUTRE CAS :
+      	            SELON Vrai
+      	                
+      	                CAS pclWLR_Requête.m_AllocationRubrique
+      	                // Allocation par rubrique : réinitialise l'objet et copie les données dans le tableau.
+      	                    VariableRAZ({":m_objet", indVariable})
+      	                    HLitPremier(pclWLR_Requête.m_CodeSQLSourceDonnée, hSansRafraîchir)
+      	                    TANTQUE PAS HEnDehors(pclWLR_Requête.m_CodeSQLSourceDonnée)
+      	                        FichierVersMémoire({":m_objet", indVariable}, pclWLR_Requête.m_CodeSQLSourceDonnée)
+      	                        TableauAjoute({":m_tab", indVariable}, {":m_objet", indVariable})
+      	                    continue:   
+      	                        HLitSuivant(pclWLR_Requête.m_CodeSQLSourceDonnée)
+      	                    FIN
+      	
+      	                CAS pclWLR_Requête.m_AllocationDynamique
+      	                // Allocation dynamique : instancie des objets pour chaque enregistrement et les ajoute au tableau.
+      	                    HLitPremier(pclWLR_Requête.m_CodeSQLSourceDonnée, hSansRafraîchir)
+      	                    TANTQUE PAS HEnDehors(pclWLR_Requête.m_CodeSQLSourceDonnée)
+      	                        TableauAjoute({":m_tab", indVariable}, allouer un sObjetClasse({"pclWLR_Requête.m_CodeSQLSourceDonnée.IDPrimaire", indRubrique}))
+      						continue:
+      	                        HLitSuivant(pclWLR_Requête.m_CodeSQLSourceDonnée)
+      	                    FIN
+      	
+      	                AUTRE CAS
+      	                // Déclenche une erreur si le mode d'allocation est invalide ou non spécifié.
+      	                    ErreurDéclenche(1, "Mode d'allocation non spécifié ou invalide. Utilisez 'AllocationRubrique' ou 'AllocationDynamique'.")
+      	                    RETOUR
+      	            FIN
+      	    FIN
+      	<FIN>
+      
+      // Trie le tableau des résultats pour garantir l'ordre des données.
+          :Trie()
+      
+      // Retourne `Vrai` pour indiquer que toutes les opérations ont été réalisées avec succès.
+          RENVOYER Vrai
+      
+      CAS ERREUR:
+      // Capture et propage les erreurs rencontrées pendant l'exécution.
+          ErreurPropage 
+      FIN:
+      // Libère les ressources en annulant la déclaration de la source de données SQL temporaire, si nécessaire.
+      	si pclWLR_Requête.m_CodeSQLSourceDonnée_AnnuleDéclaration ALORS
+      		HAnnuleDéclaration(pclWLR_Requête.m_CodeSQLSourceDonnée)		
+      	FIN
+         
+      // Réinitialise la variable d'objet pour nettoyer la mémoire utilisée.
+          VariableRAZ({":m_objet", indVariable})
+     type : 458752
+   -
+     name : Charge_Depuis_Rubrique
+     procedure_id : 1690088426871007473
+     type_code : 12
+     code : |1-
+      
+      // ============================================================================
+      // @brief
+      // Charge les données en filtrant par une rubrique spécifique.
+      //
+      // @details
+      // Cette méthode permet de charger des données à partir d'une rubrique spécifique 
+      // en utilisant une requête SQL avec un filtre. Elle construit dynamiquement un 
+      // code SQL basé sur la rubrique spécifiée (`sRubrique`) et un paramètre (`sValeur`).
+      // Le mode d'allocation des résultats peut être configuré pour être dynamique ou 
+      // basé sur des rubriques.
+      //
+      // Fonctionnement :
+      // 1. Le mode d'allocation est défini via le paramètre `bAllocationDynamique`.
+      // 2. Un code SQL est construit avec une clause `WHERE` pour filtrer les enregistrements.
+      // 3. La valeur du paramètre `sValeur` est associée dynamiquement au filtre SQL.
+      // 4. La méthode `Charge` est appelée pour exécuter la requête et traiter les résultats.
+      //
+      // @author
+      // Charly CanDo
+      //
+      // @date
+      // 2025-01-04
+      //
+      // @version
+      // 1.0
+      //
+      // @param sRubrique : chaîne
+      // Nom de la rubrique sur laquelle appliquer le filtre.
+      //
+      // @param sValeur : chaîne
+      // Valeur utilisée pour filtrer les enregistrements sur la rubrique spécifiée.
+      // Par défaut, cette valeur est "1".
+      //
+      // @param bAllocationDynamique : boolean
+      // Indique si les résultats doivent être alloués dynamiquement. 
+      // - `Vrai` : Alloue des objets dynamiques pour chaque enregistrement trouvé.
+      // - `Faux` : Utilise une allocation basée sur les rubriques.
+      //
+      // @return
+      // - Vrai : si les données ont été chargées avec succès.
+      // - Faux : en cas d'échec.
+      //
+      // @error
+      // - Une erreur est déclenchée si la requête SQL échoue ou si des problèmes 
+      //   surviennent lors de l'allocation des résultats.
+      // - Les erreurs rencontrées pendant l'exécution sont capturées et propagées.
+      //
+      // @example
+      // Charge_Depuis_Rubrique("NomRubrique", "ValeurFiltre", Vrai)
+      // Cette méthode filtre les enregistrements de la rubrique `NomRubrique` en utilisant 
+      // `ValeurFiltre` comme valeur, avec un mode d'allocation dynamique.
+      //
+      // @note
+      // Cette méthode est une redéfinition de `WLR_Objets_Fichier.Charge_Depuis_Rubrique` 
+      // et offre une gestion flexible des requêtes SQL avec filtres.
+      //
+      // @license
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      // Redéfinition de la méthode WLR_Objets_Fichier.Charge_Depuis_Rubrique
+      PROCÉDURE virtual protegee Charge_Depuis_Rubrique(sRubrique est une chaîne, LOCAL sValeur est une chaîne = 1, bAllocationDynamique est un boolean = Vrai) : boolean
+      // Initialise la valeur de retour à `Faux` pour indiquer un échec par défaut.
+          RETOUR = Faux
+      
+      // Déclare une variable locale `cWLR_Requête` de type dynamique `WLR_Requête`.
+      // Cette variable sera utilisée pour construire et exécuter une requête SQL avec un filtre.
+          cWLR_Requête est un WLR_Requête
+      
+      // Définit le mode d'allocation dynamique ou par rubrique pour la requête.
+      // Si `bAllocationDynamique` est `Vrai`, les résultats seront instanciés dynamiquement.
+          cWLR_Requête.m_AllocationDynamique = bAllocationDynamique
+      
+      // Définit le code SQL pour sélectionner des données depuis une rubrique spécifique.
+      // Le code SQL est construit dynamiquement et inclut un filtre sur la rubrique spécifiée (`sRubrique`).
+          cWLR_Requête.m_CodeSQL = [
+              SELECT
+                  [%:AttributMapping%].[%{":m_objet:AttributMappingCléUnique", indVariable}%] AS IDPrimaire
+              FROM
+                  [%:AttributMapping%]
+              WHERE
+                  [%:AttributMapping%].[%sRubrique%] = {paramValeur}
+          ]
+      
+      // Ajoute un paramètre à la requête SQL pour associer la valeur `sValeur` à la variable `paramValeur`.
+      // Cette valeur est utilisée dans la clause WHERE pour filtrer les enregistrements.
+          cWLR_Requête.m_Paramètres.Ajoute("paramValeur", sValeur)
+      
+      // Appelle la méthode `Charge` avec l'objet `cWLR_Requête`.
+      // Cette méthode exécute la requête SQL définie et traite les résultats.
+          RENVOYER :Charge(cWLR_Requête)
+      
+      // Gestion des erreurs : capture et propage les erreurs rencontrées pendant l'exécution.
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : Cherche_Depuis_Rubrique
+     procedure_id : 1691507166432186656
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief
+      // Recherche un élément dans un tableau en fonction d'une rubrique et d'une valeur donnée.
+      //
+      // @details
+      // Cette méthode redéfinit `WLR_Objets_Fichier.Cherche_Depuis_Rubrique` pour effectuer une recherche 
+      // dans un tableau basé sur une rubrique spécifiée et une valeur correspondante. 
+      // Si l'élément n'est pas trouvé lors de la première recherche, la méthode tente de charger les 
+      // données depuis la rubrique et d'effectuer une nouvelle recherche.
+      //
+      // Fonctionnement :
+      // 1. Une recherche initiale est effectuée dans le tableau `:m_tab`.
+      // 2. Si un élément correspondant est trouvé, il est immédiatement renvoyé.
+      // 3. Si aucun élément n'est trouvé, les données sont rechargées depuis la rubrique spécifiée, 
+      //    et une nouvelle tentative de recherche est effectuée.
+      // 4. La méthode utilise un maximum de deux itérations pour limiter les recherches.
+      //
+      // @author
+      // Charly CanDo
+      //
+      // @date
+      // 2025-01-04
+      //
+      // @version
+      // 1.0
+      //
+      // @param sRubrique : chaîne
+      // Nom de la rubrique à utiliser pour la recherche.
+      //
+      // @param vValeur : tout type
+      // Valeur à rechercher dans la rubrique spécifiée. Par défaut, la valeur est `Vrai`.
+      //
+      // @return
+      // - L'élément trouvé correspondant à la rubrique et à la valeur, si disponible.
+      // - Null : si aucun élément n'est trouvé après deux itérations.
+      //
+      // @error
+      // - Les erreurs survenues lors de la recherche ou du chargement des données sont capturées 
+      //   et propagées pour un traitement en amont.
+      //
+      // @example
+      // Cherche_Depuis_Rubrique("NomRubrique", "ValeurRecherche")
+      // Cette méthode recherche un élément correspondant à la valeur `ValeurRecherche` dans 
+      // la rubrique `NomRubrique`. Si aucun élément n'est trouvé, les données sont rechargées 
+      // et une nouvelle recherche est effectuée.
+      //
+      // @note
+      // Cette méthode optimise la recherche dans un tableau avec une approche en deux étapes :
+      // une recherche initiale et un rechargement des données en cas d'échec.
+      //
+      // @license
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      // Redéfinition de la méthode WLR_Objets_Fichier.Cherche_Depuis_Rubrique
+      PROCÉDURE virtual protegee Cherche_Depuis_Rubrique(sRubrique est une chaîne, vValeur = vrai) : ? 
+      // Initialise la valeur de retour par défaut à Null pour indiquer qu'aucun élément n'a été trouvé.
+      	RETOUR = Null
+      // Utilise une boucle avec un maximum de deux itérations.
+      	BOUCLE(2)
+      	// Cherche un élément dans le tableau basé sur la valeur vraie de la rubrique spécifiée.
+      		nI est un entier = TableauCherche({":m_tab", indVariable}, tcLinéaire, ":m_[%sRubrique%]", vValeur)
+      		SI nI <> -1 ALORS
+      			// Si un élément correspondant est trouvé, il est renvoyé.
+      			RENVOYER {":m_tab[[%nI%]]", indVariable}
+      		FIN
+      	// Si l'élément n'est pas trouvé, continue l'exécution en rechargeant les données.
+      	CONTINUE:
+      	// Charge les données à partir de la rubrique spécifiée.
+      		:Charge_Depuis_Rubrique(sRubrique)
+      	FIN
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : Charge_Activer
+     procedure_id : 1691449574473217732
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief
+      // Charge uniquement les enregistrements actifs en se basant sur la rubrique "Activer".
+      //
+      // @author
+      // Charly CanDo
+      //
+      // @date
+      // 2025-01-04
+      //
+      // @version
+      // 1.0
+      //
+      // @details
+      // Cette méthode redéfinit `WLR_Objets_Fichier.Charge_Activer` pour charger les données 
+      // marquées comme actives. Elle utilise la rubrique "Activer" comme critère de filtre 
+      // pour ne récupérer que les enregistrements ayant ce statut.
+      //
+      // Fonctionnement :
+      // 1. La méthode appelle `Charge_Depuis_Rubrique` en spécifiant la rubrique "Activer".
+      // 2. Si aucun enregistrement actif n'est trouvé en mémoire, la méthode tente de charger 
+      //    ces données depuis la source associée.
+      // 3. Retourne `Vrai` si les données ont été chargées avec succès.
+      //
+      // @return (booléen)
+      // - Vrai : si les enregistrements actifs ont été chargés avec succès.
+      // - Faux : en cas d'échec.
+      //
+      // @error
+      // - Les erreurs rencontrées pendant le chargement des enregistrements actifs sont 
+      //   capturées et propagées pour un traitement en amont.
+      //
+      // @preconditions
+      // - Les données doivent contenir une rubrique "Activer" utilisée pour filtrer les enregistrements actifs.
+      //
+      // @postconditions
+      // - Seuls les enregistrements actifs sont chargés en mémoire.
+      //
+      // @example
+      // Charge_Activer()
+      // Cette méthode charge uniquement les enregistrements ayant le statut actif en 
+      // utilisant la rubrique "Activer".
+      //
+      // @note
+      // - Cette méthode simplifie l'isolation et la manipulation des données actives d'un objet.
+      // - Elle repose sur la méthode `Charge_Depuis_Rubrique`.
+      //
+      // @license
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      // Redéfinition de la méthode WLR_Objets_Fichier.Charge_Activer
+      PROCÉDURE virtual PROTÉGÉE Charge_Activer() : booléen
+      // Initialise la valeur de retour à `Faux` pour indiquer un échec par défaut.
+          RETOUR = Faux
+      
+      // Appelle la méthode `Charge_Depuis_Rubrique` pour charger les données actives 
+      // en se basant sur la rubrique "Activer".
+          RENVOYER :Charge_Depuis_Rubrique("Activer")
+      
+      // Gestion des erreurs : capture et propage les erreurs rencontrées pendant l'exécution.
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : Charge_Tout
+     procedure_id : 1690088886432615380
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief Charge tous les enregistrements de la table cible dans un tableau dynamique.
+      //
+      // @author
+      // Charly CanDo
+      //
+      // @date
+      // 2025-01-18
+      //
+      // @version
+      // 1.1
+      //
+      // @details
+      // Cette procédure charge tous les enregistrements d'une table cible en utilisant une requête SQL. 
+      // Les objets sont créés dynamiquement pour chaque enregistrement trouvé grâce au mode d'allocation 
+      // dynamique. Les résultats sont stockés dans un tableau dynamique associé.
+      //
+      // @return (booléen)
+      // - `Vrai` : Si tous les enregistrements ont été chargés avec succès.
+      // - `Faux` : En cas d'échec.
+      //
+      // @error Gestion des erreurs :
+      // - Si une erreur survient pendant l'exécution de la requête ou le chargement des données, 
+      //   l'erreur est capturée et propagée pour un traitement ultérieur.
+      //
+      // @example
+      // // Exemple d'utilisation :
+      // SI Charge_Tout() ALORS
+      //    Info("Tous les enregistrements ont été chargés avec succès.")
+      // SINON
+      //    Erreur("Échec lors du chargement des enregistrements.")
+      // FIN
+      //
+      // @note
+      // - La méthode utilise l'objet dynamique `WLR_Requête` pour définir et exécuter une requête SQL.
+      // - Le tableau dynamique est vidé avant de charger les nouveaux enregistrements.
+      //
+      // @license
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      // Redéfinition de la méthode WLR_Objets_Fichier.Charge_Tout
+      PROCÉDURE virtual protegee Charge_Tout() : boolean
+      
+      // Initialise la valeur de retour à `Faux` pour indiquer un échec par défaut.
+          RETOUR = Faux
+          
+      // Supprime tous les éléments existants du tableau dynamique associé.
+      	TableauSupprimeTout({":m_tab", indVariable})
+      	
+      // Déclare une variable locale `cWLR_Requête` de type dynamique `WLR_Requête`.
+      // Cette variable sera utilisée pour construire et exécuter une requête SQL.
+          cWLR_Requête est un WLR_Requête
+      
+      // Définit le mode d'allocation dynamique pour la requête SQL.
+      // Cela permet d'instancier dynamiquement des objets pour chaque enregistrement trouvé.
+          cWLR_Requête.m_AllocationDynamique = Vrai
+      
+      // Définit le code SQL pour sélectionner tous les enregistrements de la table cible.
+      // Le code SQL est construit dynamiquement en utilisant les informations d'attributs mappés.
+          cWLR_Requête.m_CodeSQL = [
+              SELECT
+                  [%:AttributMapping%].[%{":m_objet:AttributMappingCléUnique", indVariable}%] AS IDPrimaire
+              FROM
+                  [%:AttributMapping%]
+          ]
+      
+      // Appelle la méthode `Charge` avec l'objet `cWLR_Requête`.
+      // Cette méthode exécute la requête SQL définie et charge les résultats dans le tableau.
+          :Charge(cWLR_Requête)
+      
+      // Retourne `Vrai` pour indiquer que tous les enregistrements ont été chargés avec succès.
+          RENVOYER Vrai
+      
+      // Gestion des erreurs : capture et propage les erreurs rencontrées pendant l'exécution.
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : Cherche_ParDéfaut
+     procedure_id : 1690089371767506111
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief
+      // Recherche l'élément marqué comme "Par défaut" dans la mémoire ou le charge depuis la base.
+      //
+      // @details
+      // Cette méthode redéfinit `WLR_Objets_Fichier.Cherche_ParDéfaut` pour rechercher 
+      // un élément basé sur la rubrique "ParDefaut". Si l'élément n'est pas présent en 
+      // mémoire, il est chargé depuis la base de données.
+      //
+      // Fonctionnement :
+      // 1. La méthode utilise `Cherche_Depuis_Rubrique` pour effectuer la recherche dans 
+      //    la rubrique "ParDefaut".
+      // 2. Si aucun élément n'est trouvé, les données sont automatiquement chargées depuis 
+      //    la rubrique et une nouvelle tentative est effectuée.
+      // 3. Retourne l'élément trouvé ou `Null` si aucun élément correspondant n'existe.
+      //
+      // @author
+      // Charly CanDo
+      //
+      // @date
+      // 2025-01-04
+      //
+      // @version
+      // 1.0
+      //
+      // @return
+      // - L'élément trouvé correspondant à la rubrique "ParDefaut", si disponible.
+      // - Null : si aucun élément correspondant n'est trouvé.
+      //
+      // @error
+      // - Les erreurs rencontrées pendant la recherche ou le chargement des données sont 
+      //   capturées et propagées pour un traitement en amont.
+      //
+      // @example
+      // Cherche_ParDéfaut()
+      // Cette méthode retourne l'élément marqué comme "Par défaut" pour l'objet courant.
+      //
+      // @note
+      // Cette méthode simplifie la recherche de valeurs par défaut pour un objet donné, 
+      // en gérant automatiquement le chargement des données manquantes.
+      //
+      // @license
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      // Redéfinition de la méthode WLR_Objets_Fichier.Cherche_ParDéfaut
+      PROCÉDURE virtual PROTÉGÉE Cherche_ParDéfaut() : ?
+      // Initialise la valeur de retour par défaut à Null pour indiquer qu'aucun élément "Par défaut" n'a été trouvé.
+          RETOUR = Null
+      
+      // Recherche l'élément associé à la rubrique "ParDefaut".
+      // Si l'élément n'est pas présent en mémoire, la méthode "Cherche_Depuis_Rubrique" 
+      // charge les données correspondantes depuis la base et effectue une nouvelle tentative de recherche.
+          RENVOYER :Cherche_Depuis_Rubrique("ParDefaut")
+      
+      // Gestion des erreurs : capture et propage les erreurs rencontrées pendant l'exécution.
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : Requête_Execute
+     procedure_id : 1694042223386484667
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // Redéfinition de la méthode WLR_Objets_Fichier.Requête_Execute
+      //
+      // @brief
+      // Exécute une requête SQL et gère les résultats selon le mode d'allocation défini.
+      //
+      // @details
+      // Cette méthode redéfinit `WLR_Objets_Fichier.Requête_Execute` pour exécuter une requête SQL et gérer 
+      // ses résultats. La procédure suit les étapes suivantes :
+      // 
+      // - **Étape 1 : Exécution de la requête SQL** :
+      //   - Vérifie si une connexion est définie ou utilise la configuration par défaut.
+      //   - Exécute la requête SQL via HFSQL et capture le code SQL exécuté si le mode débogage est actif.
+      //
+      // - **Étape 2 : Gestion des résultats** :
+      //   - Si le mode d'allocation est "AllocationRubrique", copie les résultats dans un tableau structuré.
+      //   - Si le mode d'allocation est "AllocationDynamique", instancie des objets dynamiques pour chaque enregistrement.
+      //
+      // En cas d'erreur, une exception est capturée et propagée. Les ressources associées à la requête sont également nettoyées.
+      //
+      // @auteur
+      // Charly CanDo
+      //
+      // @date
+      // 2025-01-10
+      //
+      // @version
+      // 1.5
+      //
+      // @return
+      // - **Nombre d'occurrences** : Nombre d'enregistrements traités avec succès.
+      // - **-1** : En cas d'échec.
+      //
+      // @error
+      // - Aucune connexion ou source de données valide définie.
+      // - Mode d'allocation non spécifié ou invalide.
+      // - Erreurs HFSQL lors de l'exécution ou du traitement des résultats.
+      //
+      // @example
+      // // Exemple d'utilisation
+      // SI Requête_Execute() > 0 ALORS
+      //    Info("Requête exécutée avec succès, résultats traités.")
+      // SINON
+      //    Erreur("Erreur lors de l'exécution de la requête.")
+      // FIN
+      //
+      // @note
+      // - En mode débogage, le code SQL exécuté est capturé dans `m_CodeSQLExécuté` pour vérification.
+      // - La méthode nettoie automatiquement les ressources après l'exécution.
+      //
+      // @license
+      // Apache License 2.0. Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      PROCÉDURE virtual Requête_Execute() : entier
+      // Initialisation de la valeur de retour à -1 pour indiquer un échec par défaut.
+          RETOUR = -1
+      
+      <BLOC Étape 1 : Exécution de la requête SQL>
+          AVEC :m_Requête
+          // Vérifie si une connexion est définie ou utilise la configuration par défaut.
+              SI .m_Connexion ~= "" ALORS
+              // Exécution de la requête SQL avec les paramètres par défaut.
+                  HExécuteRequêteSQL(:m_CodeSQLSourceDonnée, :m_Mode, :m_CodeSQL)
+              SINON
+              // Exécution de la requête SQL avec une connexion explicitement spécifiée.
+                  HExécuteRequêteSQL(:m_CodeSQLSourceDonnée, .m_Connexion, :m_Mode, :m_CodeSQL)
+              FIN
+          FIN
+      
+          // Capture le code SQL exécuté si le mode débogage est actif.
+          SI dbgActiveAssertion ALORS
+          // Stocke le code SQL exécuté dans `m_CodeSQLExécuté` pour suivi et analyse.
+              :m_Requête.m_CodeSQLExécuté = :m_Requête.m_CodeSQLSourceDonnée..CodeSQLExécuté
+          FIN
+      <FIN>
+      
+      <BLOC Étape 2 : Gestion des résultats de la requête SQL>
+          // Traite les résultats de la requête en fonction du mode d'allocation spécifié.
+          SELON Vrai
+      
+          // Mode "AllocationRubrique" : copie les résultats directement dans un tableau.
+              CAS :m_Requête.m_AllocationRubrique
+              // Copie les données SQL dans un tableau structuré pour une gestion optimisée.
+                  FichierVersTableau({":m_tab", indVariable}, :m_Requête.m_CodeSQLSourceDonnée)
+      
+          // Mode "AllocationDynamique" : instancie dynamiquement des objets pour chaque enregistrement.
+              CAS :m_Requête.m_AllocationDynamique
+              // Identifie la classe d'objet à utiliser pour chaque enregistrement.
+                  sObjetClasse est une chaîne = {":m_objet", indVariable}..Classe
+              // Vide le tableau pour éviter tout conflit ou doublon.
+                  TableauSupprimeTout({":m_tab", indVariable})
+              // Positionne sur le premier enregistrement pour débuter le traitement.
+                  HLitPremier(:m_Requête.m_CodeSQLSourceDonnée, hSansRafraîchir)
+              // Parcourt les résultats de la requête.
+                  TANTQUE PAS HEnDehors(:m_Requête.m_CodeSQLSourceDonnée)
+                  // Instancie un objet pour chaque ligne et l'ajoute au tableau.
+                      TableauAjoute({":m_tab", indVariable}, allouer un sObjetClasse({":m_Requête.m_CodeSQLSourceDonnée.IDPrimaire", indRubrique}))
+                  // Passe à l'enregistrement suivant.
+                      HLitSuivant(:m_Requête.m_CodeSQLSourceDonnée)
+                  FIN
+      
+          // Cas d'erreur : aucun mode d'allocation valide n'est défini.
+              AUTRE CAS
+              // Déclenche une erreur explicite en cas de configuration invalide.
+                  ErreurDéclenche(1, "Mode d'allocation invalide. Définir 'AllocationRubrique' ou 'AllocationDynamique'.")
+                  RETOUR
+          FIN
+      <FIN>
+      
+      // Retourne le nombre d'occurrences dans le tableau résultant.
+          RENVOYER {":m_tab", indVariable}..Occurrence
+      
+      // Capture et propage les erreurs rencontrées.
+      CAS ERREUR:
+          ErreurPropage 
+      
+      FIN:
+      // Nettoie la déclaration de la source de données pour libérer les ressources.
+          HAnnuleDéclaration(:m_Requête.m_CodeSQLSourceDonnée)
+     type : 458752
+   -
+     name : Supprime
+     internal_properties : CQAAAAkAAAC09JYASaGGwSlWqWjtlEWPgH+eeJJT0kBRuGzMD/7To7wJzAwwSSWRt2F0lzeFgcqgZY7pwIgbpgTCggmQGghrLAxSNeWC1MMp2+8+8ziwDVSgTY+bL3Q7WnODQzTNCXAOrFUMc73TyKr8kwoN/l6lxUWkEizo+X1Jd2NN3LAkqOrTlaMR/R1KUIq7tgfcIGzWG6Tqlue7+gWX/vdpfd/cYA6oVtA0rc6+y2+PjAN+ph2n35uZ1leSyI9YYw==
+     procedure_id : 1696675298741816819
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief Supprime un enregistrement dans la table cible en utilisant son identifiant primaire.
+      //
+      // @details
+      // Cette procédure supprime un enregistrement de la table cible en effectuant les étapes suivantes :
+      // - Réinitialisation de la variable associée à l'objet (`m_objet`) pour assurer une recherche propre.
+      // - Assignation de l'identifiant primaire (`xIDPrimaire`) à l'objet dynamique.
+      // - Appel à la méthode de suppression spécifique pour retirer l'enregistrement correspondant.
+      //
+      // En cas d'erreur, celle-ci est capturée et propagée pour un traitement ultérieur.
+      //
+      // @author
+      // Charly CanDo
+      //
+      // @date
+      // 2025-01-18
+      //
+      // @version
+      // 1.0
+      //
+      // @param
+      // - `xIDPrimaire` : L'identifiant primaire de l'enregistrement à supprimer.
+      //
+      // @return (booléen)
+      // - `Vrai` : Si la suppression de l'enregistrement a été effectuée avec succès.
+      // - `Faux` : En cas d'échec ou si l'enregistrement n'a pas été trouvé.
+      //
+      // @error Gestion des erreurs :
+      // - Capture et propage les erreurs rencontrées lors de la suppression.
+      //
+      // @example
+      // // Exemple d'utilisation :
+      // SI Supprime(12345) ALORS
+      //    Info("L'enregistrement a été supprimé avec succès.")
+      // SINON
+      //    Erreur("Échec lors de la suppression de l'enregistrement.")
+      // FIN
+      //
+      // @note
+      // - Cette procédure est utilisée pour supprimer des enregistrements de manière dynamique.
+      // - La méthode `Supprime` est appelée sur l'objet cible après initialisation.
+      //
+      // @license
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      // Redéfinition de la méthode WLR_Objets.Supprime
+      PROCÉDURE virtuelle Supprime(xIDPrimaire) : booléen
+      // Initialise la valeur de retour à `Faux` pour indiquer un échec par défaut.
+          RETOUR = Faux
+      
+      // Réinitialise l'objet dynamique associé pour garantir une recherche propre avant la suppression.
+          VariableRAZ({":m_objet", indVariable})
+      
+      // Associe l'identifiant primaire fourni à l'objet dynamique.
+          {":m_objet", indVariable}:AttributMappingCléUniqueValeur = xIDPrimaire 
+      
+      // Appelle la méthode de suppression pour supprimer l'objet correspondant dans la table cible.
+          RENVOYER :Supprime({":m_objet", indVariable})
+      
+      // Gestion des erreurs : capture les erreurs et les propage pour un traitement ultérieur.
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : Supprime
+     internal_properties : CQAAAAkAAAC09JYASaGGwSlWqWjtlEWPgH+eeJJT0kBRuGzMD/7To7wJzAwwSSWRt2F0lzeFgcqgZY7pwIgbpgTCggmQGghrLAxSNeWC1MMp2+8+8ziwDVSgTY+bL3Q7WnODQzTNCXAOrFUMc73TyKr8kwoN/l6lxUWkEizo+X1Jd2NN3LAkqOrTlaMR/R1KUIq7tgfcIGzWG6Tqlue7+gWX/vdpfd/cYA6oVtA0rc6+y2+PjAN+ph2n35uZ1leSyI9YYw==
+     procedure_id : 1696675298741816819
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief Supprime un objet dynamique d'un tableau et de la base de données.
+      //
+      // @details
+      // Cette procédure recherche un objet spécifique dans un tableau dynamique (`m_tab`) 
+      // en utilisant une recherche linéaire. Si l'objet est trouvé, il est supprimé à la fois 
+      // de la base de données et du tableau dynamique. 
+      //
+      // En cas d'erreur, celle-ci est capturée et propagée pour un traitement ultérieur.
+      //
+      // @author
+      // Charly CanDo
+      //
+      // @date
+      // 2025-01-18
+      //
+      // @version
+      // 1.0
+      //
+      // @param
+      // - `_pclObjet` : Objet dynamique à supprimer.
+      //
+      // @return (booléen)
+      // - `Vrai` : Si l'objet a été trouvé et supprimé avec succès.
+      // - `Faux` : En cas d'échec ou si l'objet n'a pas été trouvé.
+      //
+      // @error Gestion des erreurs :
+      // - Capture et propage les erreurs rencontrées lors de la suppression.
+      //
+      // @example
+      // // Exemple d'utilisation :
+      // SI Supprime(monObjet) ALORS
+      //    Info("L'objet a été supprimé avec succès.")
+      // SINON
+      //    Erreur("Échec lors de la suppression de l'objet.")
+      // FIN
+      //
+      // @note
+      // - Cette procédure utilise une recherche linéaire dans le tableau dynamique `m_tab`.
+      // - Si l'objet est trouvé, il est d'abord supprimé de la base via la méthode `Supprime` 
+      //   de l'objet, puis retiré du tableau dynamique.
+      //
+      // @license
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      // Redéfinition de la méthode WLR_Objets.Supprime
+      procédure virtuelle Supprime(_pclObjet est un objet dynamique) : boolean
+      // Initialise la valeur de retour à `Faux` pour indiquer un échec par défaut.
+          RETOUR = Faux
+      
+      // Recherche l'objet dans le tableau dynamique `m_tab` à l'aide d'une recherche linéaire.
+          nI est un entier = TableauCherche({":m_tab", indVariable}, tcLinéaire, "m_" + _pclObjet:AttributMappingCléUnique, _pclObjet:AttributMappingCléUniqueValeur)
+      
+      // Vérifie si l'objet a été trouvé.
+          SI nI <> -1 ALORS
+      	// Supprime l'objet de la base de données.
+              _pclObjet.Supprime()
+      
+      	// Supprime l'objet du tableau dynamique.
+              TableauSupprime({":m_tab", indVariable}, nI)
+          FIN
+      
+      // Retourne `Vrai` pour indiquer que la suppression a été effectuée avec succès.
+          RENVOYER Vrai
+      
+      // Gestion des erreurs : capture et propage les erreurs rencontrées.
+      CAS ERREUR:
+          ErreurPropage
+     type : 458753
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : Classe1
+resources :
+ string_res :
+  identifier : 0x176aa44d008285e2
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

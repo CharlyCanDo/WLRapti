@@ -1,0 +1,90 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : MWLRFichierBs
+ major_version : 29
+ minor_version : 0
+ type : 4
+ description : ""
+ subtype : 0
+class :
+ identifier : 0x176ebbf74e4b08ed
+ internal_properties : CQAAAAkAAAB2/vstTMCJbS/hlxjFxirSqKvCUuv8YxgpWyl7S3iA
+ code_elements :
+  type_code : 10
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may not use this file except in compliance with the License.<§cs:10§>
+      You may obtain a copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law or agreed to in writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+      See the License for the specific language governing permissions and<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+      MWLRFichierBs est une Classe
+      	hérite de WLR_Objets_Fichier_HFSQL
+      //
+      PUBLIC
+      	m_tab est un tableau de MWLRFichierB
+      PROTÉGÉE
+      	m_objet est un MWLRFichierB, serialize = faux
+      FIN
+     type : 131072
+   -
+     code : |1-
+      
+     type : 131074
+  procedures :
+   -
+     name : Constructeur
+     procedure_id : 1688493581155436781
+     type_code : 27
+     code : |1-
+      procédure Constructeur()
+      // Appelle le constructeur de `WLR_oTAB_HFSQL`, en passant le tableau trié des membres, ou la valeur par défaut si le paramètre est vide.
+      	WLR_Objets_Fichier_HFSQL:'Constructeur'(WLRFichierB..Nom)
+      //
+      CAS ERREUR:
+          ErreurPropage 
+     type : 589824
+   -
+     name : Destructeur
+     procedure_id : 1688493581155502317
+     type_code : 28
+     code : |1-
+      procédure Destructeur()
+     type : 655360
+   -
+     name : Charge_Tout
+     procedure_id : 1689581662901945063
+     type_code : 12
+     code : |1-
+      procédure Charge_Tout() : boolean
+      //
+      	RETOUR = -1
+      //
+      	RENVOYER WLR_Objets_Fichier_HFSQL:Charge_Tout()
+      //
+      CAS ERREUR:
+          ErreurPropage 
+     type : 458752
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : Classe1
+resources :
+ string_res :
+  identifier : 0x176ebbf44e48ffd5
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

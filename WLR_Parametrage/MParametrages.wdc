@@ -1,0 +1,147 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : MParametrages
+ major_version : 29
+ minor_version : 0
+ type : 4
+ description : ""
+ subtype : 0
+class :
+ identifier : 0x1769b3a7019b7fa4
+ internal_properties : CQAAAAkAAAB2/vstTMCJbS/hlxjFxirSqKvCUuv8YxgpWyl7S3iA
+ code_elements :
+  type_code : 10
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may not use this file except in compliance with the License.<§cs:10§>
+      You may obtain a copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law or agreed to in writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+      See the License for the specific language governing permissions and<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+      MParametrages est une Classe
+      	hérite de WLR_Objets_Fichier_HFSQL
+      //
+      	hérite de WLR_o_Couleur
+      //
+      public
+      	m_tab est un tableau de MParametrage
+      PROTEGEe
+      	m_objet est un MParametrage, serialize = faux
+      fin
+     type : 131072
+   -
+     code : |1-
+      
+     type : 131074
+  procedures :
+   -
+     name : Constructeur
+     procedure_id : 1687077065294905252
+     type_code : 27
+     code : |1-
+      // ============================================================================
+      // @brief Constructeur de la classe, initialise le tableau trié des membres ou utilise des valeurs par défaut.
+      // 
+      // @author 
+      // Charly CanDo
+      // 
+      // @date 
+      // 2024-12-27
+      // 
+      // @version 
+      // 1.0
+      //
+      // @procedure Constructeur
+      // 
+      // @param sTableauTrieMembre (chaîne) 
+      // - Ce paramètre est utilisé pour spécifier un tableau trié des membres. Si ce paramètre est vide, un tableau par défaut est utilisé.
+      // - Les membres par défaut sont "m_Indice".
+      //
+      // @return 
+      // - Aucun retour attendu, la procédure initialise l'objet en fonction des paramètres fournis.
+      //
+      // @details
+      // Cette méthode vérifie si le paramètre `sTableauTrieMembre` est vide. Si c'est le cas, elle initialise ce paramètre avec un tableau par défaut.
+      // Elle appelle ensuite le constructeur de la classe `WLR_oTAB_HFSQL` en lui passant ce tableau trié des membres.
+      //
+      // @error Gestion des erreurs :
+      // - Les erreurs rencontrées sont propagées via `CAS ERREUR`.
+      //
+      // @example
+      // // Exemple d'utilisation
+      // Constructeur("m_Indice")
+      // 
+      // @note
+      // - Le tableau trié des membres est passé à un constructeur interne pour initialiser l'objet selon l'ordre des colonnes spécifié.
+      //
+      // @license 
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure Constructeur()
+      // Appelle le constructeur de `WLR_oTAB_HFSQL`, en passant le tableau trié des membres, ou la valeur par défaut si le paramètre est vide.
+      	WLR_Objets_Fichier_HFSQL:'Constructeur'(Parametrage..Nom, "m_Indice")
+      //
+      CAS ERREUR:
+          ErreurPropage 
+     type : 589824
+   -
+     name : Destructeur
+     procedure_id : 1687077065294970788
+     type_code : 28
+     code : |1-
+      procédure Destructeur()
+     type : 655360
+   -
+     name : Charge_Tout
+     procedure_id : 1687094833589296647
+     type_code : 12
+     code : |1-
+      
+      procédure Charge_Tout() : boolean
+      //
+      	RETOUR = -1
+      //
+      	renvoyer WLR_Objets_Fichier_HFSQL:Charge_Tout()
+      //
+      CAS ERREUR:
+          ErreurPropage 
+     type : 458752
+   -
+     name : Charge_Activer
+     procedure_id : 1687342631694759848
+     type_code : 12
+     code : |1-
+      
+      procédure Charge_Activer() : boolean
+      //
+      	RETOUR = -1
+      //
+      	RENVOYER WLR_Objets_Fichier_HFSQL:Charge_Activer()
+      //
+      CAS ERREUR:
+          ErreurPropage 
+     type : 458752
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : Classe1
+resources :
+ string_res :
+  identifier : 0x1769b3a301986f0a
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

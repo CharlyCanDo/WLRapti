@@ -1,0 +1,384 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : WLR_Objets
+ major_version : 29
+ minor_version : 0
+ type : 4
+ description : ""
+ subtype : 0
+class :
+ identifier : 0x177463f628565dfc
+ internal_properties : CQAAAAkAAAB2/vstTMCJbS/hlxjFxirSqKvCUuv8YxgpWyl7S3iA
+ code_elements :
+  type_code : 10
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may not use this file except in compliance with the License.<§cs:10§>
+      You may obtain a copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law or agreed to in writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+      See the License for the specific language governing permissions and<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+      
+      WLR_Objets est une Classe
+      	herite de WLR_o
+      //
+      public
+      //
+      	m_TableauTrieMembre est une chaine
+      PRIVEE
+      //
+      	mp_AttributMapping est une chaine
+      fin
+     type : 131072
+   -
+     code : |1-
+      
+     type : 131074
+  procedures :
+   -
+     name : Constructeur
+     procedure_id : 1690085669060828668
+     type_code : 27
+     code : |1-
+      procédure Constructeur(sAttributMapping est une chaine)
+      //
+      	:mp_AttributMapping = sAttributMapping
+      //
+      CAS ERREUR:
+      	ErreurPropage
+     type : 589824
+   -
+     name : Destructeur
+     procedure_id : 1690085669060894204
+     type_code : 28
+     code : |1-
+      procédure Destructeur()
+     type : 655360
+   -
+     name : Trie
+     internal_properties : CQAAAAkAAABxuLo5ZER4BlngxndxH1zUAx+F1KvqgMVkAfepHUqBPoq0UQOuos8ZDVXx62rRulalDvoYEeoFouaLwWQvfVM0Lt2cGHQFb+hO4NUuDZ5rCl2BMML6sE8d8u7dECnh8OjXPrDXGejluHBHVL+tjOO5lLGPSSadCaNz+MbWFnblZtLeXdMjGIjB/S/cAads4WLi5CyhiPI11tcjkmktY8E47bL5QcN1YeDeCLqMHKRfLsNvcsUAbtY51w==
+     procedure_id : 1690085669060959740
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief Trie un tableau en fonction d'une Membre spécifique.
+      // 
+      // @author 
+      // Charly CanDo
+      // 
+      // @date 
+      // 2024-12-22
+      // 
+      // @version 
+      // 1.0
+      // 
+      // @details 
+      // Cette procédure trie un tableau basé sur la Membre spécifiée dans la variable membre 
+      // `:m_TableauTrieMembre`. Elle utilise la fonction `TableauTrie` avec le mode de tri par Membre (`ttMembre`).
+      //
+      // @return (boolean) 
+      // - Retourne Vrai si le tri a été effectué avec succès.
+      // - Retourne Faux en cas d'erreur.
+      //
+      // @error Gestion des erreurs : 
+      // - En cas de problème, l'erreur est propagée via `CAS ERREUR`.
+      //
+      // @example 
+      //	// Exemple d'utilisation
+      //	SI Trie() ALORS 
+      //	    Info("Tableau trié avec succès.")
+      //	SINON
+      //	    Info("Erreur lors du tri.")
+      //	FIN
+      //
+      // @note 
+      // - Le tableau à trier est identifié par la variable membre `:m_tab`.
+      // - Les Membres utilisées pour le tri sont spécifiées dans le constructeur de la classe ou générées automatiquement à partir de 
+      //   l'ordre et du sens des rubriques HFSQL.
+      // - Assurez-vous que les variables membres `:m_tab` et `:m_TableauTrieMembre` sont correctement initialisées.
+      //
+      // @license 
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure Trie() : boolean
+      //
+      	RETOUR = Faux
+      //
+      	TableauTrie({":m_tab", indVariable}, ttMembre, :m_TableauTrieMembre)
+      //
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage 
+     type : 458752
+   -
+     name : Cherche
+     internal_properties : CQAAAAkAAABDgpJpWkHhzNGU+oajx9uYK6BBgRaM4tcTXuvB2zeoNKhgwWQY3rL6vM5JXb1LWm6mOu3KFUCv/xn3hLLxKmlmdG61h2fWLq85Aa0FRazBlR11X9Dm4WGMcyUfrJKm03iDZvdDWPyCpagZvVcqBME0L/x7mLBQXbUUmzJtCn7HTwbsqF1KECJSCWOtcfIFn3wmxrCzP2ZaBn/TLYgQQrMRN/xm58x1lzQkag/w4bKz8/0+uAX/jr+wpZ0=
+     procedure_id : 1690085669061418492
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief Recherche un objet à partir d'un identifiant primaire.
+      //
+      // @details
+      // Cette procédure permet de rechercher un objet dans un tableau dynamique
+      // en utilisant un identifiant primaire passé en paramètre. Les étapes incluent :
+      // - Réinitialisation de la variable associée à l'objet (m_objet) pour garantir
+      //   une recherche propre sans données résiduelles.
+      // - Assignation de l'identifiant primaire à l'attribut clé unique de l'objet.
+      // - Appel à la procédure `Cherche` pour effectuer la recherche.
+      // - Gestion des erreurs en cas de problème inattendu.
+      //
+      // @version
+      // 1.0
+      //
+      // @date
+      // 2025-01-20
+      //
+      // @return
+      // - **Index de l'objet** : L'index de l'objet dans le tableau si trouvé.
+      // - **-1** : Si l'objet n'est pas trouvé ou en cas d'erreur.
+      //
+      // @error
+      // - Les erreurs rencontrées sont propagées via `ErreurPropage`.
+      //
+      // @example
+      // SI Cherche(12345) >= 0 ALORS
+      //     Info("L'objet avec l'ID primaire 12345 a été trouvé.")
+      // SINON
+      //     Erreur("Aucun objet correspondant à cet ID primaire n'a été trouvé.")
+      // FIN
+      //
+      // @note
+      // - Le tableau et la variable `m_objet` doivent être correctement initialisés avant l'appel.
+      // - L'identifiant primaire doit être unique et correspondre à un élément existant dans le tableau.
+      //
+      // @license
+      // Aucune licence spécifique n'est définie pour cette procédure.
+      // ============================================================================
+      procédure Cherche(xIDPrimaire) : entier
+      // Initialisation de la valeur de retour à Null.
+          RETOUR = -1 
+          
+      // Réinitialisation de la variable associée à l'objet (m_objet) pour garantir une recherche propre.  
+      	VariableRAZ({":m_objet", indVariable})
+      	
+      // Assignation de l'IDPrimaire passé en paramètre à l'objet.  	
+          {":m_objet", indVariable}:AttributMappingCléUniqueValeur = xIDPrimaire 
+          
+       // Appel à la fonction de recherche pour trouver l'objet à l'aide de l'identifiant primaire.     
+          RENVOYER :Cherche({":m_objet", indVariable}) 
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : Cherche
+     internal_properties : CQAAAAkAAADDAhLp2sFhTFEUegYjR1sYqyDBAZYMYleT3mtBW7cotCjgQeSYXjJ6PE7J3T3L2u4mum1KlcAvf5l3BDJxqunm9O41B+dWri+5gS2FxSxBFZ3NP6C24bE846Vv/ILOW7Bbvl+rkJQabSiZPdeqhEG0r3z7GDDQ3TWUG7Ltiv5Hz4ZsKN3KkKLSieMt8XKFH/ymRjAzv+bahv9TrQiQwjORt3zmZ0z1F7Sk6o9wYTIzc32+OIV/Dj8wJR0=
+     procedure_id : 1690085669061418492
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief Recherche un objet dynamique dans un tableau.
+      //
+      // @details
+      // Cette procédure effectue la recherche d'un objet dynamique dans un tableau
+      // à partir de son membre primaire (clé unique). Les étapes incluent :
+      // - Conversion du membre primaire en chaîne formatée pour la recherche.
+      // - Utilisation de la fonction `TableauCherche` pour effectuer une recherche
+      //   linéaire dans le tableau dynamique.
+      // - Gestion des erreurs en cas d'échec ou de problème inattendu.
+      //
+      // @version
+      // 1.0
+      //
+      // @date
+      // 2025-01-20
+      //
+      // @return
+      // - **Index de l'objet** : L'index de l'objet dans le tableau si trouvé.
+      // - **-1** : Si l'objet n'est pas trouvé ou en cas d'erreur.
+      //
+      // @error
+      // - Les erreurs rencontrées sont propagées via `ErreurPropage`.
+      //
+      // @example
+      // SI Cherche(monObjet) >= 0 ALORS
+      //     Info("L'objet a été trouvé dans le tableau.")
+      // SINON
+      //     Erreur("L'objet n'existe pas dans le tableau.")
+      // FIN
+      //
+      // @note
+      // - Le tableau doit être correctement initialisé avant l'appel.
+      // - La recherche s'effectue sur le membre primaire de l'objet (clé unique).
+      // - Le membre clé unique de l'objet doit être correctement défini pour permettre la recherche.
+      //
+      // @license
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure Cherche(_pclObjet est un objet dynamique) : entier
+      // Initialisation du retour par défaut à -1
+      	retour = -1
+      	
+      // La recherche s'effectue sur le membre primaire de l'objet, basé sur sa clé unique.
+      	renvoyer TableauCherche({":m_tab", indVariable}, tcLinéaire, "m_" + _pclObjet:AttributMappingCléUnique, _pclObjet:AttributMappingCléUniqueValeur)
+      	
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 458753
+   -
+     name : Supprime
+     internal_properties : CQAAAAkAAAC+/Y1ATtmJAO0kmlp79I9M71qX35gmiKFHeBUTSWk80PTyK9721AxenPhrQwNlTDVNVjm0K6b5+zM2j2tydX+k34gIRDZGPB+n51apxy1Pq4y9M5xypVnYRbkjDHIVAsXQyfgCTddl8pWNY8tZqQQoXxjN3oypHyw7n7I94RCoTd/9sazrB/nNqqXGMr1CeIexT82WZAmFezzimmsJuYoaoGebMpFY+rm93XAHTxyZKTPw7l8VhaibUMg=
+     procedure_id : 1696674332170526709
+     type_code : 12
+     code : |1-
+      procédure abstraite Supprime(xIDPrimaire) : boolean
+     type : 458752
+   -
+     name : Supprime
+     internal_properties : CQAAAAkAAAC+/Y1ATtmJAO0kmlp79I9M71qX35gmiKFHeBUTSWk80PTyK9721AxenPhrQwNlTDVNVjm0K6b5+zM2j2tydX+k34gIRDZGPB+n51apxy1Pq4y9M5xypVnYRbkjDHIVAsXQyfgCTddl8pWNY8tZqQQoXxjN3oypHyw7n7I94RCoTd/9sazrB/nNqqXGMr1CeIexT82WZAmFezzimmsJuYoaoGebMpFY+rm93XAHTxyZKTPw7l8VhaibUMg=
+     procedure_id : 1696674332170526709
+     type_code : 12
+     code : |1-
+      procédure abstraite Supprime(_pclObjet est un objet dynamique) : boolean
+     type : 458753
+   -
+     name : Ajoute
+     internal_properties : CQAAAAkAAADEz9alSK/0jFK/2CL4KS+opsrAvVD6G+yYwqLP2t6JHaHCOGLJTOExonAKdfDGGFBy0SJk5q316fbJlLmvtjxUiNp+snixSQSysJrdlUzj0+xjpQHQVwpIbvZGXNSe/8Zmj44JD1ar51SAwHHzqo/YhItGmtNaOHlyKntteVYLbfW3J38zTT+u46xwkdunHvS+c9oZIiw3MpNjzCY+39feq85pyj+sometFOrLf0W7sfhz8U5qMfE58CU9
+     procedure_id : 1697424736784491462
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief Ajoute ou met à jour un objet dans un tableau dynamique.
+      //
+      // @details
+      // Cette procédure gère l'ajout ou la mise à jour d'un objet dynamique dans un
+      // tableau référencé. Les étapes incluent :
+      // - Recherche de l'objet dans le tableau à l'aide de `TableauCherche`.
+      // - Si l'objet n'existe pas, il est ajouté via `TableauAjouteRéférence`.
+      // - Si l'objet existe, il est mis à jour avec ses nouvelles valeurs.
+      // - Le tableau est trié après chaque modification pour garantir l'ordre.
+      //
+      // @version
+      // 1.0
+      //
+      // @date
+      // 2025-01-20
+      //
+      // @return
+      // - **Index de l'objet** : L'index de l'objet dans le tableau après l'opération.
+      // - **-1** : Si une erreur se produit.
+      //
+      // @error
+      // - Les erreurs rencontrées sont propagées via `ErreurPropage`.
+      //
+      // @example
+      // SI Ajoute(monObjet) >= 0 ALORS
+      //     Info("L'objet a été ajouté ou mis à jour avec succès.")
+      // SINON
+      //     Erreur("Échec de l'ajout ou de la mise à jour de l'objet.")
+      // FIN
+      //
+      //  Ajoute((monObjet)) // La double (()) permet de ne pas avoir de référence sur l'objet,
+      // Sinon par défaut la référence est utilisé
+      //
+      // @note
+      // - La clé unique de l'objet doit être définie correctement pour le
+      //   fonctionnement de `TableauCherche`.
+      // - Le tableau doit être initialisé avant l'appel de cette procédure.
+      //
+      // @license
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure Ajoute(_pclObjet est un objet dynamique) : entier
+      // Initialisation du retour par défaut à -1
+          RETOUR = -1
+      
+      // Recherche de l'objet dans le tableau
+          nI est un entier = TableauCherche({":m_tab", indVariable}, tcLinéaire, "m_" + _pclObjet:AttributMappingCléUnique, _pclObjet:AttributMappingCléUniqueValeur)
+      
+      // Si l'objet n'existe pas, ajout au tableau
+          SI nI = -1 ALORS
+      	// Ajoute la référence d'un objet
+              nI = TableauAjouteRéférence({":m_tab", indVariable}, _pclObjet)
+          SINON
+      	// Mise à jour de l'objet existant dans le tableau
+              {":m_tab[[%nI%]]", indVariable} <- _pclObjet
+          FIN
+      
+      // Trie du tableau après modification
+          :Trie()
+      
+      // Renvoi de l'index de l'objet
+          RENVOYER :Cherche(_pclObjet)
+      
+      CAS ERREUR:
+      // Propagation de l'erreur
+          ErreurPropage
+     type : 458752
+  properties :
+   -
+     name : AttributMapping
+     identifier : 0x177463f628575dfc
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique AttributMapping() : chaine
+         	renvoyer :mp_AttributMapping
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : AttributMappingCléUnique
+     identifier : 0x177463f628585dfc
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique AttributMappingCléUnique() : chaîne
+         //
+         	renvoyer {":m_objet:AttributMappingCléUnique", indvariable}
+         //
+         CAS ERREUR:
+         //
+             ErreurPropage
+         //
+         	retour = ""    
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : Classe1
+resources :
+ string_res :
+  identifier : 0x1769b3e9019f7dea
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

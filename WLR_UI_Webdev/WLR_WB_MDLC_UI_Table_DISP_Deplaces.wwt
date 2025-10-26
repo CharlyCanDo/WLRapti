@@ -1,0 +1,727 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : WLR_WB_MDLC_UI_Table_DISP_Deplaces
+ major_version : 29
+ minor_version : 0
+ type : 65543
+ description : ""
+ subtype : 0
+page :
+ name : WLR_WB_MDLC_UI_Table_DISP_Deplaces
+ identifier : 0x278d01e3a1e36a82
+ internal_properties : CQAAAAkAAACLZCzhTI9w6ez5zuK8w+iy8u9cdJpqm02PxbdBjCKbes/di7Wt95lUbd0p69MdSnvSUyYwLt10YJ4RdGxKW03PZUJmDepo+fnhyaUQvAglZAKwsNMWgxLqPd9jYqfDUj37SWUiy5S5qVGAyaLfepVb2eItykYi9bdc9FWRO8pghGRSbSHI61yb0l0CYgmIYECw3ywnI3G0zPqc9LyLi95dzTs845akjjM2tyVxuVeUdmsZD1nr7iTFm+P4zreuxtl2rXikJXtZlw7JXAGzmfhKMLBRfiiR5D7Z+xvKEtf7tBdMmSTiAAZAMifJQmUzJ6RHMDWwgh+0PP+RuMrZN3tFAP1WU4tyqvuh+x+fM7eYzLlQuDielq5bGdIoVFQPvb3hrpuxtfpub0/VXTg02hbp617lrvsTPrGL9veSEEN/N0kY7MRCzPSHoyqNylR3oy5zyywqz4YC+hQaq9vst32xJVjZHQPuZaWMxk92p+EmVOWmfQBcZfN+x3CV6u0tqXoZbD+7AhCLOhF7oGhPESaIG4HMWifr7RMNqzwbtkKVEQVAuFK1qSva9niNpVTuScWPycIo25E08zVFuusd8QroBR0erGQtT7TLg4s2pErGvWu08QswAT9Y7TMNc7otUfqs5ZhpQrPf6xVsPE7S+w0Mce0RY8WPc3RTkE1yZZK4C38lNOz1Acqn6y8rN30KfneZiNlFdreOPJCyhgfVF4MIYzLClziql2/s+9PnkrSzwzM9SgNu6l359JJ2KVW/BDBcj9FfKGjAnw6wNu1p/+4ewrI6nxdup6/TuqF6WbukfD7qI+7gf+iQVHv44qS13tbabpCW/SbqsJTYvUJuWGJu3x/3TGJlHUrZAQLbdBj3sgw7AfOtw9P1oBjQXLBb1vWlsLsJQpB/Hi5jxYJpG3L243Bl2du9g2nuG00qQfsgdrhprG4UTKx4l3EfdUU9UN0icXL5CG2OGL9f0BACP2F5SlSXdL0BhYmVIdhyh576y17nEJnRb5ZTSX43UnNiN3ETrIZW6yE+Y+U687LN3Memi16dim/lORWleUhkUGOLLT0xA4fs1shyHF4q3ViZyGZDN8+t5MuF90Pcgz9oXdrg0eFc1rZDxJStbTkQGx+Bwq5fQGLmy538m/czr47RaLW4/zkrtZ/3CqzdyUjJSTGY0d/UfVFUK3/t67QH/Y8Ig3oFVnU3A9w+DmceJS/u1GPP0iKe72n3sTtG9MHFP6H6e2PfPlSJiOXg9Mww/mQm/yiz6p2v2/Oz6XyD44qo3JylfxIYcOhCjtPNNm5FRLcQ7HMiPJVXltAkMqHhg3lQvBhW9s8Cae4tBtyRl3PCXx8YvnuwWRCFyl1B77OZf1sFL3yOOrTBBL84z87n70y/2zw8PGPK0lzP1qdoMR7x6SaQuvJDkpTmE/F6UWy3kD8NCs4nt0VwU9DUUzWy2/IfNqXKo4XPEkUDnBohqHgUhhlvf+ntkzOoYuZUuOpNuaNZ06LWh9clZ13FIScLT79ttpiTlBHiWNckKb9F8XNVEMkRy6pZXtvpt6BJQe70PwUoh1JTqmlSicbBZp/dIh50OggFVELe3+VQExXaoUBwoKb6BQWDjaPCTylFTsA28nYAx1SbhnCgM0+TmLjs1enVlqk5lxi/dsMnCbmraLZpMTBX2stheLbaH0RDFfbmGWoYY27zg09HAOLbEzbz/GBrAYAYpplfx04ceOoKvdjnsJmnn8kzWnb7MhA/GQZkNO4MAlD3AmfoUStOtZqW/wBAHNbrmmpr/Js6wJBqyNRF4BtVdZR6vhix7unh97hgM+2GExPQFe+PmpuUsPUp7ttSpy88KhhSYufGGCa3yxv0uIzsp1sPz4oArlH9BXjKIMQgg0QQo9MH+0sI0luKyHn0sfhgEQLVoKBkdf79FFMzhpFxYKpj5yHg/vG2rC4Yr/NGEkR+nkfLsbeszRP1Lw5xgIRELaYRgT6lguPNptfeBp1jUjynvydLa+ubCH/AJe7+BERnI9PwMTBvHgS60CAO3QJmrKmNFRyS0r4RG6GEbdrN8qv0ErToJWGtPLzNNqZwpvnQSLL3bYPuYKrZLMjff3mD/Af0ikWKia1C6GGqifYYhs+CYzBp8rh5RpbSEPH40+b2hm1U/FkVejCNYb5DC6v1FAf0sL9Qxz0yZkbiRYHW6C0BISIZ0hxzNIbpJLqj+EYx/+uHvBSIpUbIW4OLGGByrDJ1Ob6DmvNYd5y3vPr2F4wo+KouOXgkF+EJR6fg4rSDFbNNgCzZkqUel4jEOKXTVV0cU4clUnRPu69mIodwYcJ4Zw0DIJDw+GfMdrmJoSLHLNKe3LATfwOAW+7aP5amwkyLKDN4L9E/C5bKa2iBnrY8u2Ct7LTV77ztE7069kLBuVezjwl/EBZhMINQKKrwBq99KPzXOSwQiuSt+As5iSQZTkZi/th8/NHUcusRSQEX8iT6QPbSZQHCG0YgCDf9lS+ZG2pmYLLOnLhJyni1rPhmoK4f1NswG//Ix6GxUI4Yzx+1xmCs5r/2M4KyYUSxYVpyvi9gY/2e/pbR7VkCXqEU1M2F/wexUx51rkodpCzggxzScRxlUiY1Tf9lawrEQ5DRNOGvlHQRsty4kHWmxuCHQG/ZxuaPZ8Yjzsl7rzcRZ7REAFq+JpYoY68u34BpkVKi7PYI2Lpp+5omQRtO5zm0sbcJXd97i1u92vnsDGXXuM4OqxKCvaDDgIfXnY7+t0qt3S6qhkfe4yPcUtaQjerwXKGpDjKMbnV/ETEpG8oGFQAZY8w6irnhrFjczp7n0YgrVduLiP+toU5xjmP3MdF7hEWsizX6sBHLgVHiih2sqKgLFlCe/Vd+1gIx/lXiejomzPaxBRPUn4qB63sOMC99yyvS58KtsAiCrcbyvAwtkJGFIpcBYBuRUvH/sePija6ymri070/q4Z33rb64ItnSbqudCqnRV9NeBm/iGcDcoTc90NsqRDTwZeOX20jtjzGXmCKcR61hRUyDmQvw4+4dozhgjIxBhlUy5tDvTD2zl/k1LfXrj7aNVUr2pLiq8BoqP8Uf0o3tzsZzFNuVWXV3nP9rHXaNL6FiJcQS8jSQSd+ZvDFkBFuw6WQmFraA85wAYAFkxuj0/2H5uIESL+RzqYxKGzlR0FLtlws6PNvg9hH8jrU9SYxH58cP33ndALZtU7JUUfljGVIzC+0gVHqB3ObvKeom0LdZ8IeDl3i8AWsrrAY0mNopaKcoTu+qcWZhZPDBGFZnVNakBc03K35eqqfkf9NjvToEheoY3FeDM6Q0kb5st3rZhqAhjzEe1kgu1uqFwORH3R57b6RkkNLfXPJGnDbznhs321mZNBUSaADvQj8vwvHSNoQqplNNLIax7H0s2q8AwlUg1KGNQPr90WypMX7cv8Uwiadb0vVJvbnY70cXvS3RJaja1Mddt+tDXkcX0JsaaNE0RK1zcBZv5j/Oyci46+WTS0RxBU+H0PWE6u5vXdGn/wThxXrrxtq+AmofwsPWG47+0SnnbXMSjeWmCTZDJv+iAN5ad43TDD4GFD1IZLgk4CYQIIingORgv/0JkYEq0TYNiT9IP4xvAuZImh2FvfsH4sh4nWfJQxENl1BM6OlZz0TfX3OAUKTzUz1Efu1cfjyNnYD7XjCqNVwG6X1/n0uLq8Mo750IurNantZFLHZNmBNHn8DyMxNB9qbs6H9ubv6zGeKD2LZ40nQPJ/y44Os2xmm14r6N2ZxbGXcSxQjAVRH2UhD4vzovGa0ZjTQBQQ/FNyfrR8EbLwy2HOOwhhdRnjBtEEMTLcehocQMmOXUIwVyNNIkNepJjvb50atEzmZGqAft0bPwe4kdbOGLlmO0yc9iEau3FXCninGH3BOAc5A5XuGX+AgHhTWn2yIgW0cjVYGOyZ8lQWcnR4cORK4it63zfhleuz1JjC0DfuflfoyyS9ew23EnYQz4ypRfXcJAhHYET6z3FYKNOW+gpipkz9wcTWsNgRg2ibEBPHmZ5k5cHLCz4mT55FMwANYCGk5Xx4N9+Eqh4+ajQ5SILnsse+eSYUMmQKC2k/ZW0QOn+EOHuLqOTQHq0dVHuzKQZNhAr3fqTpQyvqZwxmpWtB+eV6/W68dAsuLXKzm03xKdbqBWYl4Qf63v4NI2DlvWblkTm0iQq/wkFw1f96uOIEaaoJ7UPc7cFktJokJw1Sm7+2Y0kJDUo58PaCyqNvL3faMxQ/8vsrG7D4rQtsGk/NV2MNVNhFIHz8HodsSLls+7zCXFE2wPvoU9y5aEeiN5AhkEgj3FiVILloDbxZDrsJPSLvXiRKa9TwdNEsdGW6cqg/xeEQaYEGZtvabUIQAZaWd8rit30sYdZfJFOYcGZazb6zKWmgA9vEFMTkFxrXY+JE7ziQ+Ap9E4goX3bbgdrSBjBki9ckuoPX7vjjoZYuo2pNy0NFkuOy9cyn47f0C9JvZolz+o6HnwtHSWgS2tY0bdG6G4TO9Dhp01dXDLmkUo38T2RpaFdurARrMRe6LhHo9giBDLOlckKJ/EPOqANRm/EtgbPX8kEY08Uk4jKsLgPTvxxkj86Y6TTt1n07ZHkX9VGlWlzZT5l9odhNLd5PdKmOpbZ3QsDajKC0EvmD0T+63x85wA+eVKye95GOviJqmt9xk/509bnZpGK4A+LIG3hdb1iKbZQ081bdr0gP+MHiIfhVDJsM5pgNpyZcOyc+X2AuOuJ/4NJcwvJ46B32DXkbOj16lq8pffg77C4a/VUuFxv5B4O9rJDmgNpMXDxP+eXoBngmSIRVGsqleosHVcZFBmrdaGVoe3I3p1MVKjauhvmvZ+YFNK60cwV6uuv2SDuXhigKe8IiJrbqyRCp4MvbJPy01rdt8SvFtylH4hUb0E2sGG2Ub8GKGOsFfURGIk1aOUsl/SsppIJ45fxtedyv2IsgrEqgTnZIeLldYRzxhais+DeAXnH56EJsdVuWteE+WTHDOE2OIMBKqhz3+cT24bpW5ucqQ3W7kmsOm4AG5YytdWOZeH1+F0jrh5QYoL/vXZD8+dd4Cq22c6i3UmX2eX610mm5MzavtDAIxb4+l8BvQ1WqeN+8JPaVPEzJ5Q/DbcOqhultakDUBnKRSsy8JFx0gD5sy+1QdcoRK8cFeW1vX5FzXXMrFeHYevwBdpT9gy/deyUp/B1IMIsCXsEgYt70B00r/AGvllstobq/zhbkO4VmrK7uFepZXZDpM7ASSZJN5RQMvfMcIGU1euYmqhvrlMMv2nDWZVb4pEdrkq4cX9kr5p/iaETkhaU79p27U0TCgnYFJdee/LOCWK8JTPubIj6KrwsfsgdfsGIxwlnQbe5e06UCSHLoAHoxaiNfwcTxJ8sZzcinOQ6HVCIscuAgU8dLz8jUsEINLo+KOLxDjMjviHyCn0taL/z1Kn8/fM6km9asdUZoLJGlhnT+CHng5P/z51ocpb/R/CLkh6a3RkR47IhGQPSGTDg3llrBoRF4r20T9f8x9XMY+KDlDrlCY5XOOdOV1r4h8Yvw==
+ properties : {}
+ controls :
+  -
+    name : WLR_WB_MDLC_UI_Table_DISP_Deplaces
+    identifier : 0x278d01e3a1e46a82
+    internal_properties : CQAAAAkAAADim8TjGVhuixsFPBRu17sW/BVrmtll3Rkf75CHkzuCVtVcvuUCtn926PUkK47E1apO7M5wc19m00P6ekCtx3R0dlrpn5wjh7EXqLvY4ctjp0cPzf78c4cOkV5iWrD3vNFuraZmP0XH/cXbV/G9z5HEID2Do05SrQXclkEEl2gN9qxjDOFoQG4wmKKhyzPLjbMmy/lMrWtasXcjiW+XNAS68jiUoj+F9rwfdt7Xs+BjG6R2PRA1SNvc67Gl48mu1DJsESpmk7mN24UMqt6RoFbPcliZKksWw1h+CCJknKmeADkUe8Q+z7MXc9w1WURyvP7Fu6fUK8mTD+mmpddEQLjUFo+xlgP5bZrQafIW7ieniCIdGpkiuYHp7c5NE7B24H8OXKyrQbI7N7cAspYgoTy3Ond9eJ1yuhEWo59Dg0BfHob+mPFfJ8jYEbGN7KgQbUI4QhWCe6x6ZFZacX0ntVxDZhW49CxAnambWPOl2CYn8gZqxbmguuKb75THn1vYOskCxrwbMM6xe7Qjx1SxswboHTKPtU3mih7alNc/zJFTyq7X1DXmidFiTGIhwFsfZ2VeSRIR+3lO3Zxsc88jV7Z43IueJaqbOwRkgxASN82oALy3Eyrryu+LmQgjeFsIYjboS0iPvwyZgWrywdh/rbeUG0wr0baHFG3ziWirCI4Dx7pJ2nns04DvIv7zpu2v6iy3yO52GbsjcubwlzQjQHAAig3oZPr1Yg82Bhkgo1//isDqqiqpcLBnSb/UyJbhQfKgTuFXZ5IeQ07w0DJKGFfY1SXI/cgpOk93vBqcuT4oMNj0a9bE+iHsNW1X/4tV1L0u3nnO+XgzmLUxplSFcRgrOaT7JIyP0KlH40JiN+8V
+    properties :
+     width : 210
+     height : 36
+    controls :
+     -
+       name : DISP_Deplaces
+       identifier : 0x278d01ffa246d88e
+       internal_properties : CQAAAAkAAADOCUKY39CNAQwcCEiDVGhTuAI6lkeWB9LoRm/bksootuzBZO/VHO/0mX4sE9WuNdrAKYa1CTQGJARCgsiHJPjLKoHFx0M+CZNmw5/QVnUH5V8PISnfepTZLk9KI/+10qA0BdOBIGwJs/7+7uUEmFEIfipatM5/6u9SaCF8Zlv88VhEeAFUGlEY7ReSYTSI5gfif+8l4myY9f29LjRRq9PW4Fjr+vR+jFmLlb7Xq1o9gs2Il1SWXsn57z352Pcvq7hh/CifAQZM9SrfGgLpe6Vm9XxfyGhhYUyomcNSx7OF1E3UGNGQZMIpLWaq7KUO6jcruSsJOffU+FWPlTqaAlJOZLIMZQvbU/w+fCHo8yNeUgAjFy00lW4oupejdYP1cYX5szdbPQuPxtkK3TUxUSKIEI9ll/EVgfspYUXoRj9ouGWBfYpkYkgUEXMEoC5cSVGHCkMW9PXnChD04EBkhj9KqgJy4yRh/eN0XeNtoq1j0AqsaHDYBLeWD+nekXReADf4soL/QK2aaK/boJrLg0HjPq3sBS9Jb0LEYvC9aYz3AA/eMKnq4IH+AEnWguBgi05NHsgk5Sl43Nr6wGGBsAAEtuzCAk8ilME6w7Y7AeWwHGOja97a5xg1dkNPyJvbX1I7NJmRvmEDQJTfe5FVCEKShi+VBTkotu1n1r/0evEBIdzlYfwIYGNTskHHZhO1fZbX9yy0HdFp8MIK1FVr0nfTaO1CyeRreXnlh+gd2ypu2Bwn7kJB0jlYb0xp6iNSgH/YzDL+/BKt6XYHCJMxIj05j9juiwwfxR5vPhVAkuCfxPPHrz7CWuHYtwUd2OOdv83N9q3/6mKjMkDXAnyh+lj8lyvpvbzcbuF+Rx3H5qlUv9YHV84O7F9g1QIz7tzKqdY6TVmr/B1wZj665j+C4MODDy5Owvg5Koo3zDdXcOGS9QNVPeiGCZMLT5HvkT3ZyqtsAyeePUW1hO+Y0/YERDktOlSFKp9173hap8qfZr5QOqsQJHM3vAreeEhGnbVnzH7l6fkPPaKBm050W7t9YK9WWbjDlDUo+ybTuFj186Yj2uJ+FUtfj3zuTXduioub5lxYp/FaAvgRrASueh9cpmM9YPhPKuYjtvbgWD1ltAGYc6IBkYI1J+KZ2w8VPrtrahKii+uEoWeEkvtNL2Jk0f+BwDjYgXKiiDZ7KAc38Wo1DU3yav1t4QMaF6dXSMom9AAahsiEuPWiwfZPWZiJubxx0JjBp6jMOFEdYk4KAzCftPMdMxSaY4FqHhRCgaZAaam4R8NRx9oxFSOBOUaHJyaAzRpuYV8ZYKJq5AZqlyclBfolrkEXXvrQOiC71lvT0WTShjvR7/OmA6ybYrLZYrvZaJaVXHMBCeRpQgG/leOmkJBTrjKi1hKf02V7UD6d6nMtq6+yMoqzCgwl9wZQ4IUnj1S6qw82ldaysv4pOIZrcnY/jqEfjcLjjpFWlKx4QFi2Rjb5s+QvdyP3HBenRnriF5xmbYcLEAcRmKHp76nCVQ39XXSH+dkfX3sJW7OBhurGS2UqXukijOdOwpdjjpQMt+bc9mDh8LGBnGhyk4Xx63exMQcrHtH6fB6SMP631tQLZaZBrxbVAm7djOsy2Kqv0BzEB/TuQxKLcoYmMDDJMWKH/ow4NnK0QkrMg2vHXegkKPJDP46Nghb5CrcZ52V2h2Zyzp5OdoBw+whcJ+utZkbMK2UpRbxtZDrbHrmCsbcpH/6eff5BpOWK9BI0PHR179BIHf4UWyFpkqQyHoPhDtqNcSp8UNqSjbkRiA==
+       properties :
+        width : 210
+        height : 36
+       cells :
+        -
+          identifier : 0x278d01ffa247d88e
+          internal_properties : CQAAAAkAAAC4MayUZIdtd0d6OpNErKg+8TLlZey0cBDQS84UnktZW3kMRx5gd2cORV6ShERDdYIDgA3pgIwZ6YiH6nkXgRfgixRCU6UvI5AK8aC2EYIJUAoUhWlEU4dEtXT+5KjSrEVad0n1xRiy8RdueMxixcJhSiB6R48GRti0CJLtfYCoGOnn6fUdBA6Vcki6unQmpsd0sNlCQ4N+8yoChcd9ne4SnYlowqspZJJ3EJntaKCgHzYdr2EEf4MgKCE1/PJwFcFarRYlbp0IO4k+4D+vk7EYxG1ZFAnGM0y1b51NMrj9hUcz6kp9rpudZmUy3SAcqB7+Y4es2gApu109XspGRLpflXp7oxvTa4WNCiU5Iq4K8cJYwL8sabm/S8d5IxiUb03IuNQeEG0rcVyzjWRuonHEvGmr5uZ6TD20yTt+GrLpAuupc7IeuFtDvGiY+YF3Bx12SALFKZzKZJMU/uWipavKENpqO6hsUf1j3jQN5aKlxNYDaHECnvQFsfoHiLhhNU6IVHc+TKwz53LD5RKs8dUJUIcjzlPrHzwmk6pymibc+6Ly47L4Kt9vTp3UzOfZNUzqD2F1YzD6DvsW9nd/zyrGGcneLLgFlix5apeWyQcxSVm2tL1G0TroRYgGdgpHjSJe1H1hXKotqQZzcdK42kDfAMpgQO7qLYYyvXXwtRMDVKUQG193c3Dm6HU3nFzca9OSnd22Bf3SjIGBYbpYnVEMH1aTTppkFAb4khZpX8ULupsvbEMr+y6q1xjzyRhHAWXb0LVC
+          controls :
+           -
+             name : BTN_Déplace_Premier
+             identifier : 0x278d01ffa248d88e
+             internal_properties : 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
+             properties :
+              width : 48
+              height : 36
+             type : 4
+             code_elements :
+              type_code : 4
+              alias : C5
+              p_codes :
+               -
+                 type : 851998
+                 role : N
+               -
+                 internal_properties : CQAAAAkAAADIGvCMyGJ0spZvlBOfg4zg+P/RO3A+pRLq+7W6HgV6WhVqy8BXh0QyjeIx5r8OE/adZcSG3HHhpsWQD8ZfXEduJwJcsNagoXAlm6s7faIm/W4Yj1ju
+                 code : |1-
+                  // ============================================================================
+                  // @brief Déplace une ligne dans la table vers la première position et met à jour les indices des objets.
+                  //
+                  // @author
+                  // Charly CanDo
+                  //
+                  // @date
+                  // 2024-12-26
+                  //
+                  // @version
+                  // 1.0
+                  //
+                  // @details
+                  // Cette procédure déplace la ligne sélectionnée vers la première position dans la table,
+                  // puis met à jour l'attribut `m_Indice` de chaque objet pour refléter leur nouvelle position
+                  // dans la table. Enfin, elle appelle la procédure `WLR_DemandeMiseAJour_Objets` pour mettre 
+                  // à jour tous les objets. En cas d'erreur, un message d'erreur est affiché avec `ToastAfficheErreur`.
+                  //
+                  // @return (vide)
+                  // - Aucune valeur n'est retournée.
+                  //
+                  // @error Gestion des erreurs :
+                  // - Si une erreur se produit lors de l'une des opérations, un message d'erreur est affiché.
+                  //
+                  // @example
+                  //  // Exemple d'utilisation :
+                  //  LOCAL bSuccès est un booléen
+                  //  TableDéplaceLigne(TABLE, ligneSélectionnée, tdPremier)
+                  //  bSuccès =  CELL_WLR_MDLC_Parametrage.CMOD_Table_Parametrage.WLR_DemandeMiseAJour_Objets()
+                  //
+                  // @note
+                  // - Cette procédure met à jour l'indice de chaque objet dans la table après avoir déplacé la ligne.
+                  // - Un message d'erreur sera affiché si une erreur se produit.
+                  //
+                  // @license
+                  // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+                  // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+                  // ============================================================================
+                  
+                  // Déplace la ligne sélectionnée vers la première position de la table.
+                      TableDéplaceLigne(gWLR_WB_UI_Table.Table, ligneSélectionnée, tdPremier)   
+                  // Parcourt toutes les lignes de la table pour mettre à jour les indices des objets.
+                      POUR nI = 1 _TO_ gWLR_WB_UI_Table.Table..Occurrence
+                  	// Récupère l'objet correspondant à l'indice courant dans la table.
+                          pclObjet est un objet dynamique <- gWLR_WB_UI_Table.Table.RécupèreRéférence(nI)
+                  	// Met à jour l'indice de l'objet avec la nouvelle position dans la table.
+                          pclObjet.m_Indice = nI    
+                  	// Enregistre les modifications apportées à l'objet.
+                          pclObjet.Enregistre()
+                      FIN
+                  //
+                  CAS ERREUR:
+                      ToastAfficheErreur 
+                  FIN:
+                  // Met à jour tous les objets dans la table.
+                       gWLR_WB_UI_Table.WLR_DemandeMiseAJour_Objets()   
+                 type : 851984
+               -
+                 type : 1310736
+                 enabled : false
+               -
+                 code : |1-
+                  
+                 type : 852149
+                 role : N
+          type : 127
+        -
+          identifier : 0x278d01ffa249d88e
+          internal_properties : CQAAAAkAAADY0cw0hOeNFyfaWvMkDMjeUZJFxcxU0PDw6660Pus5Oxms576AVweupT4y5CSjFaJjYG1J4Cx5SainShm3oXdAKzRic8WPwzDq0UCW8eIpcGp05cmk82ek1RRehEhyDCV6F+kVZXjSkfdOmCzCpWKBqoDaJ++mprjUKPINHSAIeAkHCRW95C610ijaGlSGxmfUkDkiI6Ne00oi5eedvc5yPSkIYkuJBDLX8DlNSIBAPxZ9j8Fkn2MASMGVnBIQdSH6zTbFDv2oW2megB8P81G4pE259GlmkyxVj/1dEpj9pYfzKkp97hvdhkWy3cD8qH4+o8esWoBpO31d3gqmJDo/VTobA/uzyyWNSkUZYq4qceJ4IF8MSdlfi0fZw9iUDw0omKQuIJ1bYaxjHbRe0uGU7Dm7NrYq/C0EuQuOCqLZEpv5g0Ju6IszzNgoCfEnd+0mWBLV+Ux6VKPEjjVSFdvaACo6izgcAS3DflQtxcKFJLZjyJHi/lTlUVrn6NhB1e4o9JcebEzTB1LjhbIMkbVpMOeDbrNLf5xGc4pSugb8m8KSA5IYyn+Prj10bEd5lSzKb8GVQxDabhv21lcfL0rmOen+DNgltszZCjc2qScRqTmWlF2msRrIZWhm1qqnLUJ+9B3B/MpNSeaTEXIYeiA/4CrA4E5KjWbSHdVQ1fMjdEWwuz+XExAGyJXXPDz8SzNy/b1WZV0ybKFhQZp4ffGsv/YzLroEtKZYMraJv2XrmvuPzOOLW44Kd3hTqTgnIQV7cNWi
+          controls :
+           -
+             name : BTN_Déplace_Précédent
+             identifier : 0x278d01ffa24ad88e
+             internal_properties : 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
+             properties :
+              width : 48
+              height : 36
+             type : 4
+             code_elements :
+              type_code : 4
+              alias : C6
+              p_codes :
+               -
+                 type : 851998
+                 role : N
+               -
+                 internal_properties : CQAAAAkAAADIGvCMyGJ0spZvlBOfg4zg+P/RO3A+pRLq+7W6HgV6WhVqy8BXh0QyjeIx5r8OE/adZcSG3HHhpsWQD8ZfXEduJwJcsNagoXAlm6s7faIm/W4Yj1ju
+                 code : |1-
+                  // ============================================================================
+                  // @brief Déplace une ligne dans la table vers la position précédente et met à jour les indices des objets.
+                  //
+                  // @author
+                  // Charly CanDo
+                  //
+                  // @date
+                  // 2024-12-26
+                  //
+                  // @version
+                  // 1.0
+                  //
+                  // @details
+                  // Cette procédure déplace la ligne sélectionnée vers la position précédente dans la table,
+                  // puis met à jour l'attribut `m_Indice` de chaque objet pour refléter leur nouvelle position
+                  // dans la table. Enfin, elle appelle la procédure `WLR_DemandeMiseAJour_Objets` pour mettre 
+                  // à jour tous les objets. En cas d'erreur, un message d'erreur est affiché avec `ToastAfficheErreur`.
+                  //
+                  // @return (vide)
+                  // - Aucune valeur n'est retournée.
+                  //
+                  // @error Gestion des erreurs :
+                  // - Si une erreur se produit lors de l'une des opérations, un message d'erreur est affiché.
+                  //
+                  // @example
+                  //  // Exemple d'utilisation :
+                  //  LOCAL bSuccès est un booléen
+                  //  TableDéplaceLigne(TABLE, ligneSélectionnée, tdPrécédent)
+                  //  bSuccès =  CELL_WLR_MDLC_Parametrage.CMOD_Table_Parametrage.WLR_DemandeMiseAJour_Objets()
+                  //
+                  // @note
+                  // - Cette procédure met à jour l'indice de chaque objet dans la table après avoir déplacé la ligne.
+                  // - Un message d'erreur sera affiché si une erreur se produit.
+                  //
+                  // @license
+                  // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+                  // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+                  // ============================================================================
+                  
+                  // Déplace la ligne sélectionnée vers la position précédente dans la table.
+                      TableDéplaceLigne(gWLR_WB_UI_Table.Table, ligneSélectionnée, tdPrécédent)
+                  //
+                  	ExécuteTraitement(gWLR_WB_UI_Table.Table, trtSélection) 
+                  // Parcourt toutes les lignes de la table pour mettre à jour les indices des objets.
+                      POUR nI = 1 _TO_ gWLR_WB_UI_Table.Table..Occurrence
+                  	// Récupère l'objet correspondant à l'indice courant dans la table.
+                          pclObjet est un objet dynamique <- gWLR_WB_UI_Table.Table.RécupèreRéférence(nI)
+                  	// Met à jour l'indice de l'objet avec la nouvelle position dans la table.
+                          pclObjet.m_Indice = nI    
+                  	// Enregistre les modifications apportées à l'objet.
+                          pclObjet.Enregistre()
+                      FIN     
+                  //
+                  CAS ERREUR:
+                      ToastAfficheErreur
+                  fin:
+                  // Met à jour tous les objets dans la table.
+                       gWLR_WB_UI_Table.WLR_DemandeMiseAJour_Objets()  
+                 type : 851984
+               -
+                 type : 1310736
+                 enabled : false
+               -
+                 code : |1-
+                  
+                 type : 852149
+                 role : N
+          type : 127
+        -
+          identifier : 0x278d01ffa24bd88e
+          internal_properties : CQAAAAkAAABXVEuhc/6KDGwZhwA1PdmXGOksNt9PeQmZAqe9N+wCNCCrxp+c6vSLvNe3b1NOdIEEjT6OX7tStoNQv1iKECoT/OmrzLQGhA21kjX9JLFAZ+NtNnabarh1sMGvZyfFg3QPHFpSCDtfgipbnVcBkB28G1EHhKYdTw2n3XfoFJuzcwb44vKw56MqGcELQXfVgaId4ebz5h57uIWH6l5YhNHFSkJJu7IwReNaJf7MKycXzudGAF77hsypH+ZKyxWPLIgrdp9+1TQR0Bhf8bYS4mAX8SK2BXwZ8FX8rFb8DWfUnOzMe8sIWejmaY6rbHPDw+G3hPSFYddCrKSaA5nhmx0SSrt4IxvT6wUNiiU5oi6K8cLYQL+s6bm/S8f5oxiUb81IuJTeUK1rMZxzTaSuYrGEfKlrpia6jP30ifu+WnIpwqvpM3RaVPnhDiLsR22j/WeqPEYjqWykvqn2MkvmIVFMGNIirVwgF3s9UCBD2d7jtq6L1PdKJo7fn6S/8ghxt9w4lAe4APB57SRZ8TCYJatDkP/nxKtDedZcpb5ghkLKxWb2txCYSgER3OcgWmsl857af9GPR5RI1A3sImVj64iw5Y0uToTBTGLDgFs0jYOXA5Fm4OOOmfxigwqO8NJH/4AmZMVLQL5TR5DdBXAkjh7J6PpcBtbCH7hQK2HOqReBxrFc6/Hjz9ZECj9ntoyMNRmusem8Bf3Ulp9j5TDUCe+voNcsJbENu69RO08wZs4Arez4pZrCbJ0bRLUQ9EMsGnzw7Vot
+          controls :
+           -
+             name : BTN_Déplace_Suivant
+             identifier : 0x278d01ffa24cd88e
+             internal_properties : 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
+             properties :
+              width : 48
+              height : 36
+             type : 4
+             code_elements :
+              type_code : 4
+              alias : C10
+              p_codes :
+               -
+                 type : 851998
+                 role : N
+               -
+                 internal_properties : CQAAAAkAAADIGvCMyGJ0spZvlBOfg4zg+P/RO3A+pRLq+7W6HgV6WhVqy8BXh0QyjeIx5r8OE/adZcSG3HHhpsWQD8ZfXEduJwJcsNagoXAlm6s7faIm/W4Yj1ju
+                 code : |1-
+                  // ============================================================================
+                  // @brief Déplace une ligne dans la table et met à jour les indices des objets associés.
+                  //
+                  // @author
+                  // Charly CanDo
+                  //
+                  // @date
+                  // 2024-12-26
+                  //
+                  // @version
+                  // 1.0
+                  //
+                  // @details
+                  // Cette procédure déplace la ligne sélectionnée vers la position suivante dans la table,
+                  // puis met à jour l'attribut `m_Indice` de chaque objet pour refléter leur nouvelle position
+                  // dans la table. Enfin, elle appelle la procédure `WLR_DemandeMiseAJour_Objets` pour mettre 
+                  // à jour tous les objets. En cas d'erreur, un message d'erreur est affiché avec `ToastAfficheErreur`.
+                  //
+                  // @return (vide)
+                  // - Aucune valeur n'est retournée.
+                  //
+                  // @error Gestion des erreurs :
+                  // - Si une erreur se produit lors de l'une des opérations, un message d'erreur est affiché.
+                  //
+                  // @example
+                  //  // Exemple d'utilisation :
+                  //  LOCAL bSuccès est un booléen
+                  //  TableDéplaceLigne(TABLE, ligneSélectionnée, tdSuivant)
+                  //  bSuccès =  CELL_WLR_MDLC_Parametrage.CMOD_Table_Parametrage.WLR_DemandeMiseAJour_Objets()
+                  //
+                  // @note
+                  // - Cette procédure met à jour l'indice de chaque objet dans la table après avoir déplacé la ligne.
+                  // - Un message d'erreur sera affiché si une exception se produit.
+                  //
+                  // @license
+                  // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+                  // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+                  // ============================================================================
+                  
+                  // Déplace la ligne sélectionnée vers la position suivante dans la table.
+                      TableDéplaceLigne(gWLR_WB_UI_Table.Table, ligneSélectionnée, tdSuivant)
+                  //
+                  	ExécuteTraitement(gWLR_WB_UI_Table.Table, trtSélection) 
+                  // Parcourt toutes les lignes de la table pour mettre à jour les indices des objets.
+                      POUR nI = 1 _TO_ gWLR_WB_UI_Table.Table..Occurrence
+                  	// Récupère l'objet correspondant à l'indice courant dans la table.
+                          pclObjet est un objet dynamique <- gWLR_WB_UI_Table.Table.RécupèreRéférence(nI)
+                  	// Met à jour l'indice de l'objet avec la nouvelle position dans la table.
+                          pclObjet.m_Indice = nI    
+                  	// Enregistre les modifications apportées à l'objet.
+                          pclObjet.Enregistre()
+                      FIN 
+                  //
+                  CAS ERREUR:
+                      ToastAfficheErreur
+                  FIN:
+                  // Met à jour tous les objets dans la table.
+                       gWLR_WB_UI_Table.WLR_DemandeMiseAJour_Objets()
+                 type : 851984
+               -
+                 type : 1310736
+                 enabled : false
+               -
+                 code : |1-
+                  
+                 type : 852149
+                 role : N
+          type : 127
+        -
+          identifier : 0x278d01ffa24dd88e
+          internal_properties : CQAAAAkAAAC3NKuBU57q7Iy5Z6DV3Tn3uIlM1n+vmSn54kedF8wi1ICLJn98ilRr3HeXj/Pu1GEkrV6u/xtyVmOwXzjq8Eoz3EkLLJSmZG3VspWdxNEgxwMN1pa7StgVEKFPRwelIxTv/LqyaFu/Ykr7ffchMP0cu/EnJMb9760HvRfIdPtTE+ZYQtKQhwOKueHr4Rf14YI9AQaThn4b2GVnCr445PFlKiIpGxLQpUN6Rd7sS0f3LgdmoH6b5mzJf0bqK3XvzKgL1v/etdTxMLh/UVYygkB3EULWpRz5EHXcDPZMLYeU/OzMe4tI2Wjmie7r7BOjw4H3xLQFIZeCbMS6Q5lBe51yinsYA/uzyyWNSkUZYq4qceJ4IF8MSdlfi0fZw9iUDw0omKQuIJ1bYaxjHbRe0uGU7Dm7NrYq/C0EuQuOCqLZEpv5g0RqROmRnhI8F51TrbcajBbzuZzULnnmQlvWkcHciKJyfWxQR+tdMACjeT4DVs6r9Ndqxi5/f8RfEmgRF7wY9OdYYFDZTUQ50RC4BUvjMB+HpMtjmfa8Rd4AZmIqpUbWlzB4qmHx/McAuosFkz56n/Hv5zTodO0MwoVDC+gQRW0ObmQhrMJj4DsUrWO3I7EGAMOuuRwCYyqukLJn3+CGxKVrIJ4zpzA95VDE7r5pCJr85vbiP1gwSwFuCbdhJhE8y5FDr7akqp/HFizsVTlO0YkcpR30tv8DBdC0KU8PALcMxRHtm49xG6+Qhq4gTQyYxfpijL07pFWwFKPM+lzQzbpN
+          controls :
+           -
+             name : BTN_Déplace_Dernier
+             identifier : 0x278d01ffa24ed88e
+             internal_properties : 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
+             properties :
+              width : 48
+              height : 36
+             type : 4
+             code_elements :
+              type_code : 4
+              alias : C15
+              p_codes :
+               -
+                 type : 851998
+                 role : N
+               -
+                 internal_properties : CQAAAAkAAADIGvCMyGJ0spZvlBOfg4zg+P/RO3A+pRLq+7W6HgV6WhVqy8BXh0QyjeIx5r8OE/adZcSG3HHhpsWQD8ZfXEduJwJcsNagoXAlm6s7faIm/W4Yj1ju
+                 code : |1-
+                  // ============================================================================
+                  // @brief Déplace une ligne dans la table et met à jour les objets associés.
+                  //
+                  // @author
+                  // Charly CanDo
+                  //
+                  // @date
+                  // 2024-12-26
+                  //
+                  // @version
+                  // 1.0
+                  //
+                  // @details
+                  // Cette procédure déplace la ligne sélectionnée dans la table vers la dernière position,
+                  // puis met à jour l'attribut `m_Indice` de chaque objet dans la table pour refléter leur
+                  // nouvelle position. Enfin, elle appelle la procédure `WLR_DemandeMiseAJour_Objets` pour 
+                  // mettre à jour tous les objets.
+                  // Si une erreur se produit, un message d'erreur est affiché via `ToastAfficheErreur`.
+                  //
+                  // @return (vide)
+                  // - Cette procédure ne retourne aucune valeur.
+                  //
+                  // @error Gestion des erreurs :
+                  // - Si une erreur survient lors de l'une des opérations, un message d'erreur est affiché.
+                  //
+                  // @example
+                  //  // Exemple d'utilisation :
+                  //  bSuccès est un booléen
+                  //  TableDéplaceLigne(TABLE, ligneSélectionnée, tdDernier)
+                  //  bSuccès =  CELL_WLR_MDLC_Parametrage.CMOD_Table_Parametrage.WLR_DemandeMiseAJour_Objets()
+                  //
+                  // @note
+                  // - Cette procédure modifie les indices des objets dans la table après avoir déplacé la ligne.
+                  // - Un message d'erreur sera affiché si une exception se produit.
+                  //
+                  // @license
+                  // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+                  // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+                  // ============================================================================
+                  
+                  // Déplace la ligne sélectionnée vers la dernière position de la table.
+                      TableDéplaceLigne(gWLR_WB_UI_Table.Table, ligneSélectionnée, tdDernier)
+                  //
+                  	ExécuteTraitement(gWLR_WB_UI_Table.Table, trtSélection)     
+                  // Parcourt toutes les lignes de la table pour mettre à jour les indices des objets.
+                      POUR nI = 1 _TO_ gWLR_WB_UI_Table.Table..Occurrence
+                  	// Récupère l'objet correspondant à l'indice courant dans la table.
+                          pclObjet est un objet dynamique <- gWLR_WB_UI_Table.Table.RécupèreRéférence(nI)
+                  	// Met à jour l'indice de l'objet avec la nouvelle position dans la table.
+                          pclObjet.m_Indice = nI    
+                  	// Enregistre les modifications apportées à l'objet.
+                          pclObjet.Enregistre()
+                      FIN
+                  //
+                  CAS ERREUR:
+                      ToastAfficheErreur
+                  FIN:
+                  // Met à jour tous les objets dans la table.
+                       gWLR_WB_UI_Table.WLR_DemandeMiseAJour_Objets()    
+                 type : 851984
+               -
+                 type : 1310736
+                 enabled : false
+               -
+                 code : |1-
+                  
+                 type : 852149
+                 role : N
+          type : 127
+       type : 126
+       controls : []
+       code_elements :
+        type_code : 151
+        alias : C1
+        p_codes :
+         -
+           code : |1-
+            //
+            	WLR_Initialisation
+            //
+            CAS ERREUR:
+            	ToastAfficheErreur
+           type : 851980
+        procedures :
+         -
+           name : WLR_Initialisation
+           internal_properties : CQAAAAkAAAAKwCmD148D2SdXA6v8DsGvhBgJCmKLisv03RErzDCnfhs1NzzCK/bjPHXKbXGROxm27X10fK5VukScF0Ht6xayTmRFmqP8T1HMXELAVfvNWxvE/yNlDJutdMXUxWE3Fss0l5+t7Mt3muUmDbVzoyPuWe6CxmubGjM500Vd4SrIDMsCktM9X1l9ao1rfUqFoolPletNFsn1CIYuHWtnPXO/eujIwt22TR34HC2SMN+jfCIKSwhB8DxKuFZlfTAEWBk6aqUqmWV5nkAR8Qi9T2jmcwBmvoNA1QkNHuxZ9NYnqv7mfByCsyisaqYqkgMzoxIaWYSl8MqfSChRejYOpgQF
+           procedure_id : 1697014832172751006
+           type_code : 14
+           code : |1-
+            // ============================================================================
+            // @brief
+            // Initialise les paramètres d'affichage des boutons de navigation dans un champ.
+            //
+            // @details
+            // Cette procédure désactive la visibilité des boutons de navigation associés à un champ
+            // (`MonChamp.Extra`). Les boutons suivants sont concernés :
+            // - **BTN_Déplace_Dernier** : Bouton pour se déplacer vers le dernier élément.
+            // - **BTN_Déplace_Précédent** : Bouton pour se déplacer vers l'élément précédent.
+            // - **BTN_Déplace_Premier** : Bouton pour se déplacer vers le premier élément.
+            // - **BTN_Déplace_Suivant** : Bouton pour se déplacer vers l'élément suivant.
+            //
+            // Par défaut, tous les boutons sont désactivés. Cependant, cette procédure peut être surchargée
+            // pour spécifier les boutons à activer ou désactiver selon le contexte d'utilisation.
+            //
+            // @auteur
+            // Charly CanDo
+            //
+            // @date
+            // 2025-01-19
+            //
+            // @version
+            // 1.0
+            //
+            // @param Aucun.
+            //
+            // @return
+            // - **Vrai** : Si l'initialisation s'est terminée avec succès.
+            // - **Faux** : Si une erreur survient lors de l'exécution.
+            //
+            // @error
+            // - En cas d'erreur pendant l'exécution, la procédure capture l'erreur et utilise `ErreurPropage`
+            //   pour la propager.
+            //
+            // @example
+            // // Exemple d'utilisation
+            // SI WLR_Initialisation() ALORS
+            //    Info("Initialisation des paramètres réussie.")
+            // SINON
+            //    Erreur("Échec de l'initialisation des paramètres.")
+            // FIN
+            //
+            // @note
+            // - Cette procédure peut être utilisée pour désactiver les fonctionnalités de navigation dans
+            //   un champ de type liste, table ou formulaire.
+            // - Assurez-vous que le champ `MonChamp.Extra` est correctement configuré avant d'appeler cette procédure.
+            //
+            // @license
+            // Apache License 2.0. Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+            // ============================================================================
+            procédure WLR_Initialisation() : boolean
+            //
+            	RETOUR = Faux
+            //
+            	MonChamp.Extra.BTN_Déplace_Dernier.Visible		= Faux
+            	MonChamp.Extra.BTN_Déplace_Précédent.Visible	= Faux
+            	MonChamp.Extra.BTN_Déplace_Premier.Visible		= Faux
+            	MonChamp.Extra.BTN_Déplace_Suivant.Visible		= Faux
+            //
+            	RENVOYER Vrai
+            //
+            CAS ERREUR:
+                ErreurPropage 
+           type : 458752
+         -
+           name : WLR_DemandeMiseAJour
+           internal_properties : CQAAAAkAAAC65OYE5T5Z0PlD//QpD1ao80Qv1pVG9n1a82iA2+4G5xT9hkJwPY6XSs7jmZ8WYCOpC8nADSJyTpaU+hYqHsaToDrifuaLuiap22y2LTzhYN3TUhs0HrjYbLqjR1+RQud9pZWu7pDfxtQA2LjG6sD5BGR3kCVyFvOAxzO0DRRxXiOZKQe55LuufJjs2W9znk7pW+08V3UyFPJgxxmI2RLIlSgTeCaR6xQc8L0BgQd+wc6oCTD+YwyZroX7Yv6ZxVd7El8RlQyMEo+xofE2LRC4W1mI0yGZybrESnlRSQboUl7aPtMEnXAV3ZLxGaiGOIhv4u6H4fpqzLJ9pUAsTXi8nK2x
+           procedure_id : 1697014832172816542
+           type_code : 14
+           code : |1-
+            // ============================================================================
+            // @brief
+            // Met à jour la visibilité des boutons de navigation associés à une table.
+            //
+            // @details
+            // Cette procédure ajuste dynamiquement la visibilité des boutons de navigation suivants :
+            // - **BTN_Déplace_Premier** : Bouton pour se déplacer vers la première ligne de la table.
+            // - **BTN_Déplace_Précédent** : Bouton pour se déplacer vers la ligne précédente.
+            // - **BTN_Déplace_Suivant** : Bouton pour se déplacer vers la ligne suivante.
+            // - **BTN_Déplace_Dernier** : Bouton pour se déplacer vers la dernière ligne.
+            //
+            // Les conditions pour rendre ces boutons visibles dépendent de la sélection actuelle dans la table :
+            // - Les boutons **"Premier"** et **"Précédent"** sont visibles uniquement si une ligne est sélectionnée et qu'il existe une ligne précédente.
+            // - Les boutons **"Suivant"** et **"Dernier"** sont visibles uniquement si une ligne est sélectionnée et qu'il existe une ligne suivante.
+            //
+            // Si aucune ligne n'est sélectionnée dans la table (TableSelect renvoie -1), tous les boutons restent invisibles, et la procédure retourne `Faux`.
+            //
+            // @auteur
+            // Charly CanDo
+            //
+            // @date
+            // 2025-01-19
+            //
+            // @version
+            // 1.0
+            //
+            // @param Aucun.
+            //
+            // @return
+            // - **Vrai** : Si la mise à jour a été effectuée avec succès.
+            // - **Faux** : Si aucune ligne valide n'est sélectionnée dans la table.
+            //
+            // @error
+            // - Capture les erreurs lors de la mise à jour des boutons et utilise `ErreurPropage` pour les gérer.
+            //
+            // @example
+            // // Exemple d'utilisation
+            // SI WLR_DemandeMiseAJour() ALORS
+            //    Info("Mise à jour des boutons de navigation réussie.")
+            // SINON
+            //    Erreur("Échec de la mise à jour des boutons de navigation.")
+            // FIN
+            //
+            // @note
+            // - La visibilité des boutons est également influencée par la configuration de `MonChamp.Extra`.
+            // - Cette procédure peut être adaptée pour des tables personnalisées ou des configurations spécifiques.
+            //
+            // @license
+            // Apache License 2.0. Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+            // ============================================================================
+            procédure WLR_DemandeMiseAJour(): booléen
+            // Initialise la variable RETOUR à Faux pour indiquer que l'opération n'a pas encore réussi.
+                RETOUR = Faux
+            // Rend les contrôle de la table invisible.
+            	BTN_Déplace_Dernier.Visible		= Faux
+            	BTN_Déplace_Précédent.Visible	= Faux
+            	BTN_Déplace_Premier.Visible		= Faux
+            	BTN_Déplace_Suivant.Visible		= Faux
+            // Si la table sélectionnée est invalide (TableSelect(TABLE) = -1), retourne immédiatement la valeur Faux.
+                SI TableSelect(gWLR_WB_UI_Table.Table) = -1 ALORS RETOUR
+            // Définit la visibilité du bouton BTN_Déplace_Premier en fonction de la visibilité du champ Extra correspondant 
+            // et de la condition liée à la sélection d'un ligne dans la table et que la sélection est supérieur à la premier ligne de la table.
+                BTN_Déplace_Premier..Visible = (MonChamp.Extra.BTN_Déplace_Premier.Visible _AND_ TableSelect(gWLR_WB_UI_Table.Table) > 1)
+            // Définit la visibilité du bouton BTN_Déplace_Précédent en fonction de la visibilité du champ Extra correspondant 
+            // et de la condition liée à la sélection d'un ligne dans la table et que la sélection est supérieur à la premier ligne de la table.
+                BTN_Déplace_Précédent..Visible = (MonChamp.Extra.BTN_Déplace_Précédent.Visible _AND_ TableSelect(gWLR_WB_UI_Table.Table) > 1)
+            // Définit la visibilité du bouton BTN_Déplace_Suivant en fonction de la visibilité du champ Extra correspondant 
+            // et de la condition liée à la sélection d'un ligne dans la table et que la ligne sélectionnée est inférieur au nombre de ligne.
+                BTN_Déplace_Suivant..Visible = (MonChamp.Extra.BTN_Déplace_Suivant.Visible _AND_ TableSelect(gWLR_WB_UI_Table.Table) < TableOccurrence(gWLR_WB_UI_Table.Table))
+            // Définit la visibilité du bouton BTN_Déplace_Dernier en fonction de la visibilité du champ Extra correspondant 
+            // et de la condition liée à la sélection d'un ligne dans la table et que la ligne sélectionnée est inférieur au nombre de ligne.
+                BTN_Déplace_Dernier..Visible = (MonChamp.Extra.BTN_Déplace_Dernier.Visible _AND_ TableSelect(gWLR_WB_UI_Table.Table) < TableOccurrence(gWLR_WB_UI_Table.Table))
+            // Retourne Vrai pour indiquer que la mise à jour a été effectuée avec succès.
+                RENVOYER Vrai
+            //
+            CAS ERREUR:
+                ErreurPropage
+           type : 458752
+        procedure_templates : []
+        property_templates : []
+    type : 42
+    code_elements :
+     type_code : 92
+     alias : C17
+     p_codes :
+      -
+        code : |1-
+         /*
+         Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+         <§cs:10§>
+         Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+         you may NOT Use This file except IN compliance WITH the License.<§cs:10§>
+         You may obtain À copy of the License at<§cs:10§>
+         <§cs:10§>
+         http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+         <§cs:10§>
+         Unless required by applicable law OR agreed TO IN writing, software<§cs:10§>
+         distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+         WITHOUT WARRANTIES OR CONDITIONS of ANY KIND, either express OR implied.<§cs:10§>
+         See the License FOR the specific language governing permissions AND<§cs:10§>
+         limitations under the License.<§cs:10§>
+         */
+         //
+         	gWLR_WB_UI_Table est un champ
+        type : 851968
+      -
+        code : |1-
+         
+        type : 851980
+      -
+        code : |1-
+         
+        type : 852019
+      -
+        code : |1-
+         
+        type : 852018
+      -
+        code : |1-
+         
+        type : 852298
+        role : N
+      -
+        code : |1-
+         
+        type : 851999
+        role : N
+      -
+        code : |1-
+         
+        type : 852202
+      -
+        type : 852227
+        enabled : false
+      -
+        type : 1310979
+        enabled : false
+      -
+        type : 852228
+        role : N
+        enabled : false
+ type : 1
+ languages :
+  - fr-FR
+ code_elements :
+  type_code : 91
+  p_codes :
+   -
+     type : 852298
+     role : N
+   -
+     type : 851999
+     role : N
+   -
+     type : 852000
+     role : N
+   -
+     internal_properties : CQAAAAkAAADG7EYx945mW2f5mAXBhJRpHpUN1nY1gFZwx72yjzprZY7ceJP4DEtk6zYJd85fkRuDIM6G2QZRRQOaewcmb2fDK6myzP0DRecDJY9oGAcOtIsA7uk3oA==
+     type : 852167
+   -
+     type : 852169
+     role : N
+   -
+     type : 852225
+     role : N
+   -
+     internal_properties : CQAAAAkAAADG7EYx945mW2f5mAXBhJRpHpUN1nY1gFZwx72yjzprZY7ceJP4DEtk6zYJd85fkRuDIM6G2QZRRQOaewcmb2fDK6myzP0DRecDJY9oGAcOtIsA7uk3oA==
+     type : 852227
+   -
+     type : 1310979
+     enabled : false
+   -
+     type : 852228
+     role : N
+  procedures :
+   -
+     name : WLR_Initialisation
+     procedure_id : 1697014711910230658
+     type_code : 14
+     code : |1-
+      // ============================================================================
+      // @brief Initialise un champ de type Table.
+      //
+      // @details
+      // Cette procédure vérifie si le champ passé en paramètre existe et l'initialise en prenant une référence
+      // sur ce champ. En cas d'erreur, un message explicite est affiché à l'aide de `dbgAssertion` 
+      // et l'erreur est propagée via `ErreurPropage`.
+      //
+      // @author
+      // Charly CanDo
+      //
+      // @date
+      // 2025-01-19
+      //
+      // @version
+      // 1.0
+      //
+      // @return
+      // - Vrai : Si le champ a été correctement initialisé.
+      // - Faux : Si le champ n'existe pas ou n'est pas accessible.
+      //
+      // @error Gestion des erreurs :
+      // - Si le champ spécifié n'existe pas ou est inaccessible, une assertion est déclenchée avec un message détaillé.
+      // - Toute autre erreur rencontrée est propagée via `ErreurPropage`.
+      //
+      // @example
+      //	
+      //	WLR_Initialisation(CMOD_Table_Parametrage)
+      //
+      // @note
+      // - Cette procédure utilise la variable globale `gWLR_WB_UI_Table` pour stocker la référence du champ initialisé.
+      // - Assurez-vous que le champ passé en paramètre existe et est accessible avant l'appel.
+      //
+      // @license
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure WLR_Initialisation(xWLR_WB_UI_Table est un champ) : boolean
+      //
+      	RETOUR = Faux
+      // Vérification de l'existence du champ
+      	si pas ChampExiste(xWLR_WB_UI_Table..nomComplet) ALORS
+      		dbgAssertion(faux, "Le champ spécifié ('[%xWLR_WB_UI_Table..NomComplet%]') n'existe pas ou n'est pas accessible.")
+      		retour
+      	FIN
+      // Prise de référence sur le modèle de table
+      	gWLR_WB_UI_Table <- xWLR_WB_UI_Table
+      //
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : WLR_WB_MDLC_SansNom1
+resources :
+ string_res :
+  identifier : 0x178d01e4aa0a6e5b
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+webification :
+ internal_properties : CQAAAAkAAACYzxT95H3qP7nIys4LqA==
+custom_note :
+ internal_properties : CQAAAAkAAAC68/W0/adbG0nFCRhrE42B5HRnbDzVHaz86sSQyxlBk7I=

@@ -1,0 +1,124 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : WLR_API_ChatGPT_GPT_3_5_Turbo
+ major_version : 29
+ minor_version : 0
+ type : 4
+ description : ""
+ subtype : 0
+class :
+ identifier : 0x18fb18c108f3f094
+ internal_properties : CQAAAAkAAAB2/vstTMCJbS/hlxjFxirSqKvCUuv8YxgpWyl7S3iA
+ code_elements :
+  type_code : 10
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may NOT Use This file except IN compliance WITH the License.<§cs:10§>
+      You may obtain À copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law OR agreed TO IN writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS of ANY KIND, either express OR implied.<§cs:10§>
+      See the License FOR the specific language governing permissions AND<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+      
+      WLR_API_ChatGPT_GPT_3_5_Turbo est une Classe
+      	hérite de WLR_API_ChatGPT_v1_responses
+      FIN
+     type : 131072
+   -
+     code : |1-
+      
+     type : 131074
+  procedures :
+   -
+     name : Constructeur
+     procedure_id : 1800059693422669972
+     type_code : 27
+     code : |1-
+      procédure Constructeur(sOPENAI_API_KEY est une chaine ansi = WLR_OpenAI.OPENAI_API_KEY)
+      //
+      	WLR_API_ChatGPT_v1_responses:'Constructeur'("gpt-3.5-turbo", sOPENAI_API_KEY)
+      //
+      cas erreur:
+      	erreurpropage
+     type : 589824
+   -
+     name : Destructeur
+     procedure_id : 1800059693422735508
+     type_code : 28
+     code : |1-
+      procédure Destructeur()
+     type : 655360
+  properties :
+   -
+     name : Description
+     identifier : 0x18fb19e1b59d55e2
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure VIRTUAL Description()  : chaîne Unicode
+         //
+         	retour = [
+         	⚙️ Modèle : gpt-3.5-turbo
+         	
+         	@brief
+         		gpt-3.5-turbo est un modèle de la génération GPT-3.5 d’OpenAI.
+         		Conçu pour offrir une excellente performance à faible coût, il reste idéal pour les tâches textuelles courantes, le chat, la complétion de texte et la génération de contenu structuré.
+         	
+         	@details
+         	
+         		Version allégée et optimisée de GPT-3.5, adaptée aux applications nécessitant rapidité et faible latence.
+         	
+         		Idéale pour :
+         			les assistants conversationnels,
+         			la rédaction automatisée,
+         			la classification de texte,	
+         			les résumés ou extractions de données simples.
+         	
+         		Compatible avec l’API /v1/chat/completions (format messages role: user / assistant / system).
+         	
+         		Très économique : souvent utilisé pour les tests, prototypes et automatisations légères.
+         		Fenêtre contextuelle : 16 000 tokens (≈ 40 pages de texte).
+         	
+         	@tarification indicative (2025-10)
+         		Type	Prix (1 000 tokens)
+         		Entrée	≈ 0,0005 $
+         		Sortie	≈ 0,0015 $
+         	
+         	@note
+         		gpt-3.5-turbo offre le meilleur rapport coût/vitesse pour les tâches courantes.
+         		Bien qu’il soit moins précis que gpt-4o ou gpt-4.1, il reste une excellente option pour les applications à haut volume (support client, chatbot, scripts automatisés, etc.).
+         		C’est le modèle recommandé pour démarrer avec l’API OpenAI avant de migrer vers GPT-4.
+         	]
+         //
+         cas erreur:
+         	ErreurPropage
+         	renvoyer ""
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : Classe1
+resources :
+ string_res :
+  identifier : 0x18fb18c208f6f43d
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

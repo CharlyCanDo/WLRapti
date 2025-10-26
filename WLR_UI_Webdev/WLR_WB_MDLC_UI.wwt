@@ -1,0 +1,193 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : WLR_WB_MDLC_UI
+ major_version : 29
+ minor_version : 0
+ type : 65543
+ description : ""
+ subtype : 0
+page :
+ name : WLR_WB_MDLC_UI
+ identifier : 0x2782edae0d3555d2
+ internal_properties : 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
+ properties : {}
+ controls :
+  -
+    name : WLR_WB_MDLC_UI
+    identifier : 0x2782edae0d3655d2
+    internal_properties : CQAAAAkAAACeRIIvLSlSuG+N0DB1zIMW8g9KMgHn9OJ4fGtLPprczSyirskbfy4/792pWxImir9Z7eI/LMiTVKrYm1Uf2stTC9J5hZQmkUSnClCvSIBzmhLIiL1LMDm0GHBhhFocAoY8w+N76R96wLAEAZw+HyfFntNXX52ow9D1CJ8bZI/YEDz0imX2AlE8gQKHSDknMbrYueI0LLy42gnHGhjJHwnDEoIZ9Lf8LpwFy6MBnsnPaKLNmU8COAudU0O9Ik7WGzuKG7QIquPJVAjq/S8hQ/MKnCjovRJEY9/guLvfW48+ehPnLHGS4rDuXz9SQJAkgkgCciNaINmulR9S7QhqAYgUpTP/slFIEonxrc0TDWNcamqx/jXZz5s39u7ZbXMaQyF8HRwRFp99yDhxTXC0n6gcDqPDTAdN077XbUWWQfDlJfVHdBP4/OS1Scs0GIp+E29lTNxrYpbgfWT22Kt+UcgphkjCAlwT0pbOeg6BVT8KE82GLOVRurlHgNgIcyf3x/m9QFB/Na9LVn2u2dKwmhoiZlxro7xIWcbzfD8LLg67oA9BjcXNc7rG0oiABxBNt7oGE0KQQ4kVna+ihu8WrET/eegmR4aoc8s3Y44VEpyrQDQ6lCQqlZ5e9IxGKymdA0XbIzxIQAg5n2zEf3q+JI8Due85tThs3VX5MclHgsy+umzS1OYz+ixTdNLWbx9zzIJCbj7TqZ6uA7lDHFpWEsUm2vC+kUeZh/cucgI2FRvCVJJxGd8nBRPLsVEkLMvTw0mDSIWjlvIJjDjvxbu+B+hgR+f6UzcYwE6I2CM115OgO8zULOPkb1Q+6tjNMUJG1ZSvz3OgSzk/zFiGZEXGOi3Pc4c=
+    properties :
+     width : 92
+     height : 92
+    type : 42
+    code_elements :
+     type_code : 92
+     alias : C1
+     p_codes :
+      -
+        code : |1-
+         /*
+         Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+         <§cs:10§>
+         Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+         you may not use this file except in compliance with the License.<§cs:10§>
+         You may obtain a copy of the License at<§cs:10§>
+         <§cs:10§>
+         http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+         <§cs:10§>
+         Unless required by applicable law or agreed to in writing, software<§cs:10§>
+         distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+         WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+         See the License for the specific language governing permissions and<§cs:10§>
+         limitations under the License.<§cs:10§>
+         */
+        type : 851968
+      -
+        code : |1-
+         
+        type : 851980
+      -
+        code : |1-
+         
+        type : 852019
+      -
+        code : |1-
+         
+        type : 852018
+      -
+        code : |1-
+         
+        type : 852298
+        role : N
+      -
+        code : |1-
+         
+        type : 851999
+        role : N
+      -
+        code : |1-
+         PROCÉDURE DemandeMiseAjour(pclObjet est un objet dynamique = null, xProcédure est une procédure = null): boolean
+         //
+         	RETOUR = Faux
+         //
+         	si pas xProcédure = null ALORS xProcédure()
+         //
+         	RENVOYER Vrai
+         //
+         CAS ERREUR:
+         	ToastAfficheErreur
+        type : 852202
+      -
+        type : 852227
+        enabled : false
+      -
+        type : 1310979
+        enabled : false
+      -
+        type : 852228
+        role : N
+        enabled : false
+ type : 1
+ languages :
+  - fr-FR
+ code_elements :
+  type_code : 91
+  p_codes :
+   -
+     type : 852298
+     role : N
+   -
+     type : 851999
+     role : N
+   -
+     type : 852000
+     role : N
+   -
+     internal_properties : CQAAAAkAAADG7EYx945mW2f5mAXBhJRpHpUN1nY1gFZwx72yjzprZY7ceJP4DEtk6zYJd85fkRuDIM6G2QZRRQOaewcmb2fDK6myzP0DRecDJY9oGAcOtIsA7uk3oA==
+     type : 852167
+   -
+     type : 852169
+     role : N
+   -
+     type : 852225
+     role : N
+   -
+     internal_properties : CQAAAAkAAADG7EYx945mW2f5mAXBhJRpHpUN1nY1gFZwx72yjzprZY7ceJP4DEtk6zYJd85fkRuDIM6G2QZRRQOaewcmb2fDK6myzP0DRecDJY9oGAcOtIsA7uk3oA==
+     type : 852227
+   -
+     type : 1310979
+     enabled : false
+   -
+     type : 852228
+     role : N
+  procedures :
+   -
+     name : WLR_Initialisation
+     procedure_id : 1694177743022937554
+     type_code : 14
+     code : |1-
+      procédure WLR_Initialisation(*)  : boolean
+      //
+      	RETOUR = Faux
+      //
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : WLR_DemandeMiseAJour
+     procedure_id : 1694177743023003090
+     type_code : 14
+     code : |1-
+      procédure WLR_DemandeMiseAJour(*) : boolean
+      //
+      	RETOUR = Faux
+      //
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage 
+     type : 458752
+   -
+     name : WLR_SourceVersPage
+     procedure_id : 1694177743023068626
+     type_code : 14
+     code : |1-
+      procédure WLR_SourceVersPage(*)  : boolean
+      //
+      	RETOUR = Faux
+      //
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+   -
+     name : WLR_RAZ
+     procedure_id : 1710844976329893302
+     type_code : 14
+     code : |1-
+      procédure WLR_RAZ(*)  : boolean
+      //
+      	RETOUR = Faux
+      //
+      	RENVOYER Vrai
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : WLR_MDLC_SansNom1
+resources :
+ string_res :
+  identifier : 0x176adb05013c4425
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+webification :
+ internal_properties : CQAAAAkAAACYzxT95H3qP7nIys4LqA==
+custom_note :
+ internal_properties : CQAAAAkAAAC68/W0/adbG0nFCRhrE42B5HRnbDzVHaz86sSQyxlBk7I=

@@ -1,0 +1,230 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : MCommande
+ major_version : 29
+ minor_version : 0
+ type : 4
+ description : ""
+ subtype : 0
+class :
+ identifier : 0x1786bcf809bd1f2e
+ internal_properties : CQAAAAkAAAB2/vstTMCJbS/hlxjFxirSqKvCUuv8YxgpWyl7S3iA
+ code_elements :
+  type_code : 10
+  p_codes :
+   -
+     code : |1+
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may not use this file except in compliance with the License.<§cs:10§>
+      You may obtain a copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law or agreed to in writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+      See the License for the specific language governing permissions and<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+      
+      MCommande est une Classe, mapping = Commande
+      	hérite de WLR_Objet_Fichier_HFSQL
+      //
+      	<MAPPING>
+      	m_IDPrimaire				est un entier sur 8 octets	<mapping=IDPrimaire, clé unique>
+      	m_Client_IDPrimaire			est un entier sur 8 octets	<mapping=Client_IDPrimaire>
+      	m_Numéro					est une chaîne ANSI			<mapping=Numéro>
+      	m_Horodatage_Création		est une dateheure			<mapping=Horodatage_Création>
+      	m_Horodatage_Modification	est une dateheure			<mapping=Horodatage_Modification>
+      	<FIN>
+      
+      PRIVEE
+      //
+      	<bloc Client>
+      		m_pclClient 			est un MClient 				dynamique
+      	//
+      		mp_Client_Nom			est une chaîne				<mapping=Client_Nom>
+      	<fin>
+      //
+      	m_pclCommande_Détails	est un MCommande_Détails	dynamique
+      fin
+     type : 131072
+  procedures :
+   -
+     name : Constructeur
+     procedure_id : 1695250083252936603
+     type_code : 27
+     code : |1-
+      procédure Constructeur(bHRAZ est un boolean = Vrai)
+      // Vérifie si la réinitialisation des valeurs par défaut doit être effectuée.
+          SI bHRAZ ALORS
+          // Appelle la méthode `Constructeur_HRAZ` de la classe parent pour appliquer les valeurs par défaut.
+              WLR_Objet_Fichier_HFSQL:Constructeur_HRAZ()
+          FIN
+      
+      // Gestion des erreurs : capture et propage les erreurs rencontrées.
+      CAS ERREUR:
+          ErreurPropage
+     type : 589824
+   -
+     name : Constructeur
+     procedure_id : 1695250083252936603
+     type_code : 27
+     code : |1-
+      procédure Constructeur(xIDPrimaire)
+      // Appelle le constructeur de la classe parent `WLR_Objet_Fichier_HFSQL` 
+      // en transmettant l'identifiant primaire pour initialiser l'objet.
+          WLR_Objet_Fichier_HFSQL:'Constructeur'(xIDPrimaire)
+      
+      // Gestion des erreurs : capture et propage les erreurs rencontrées.
+      CAS ERREUR:
+          ErreurPropage
+     type : 589825
+   -
+     name : Destructeur
+     procedure_id : 1695250083253002139
+     type_code : 28
+     code : |1-
+      procédure Destructeur()
+     type : 655360
+   -
+     name : Produit_Ajoute
+     procedure_id : 1731455567283566830
+     type_code : 12
+     code : |1-
+      procédure Produit_Ajoute(xProduit_IDPrimaire) : entier
+      //
+      	retour = -1
+      //
+      	clCommande_Détail est un mCommande_Détail
+      		clCommande_Détail.m_Commande_IDPrimaire = :m_IDPrimaire
+      		clCommande_Détail.m_Produit_IDPrimaire	= xProduit_IDPrimaire
+      	clCommande_Détail.Enregistre()
+      //
+      	retour = :pclCommande_Détails.m_tab.ajoute(clCommande_Détail)
+      //
+      	:pclCommande_Détails.Trie()
+      //
+      CAS ERREUR:
+          ErreurPropage    
+     type : 458752
+  properties :
+   -
+     name : pclClient
+     identifier : 0x1786c3601cd026a6
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique pclClient() : MClient
+         //
+         	RENVOYER :Propriété_Récupère(:m_pclClient)
+         //
+         CAS ERREUR:
+         //
+             ErreurPropage()
+         //    
+           	RENVOYER allouer un MClient  
+        type : 1966080
+      -
+        code : |1-
+         procédure publique pclClient(Valeur est MClient dynamique)
+         //
+         	:Propriété_Affectation(Valeur)
+         //
+         CAS ERREUR:
+             ErreurPropage
+        type : 2031616
+     template_refs : []
+   -
+     name : pclCommande_Détails
+     identifier : 0x1786c3a31cd42c7d
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique pclCommande_Détails() : MCommande_Détails
+         //
+         	RENVOYER :Propriété_Récupère(:m_pclCommande_Détails, Commande_Détail.Commande_IDPrimaire..Nom)
+         //
+         CAS ERREUR:
+         //
+             ErreurPropage()
+         //    
+           	RENVOYER allouer un MCommande_Détails  
+        type : 1966080
+      -
+        code : |1-
+         procédure publique pclCommande_Détails(Valeur est MCommande_Détails dynamique)
+         //
+         	:Propriété_Affectation(Valeur)
+         //
+         CAS ERREUR:
+             ErreurPropage
+        type : 2031616
+     template_refs : []
+   -
+     name : m_Client_Nom
+     identifier : 0x17964fcc0a6e929b
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_Client_Nom() : chaîne Unicode
+         //
+         	si :mp_Client_Nom  ~= "" ALORS
+         	//
+         		:mp_Client_Nom = :pclClient.m_Nom
+         	FIN
+         //
+         	renvoyer :mp_Client_Nom
+         //
+         CAS ERREUR:
+             ErreurPropage
+         //
+         	renvoyer ""    
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_Total_Vente
+     identifier : 0x17bdd4080aa78b3f
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_Total_Vente() : monetaire
+         //
+         	moTotaux est un monétaire
+         //
+         	Applique(:pclCommande_Détails.m_tab, clCommande_Détail => {moTotaux += clCommande_Détail.m_Total_Vente})
+         //
+         	renvoyer moTotaux
+         //
+         CAS ERREUR:
+             ErreurPropage
+         	RETOUR = -1
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : Classe1
+resources :
+ string_res :
+  identifier : 0x1786bcd109b08927
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

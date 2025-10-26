@@ -1,0 +1,357 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : WLR_API_ChatGPT_v1_responses
+ major_version : 29
+ minor_version : 0
+ type : 4
+ description : ""
+ subtype : 0
+class :
+ identifier : 0x18fb23140c774335
+ internal_properties : CQAAAAkAAAB2/vstTMCJbS/hlxjFxirSqKvCUuv8YxgpWyl7S3iA
+ code_elements :
+  type_code : 10
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may NOT Use This file except IN compliance WITH the License.<§cs:10§>
+      You may obtain À copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law OR agreed TO IN writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS of ANY KIND, either express OR implied.<§cs:10§>
+      See the License FOR the specific language governing permissions AND<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+      
+      <bloc eWLR_API_ChatGPT_v1_responses_>
+      // Mode d’exécution
+      	EWLR_API_ChatGPT_v1_responses_mode est une énumération
+      	// Immédiat
+      		Sync
+      	// Asynchrone
+      		Background
+      	// Flux
+      		Realtime
+      	FIN
+      // Contrôle de l’usage d’un outil précis
+      	EWLR_API_ChatGPT_v1_responses_tool_choice est une énumération
+      	// Libre
+      		Auto
+      	// Désactivé
+      		None
+      	FIN
+      // Format de sortie attendu
+      	EWLR_API_ChatGPT_v1_responses_response_format_type est une énumération
+      		Text
+      		Json
+      		Structured
+      	FIN
+      // 
+      <FIN>
+      
+      <bloc stWLR_API_ChatGPT_v1_responses_>
+      // Métadonnées pour le suivi interne (facultatif)
+      	STWLR_API_ChatGPT_v1_responses_metadata est une structure
+      		Source 			est une chaine
+      		Feature			est une chaine
+      	fin
+      // Métadonnées pour le suivi interne (facultatif)
+      	STWLR_API_ChatGPT_v1_responses_reasoning est une structure
+      		Effort			est une chaine
+      	fin
+      // Métadonnées pour le suivi interne (facultatif)
+      	STWLR_API_ChatGPT_v1_responses_response_format est une structure
+      		Type			est un EWLR_API_ChatGPT_v1_responses_response_format_type
+      	fin
+      <FIN>
+      
+      WLR_API_ChatGPT_v1_responses est une Classe
+      	herite de WLR_API_ChatGPT
+      // Contenu principal à traiter (texte, image, audio…)
+      	m_Input est une chaine
+      // Mode d’exécution 
+      	m_Mode est un EWLR_API_ChatGPT_v1_responses_mode
+      // Instructions système (rôle, ton, style)
+      	m_System est une chaine
+      // Instructions alternatives (plus légères que 'system')
+      	m_Instructions est une chaine
+      // Métadonnées pour le suivi interne
+      	m_Metadata est un STWLR_API_ChatGPT_v1_responses_metadata
+      // Contexte conversationnel (optionnel)
+      	m_Conversation est une chaine
+      // Paramètres du raisonnement (pour GPT-5 et supérieurs)
+      	m_Reasoning est un STWLR_API_ChatGPT_v1_responses_reasoning
+      // Contrôle de l’usage d’un outil
+      	m_Tool_Choice est un EWLR_API_ChatGPT_v1_responses_tool_choice
+      //  Autorise plusieurs outils simultanés	
+      	m_Parallel_tool_calls est un boolean
+      // Format de sortie attendu
+      	m_Response_format est un EWLR_API_ChatGPT_v1_responses_response_format_type
+      // Créativité (0 = précis, 1 = créatif)
+      	m_Temperature est un entier
+      // Diversité des choix
+      	m_Top_p est un entier
+      // Limite de texte généré
+      	m_Max_output_tokens est un entier
+      // évite les répétitions
+      	m_Frequency_penalty est un réel
+      // Encourage la nouveauté
+      	m_Presence_penalty est un réel
+      // Chaînes d’arrêt facultatives
+      	m_Stop est un tableau de chaines
+      // Détermine si la génération est reproductible
+      	m_Seed est un entier
+      // Identifiant utilisateur (audit, logs)
+      	m_User est une chaine
+      // Fichiers attachés (PDF, images, audio, etc.)
+      	m_Attachments est un tableau <serialize = "attachments"> de WLR_API_ChatGPT_v1_responses_attachment
+      fin
+     type : 131072
+   -
+     code : |1-
+      
+     type : 131074
+  procedures :
+   -
+     name : Constructeur
+     procedure_id : 1800071045080236853
+     type_code : 27
+     code : |1-
+      procédure Constructeur(sModel est une chaine, sOPENAI_API_KEY = WLR_OpenAI.OPENAI_API_KEY)
+      //
+      	WLR_API_ChatGPT:'Constructeur'(sModel, sOPENAI_API_KEY)
+      // Point d'entrée de l'API
+      	:m_WLR_API_HTTP_REST.m_HTTPRequête.URL = "https://api.openai.com/v1/responses"
+      // Mode d’exécution - immédiat
+      	:m_Mode = eWLR_API_ChatGPT_v1_responses_mode.sync
+      // Usage d’outil libre
+      	:m_Tool_Choice = EWLR_API_ChatGPT_v1_responses_tool_choice.Auto
+      //  Autorise plusieurs outils simultanés
+      	:m_parallel_tool_calls = vrai
+      //
+      	:m_Response_format = EWLR_API_ChatGPT_v1_responses_response_format_type.Json
+      //
+      cas erreur:
+      	erreurpropage
+     type : 589824
+   -
+     name : Destructeur
+     procedure_id : 1800071045080302389
+     type_code : 28
+     code : |1-
+      procédure Destructeur()
+     type : 655360
+   -
+     name : responses
+     procedure_id : 1800071680739149501
+     type_code : 12
+     code : |1-
+      // ============================================================================
+      // @brief
+      // Exécute une requête HTTP REST vers l’API OpenAI `/v1/responses` afin 
+      // d’obtenir une réponse textuelle, conversationnelle ou formatée selon 
+      // les paramètres configurés dans l’objet courant.
+      //
+      // @details
+      // Cette procédure construit dynamiquement le corps JSON à envoyer à l’API
+      // OpenAI en fonction des membres internes (`:m_Model`, `:m_Input`, etc.).
+      // Elle valide la présence des paramètres obligatoires (`model` et `input`),
+      // puis ajoute les champs facultatifs tels que le contexte conversationnel,
+      // les instructions système, le format de réponse, ou encore les pénalités 
+      // de génération (`frequency_penalty`, `presence_penalty`).
+      //
+      // Une fois le JSON complet, la procédure délègue l’envoi au membre 
+      // `:m_WLR_API_HTTP_REST` chargé de la communication réseau.  
+      // La réponse brute (type `httpRéponse`) est ensuite retournée à l’appelant.
+      //
+      // En cas d’erreur ou d’absence d’un paramètre essentiel, la procédure 
+      // déclenche une erreur explicite via `ErreurDéclenche` et propage toute 
+      // autre erreur non interceptée via `ErreurPropage`.
+      //
+      // @author
+      // Charly CanDo
+      //
+      // @date
+      // 2025-10-24
+      //
+      // @version
+      // 1.0 — Première version documentée de la procédure `responses()` 
+      // intégrant la logique complète de préparation et d’envoi des paramètres 
+      // OpenAI Responses API (https://api.openai.com/v1/responses).
+      //
+      // @return
+      // Renvoie un objet de type `httpRéponse` contenant :
+      //   • le code HTTP de la réponse (200, 400, 401, 429, etc.),
+      //   • le contenu JSON retourné par l’API OpenAI,
+      //   • et les en-têtes HTTP associés.
+      //
+      // @error
+      // 1 — Le modèle (`model`) est vide ou non défini.  
+      // 2 — Le texte d’entrée (`input`) est vide ou non défini.  
+      // Toute autre erreur est propagée via `ErreurPropage`.
+      //
+      // @note
+      // - Les valeurs `temperature`, `top_p`, `max_output_tokens`, 
+      //   `frequency_penalty`, et `presence_penalty` sont optionnelles.  
+      // - Le paramètre `conversation` permet d’envoyer un historique 
+      //   conversationnel pour un contexte continu.  
+      // - L’objet `:m_WLR_API_HTTP_REST` doit être préalablement configuré 
+      //   avec l’URL de base et la clé d’API valide.
+      //
+      // @license
+      // © 2025 WLRapti — Sous licence Apache 2.0.
+      // ============================================================================
+      procédure responses() : httpRéponse
+      // Définit la réponse HTTP par défaut
+      	_ est un httpRéponse
+      	RETOUR = _
+      
+      // Prépare un objet JSON pour la requête API
+      	xJSON est un JSON
+      
+      // Affecte le modèle à utiliser (obligatoire)
+      	xJSON.model = :m_Model
+      	SI xJSON.model ~= "" ALORS
+      		ErreurDéclenche(1, "Paramètre manquant : 'model' est vide ou non défini. Veuillez renseigner :m_Model (ex. 'gpt-5').")
+      		RETOUR
+      	FIN
+      ...
+      // Copie l’entrée utilisateur dans la structure JSON
+      	xJSON.input = :m_Input
+      // Vérifie la présence d’une entrée (obligatoire)
+      	SI xJSON.input ~= "" ALORS
+      		ErreurDéclenche(2, "Paramètre manquant : 'input' est vide ou non défini. Veuillez renseigner :m_Input (texte à traiter).")
+      		RETOUR
+      	FIN
+      
+      // Définit le mode d’exécution (ex. 'text', 'chat')
+      	xJSON.mode = :m_Mode..Nom
+      
+      // Affecte les instructions système si présentes
+      	SI PAS :m_System ~= "" ALORS
+      		xJSON.system = :m_System
+      	FIN
+      
+      // Affecte les instructions utilisateur si présentes
+      	SI PAS :m_Instructions ~= "" ALORS
+      		xJSON.instructions = :m_Instructions
+      	FIN
+      
+      // Ajoute les métadonnées (source/feature) si complètes
+      	SI PAS :m_Metadata.Source ~= "" _AND_ PAS :m_Metadata.Feature ~= "" ALORS
+      		xJSON_Metadata est un JSON
+      			xJSON_Metadata.source = :m_Metadata.Source
+      			xJSON_Metadata.feature = :m_Metadata.Feature
+      		xJSON.metadata = xJSON_Metadata
+      	FIN
+      
+      // Ajoute la conversation si fournie
+      	SI PAS :m_Conversation ~= ""
+      		xJSON.conversation = :m_Conversation
+      	FIN
+      
+      // Choix d’outil et exécution parallèle
+      	xJSON.tool_choice = :m_Tool_Choice.Nom
+      	xJSON.parallel_tool_calls = :m_Parallel_tool_calls
+      
+      // Format de réponse attendu
+      		xJSON_Response_format est un JSON
+      		xJSON_Response_format.type = :m_Response_format.Nom
+      	xJSON.response_format = xJSON_Response_format
+      
+      // Paramètres de sampling et limites (facultatifs)
+      	SI :m_Temperature ALORS
+      		xJSON.temperature = :m_Temperature
+      	FIN
+      	
+      // Définit la valeur de top_p (échantillonnage nucleus) si spécifiée
+      	SI :m_Top_p ALORS
+      		xJSON.top_p = :m_Top_p
+      	FIN
+      
+      // Définit le nombre maximum de tokens de sortie si supérieur à zéro
+      	SI :m_Max_output_tokens > 0 ALORS
+      		xJSON.max_output_tokens = :m_Max_output_tokens
+      	FIN
+      
+      // Applique une pénalité de fréquence pour éviter les répétitions excessives
+      	SI :m_Frequency_penalty > 0 ALORS
+      		xJSON.frequency_penalty = :m_Frequency_penalty
+      	FIN
+      
+      // Applique une pénalité de présence pour favoriser la diversité de contenu
+      	SI :m_Presence_penalty > 0 ALORS
+      		xJSON.presence_penalty = :m_Presence_penalty
+      	FIN
+      
+      // Définit la graine aléatoire si une valeur est spécifiée
+      	SI :m_Seed ALORS
+      		xJSON.seed = :m_Seed
+      	FIN
+      
+      // Définit l’utilisateur (traçabilité et identification de la requête)
+      	SI PAS :m_User ~= "" ALORS
+      		xJSON.user = :m_User
+      	FIN
+      
+      // Sérialise et ajoute les pièces jointes si présentes
+      	SI :m_Attachments..Occurrence ALORS
+      			bufAttachments est une chaîne ANSI
+      			Sérialise(:m_Attachments, bufAttachments, psdJSON)
+      		xJSON.attachments = bufAttachments
+      	FIN
+      
+      // Charge le contenu JSON dans la requête HTTP REST
+      	:m_WLR_API_HTTP_REST.m_HTTPRequête.Contenu = xJSON
+      	
+      //
+      	:m_WLR_API_HTTP_REST.Envoie()
+      	
+      //
+      	RENVOYER :m_WLR_API_HTTP_REST.m_HTTPRéponse
+      
+      // Gestion d’erreurs : propage vers l’appelant
+      CAS ERREUR:
+      	ErreurPropage
+     type : 458752
+  properties :
+   -
+     name : Description
+     identifier : 0x18fb23140c784335
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique virtual Description() : chaine
+         //
+         	retour = [
+         	L’endpoint /v1/responses unifie la génération de texte, de code, d’images en une seule interface cohérente.
+         	]
+         //
+         cas erreur:
+         	erreurpropage
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : Classe1
+resources :
+ string_res :
+  identifier : 0x18fb23150c7c476b
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

@@ -1,0 +1,253 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : oWLR_Débogage_ExeInfo
+ major_version : 29
+ minor_version : 0
+ type : 4
+ description : ""
+ subtype : 0
+class :
+ identifier : 0x18ea4e3c5d85813b
+ internal_properties : CQAAAAkAAAB2/vstTMCJbS/hlxjFxirSqKvCUuv8YxgpWyl7S3iA
+ code_elements :
+  type_code : 10
+  p_codes :
+   -
+     code : |1-
+      oWLR_Débogage_ExeInfo est une Classe
+      	hérite de oWLR_Débogage
+      //
+      PRIVÉE
+       // Copyright du programme
+       	mp_exeCopyright					est une chaîne, Sérialise = "m_exeCopyright"
+       // Description accompagnant le programme
+       	mp_exeDescription				est une chaine, Sérialise = "m_exeDescription"
+       // Mode de lancement de l'application Android ou iOS.
+       	mp_exeLancement					est une chaine, Sérialise = "m_exeLancement"
+       // Mode du programme : compilé en 32 ou 64 bits, etc.
+       	mp_exeMode						est une chaine, Sérialise = "m_exeMode"
+       // Nom et chemin complet de l'exécutable.
+       	mp_exeNom						est une chaine, Sérialise = "m_exeNom"
+       // Répertoire de l'exécutable (sans le \ final, mais avec les ":")
+       	mp_exeRépertoire				est une chaine, Sérialise = "m_exeRépertoire"
+       // Nom saisi pour la société lors de la création de l'exécutable.
+       	mp_exeSociété					est une chaine, Sérialise = "m_exeSociété"
+       // Version du module spécifié.
+       	mp_exeVersion					est une chaine, Sérialise = "m_exeVersion"
+       // Version du module spécifié au format standard Windows (par exemple "14.0.204.98").
+       	mp_exeVersionFormatWindows		est une chaine, Sérialise = "m_exeVersionFormatWindows"	
+      fin
+     type : 131072
+   -
+     code : |1-
+      
+     type : 131074
+  procedures :
+   -
+     name : Constructeur
+     procedure_id : 1795333422634664251
+     type_code : 27
+     code : |1-
+      procédure Constructeur(sFichier est une chaine = "")
+      //
+      	oWLR_Débogage:'Constructeur'(WLR_Débogage_Type_Exe)
+      //
+      	si sFichier ~= "" ALORS
+      	//
+      		:mp_exeCopyright				= ExeInfo(exeCopyright)		
+      		:mp_exeDescription				= ExeInfo(exeDescription)
+      		:mp_exeLancement				= ExeInfo(exeLancement)
+      		:mp_exeMode						= ExeInfo(exeMode)
+      		:mp_exeNom						= ExeInfo(exeNom)		
+      		:mp_exeRépertoire				= ExeInfo(exeRépertoire)
+      		:mp_exeSociété					= ExeInfo(exeSociété)			
+      		:mp_exeVersion					= ExeInfo(exeVersion)
+      		:mp_exeVersionFormatWindows		= ExeInfo(exeVersionFormatWindows)
+      	SINON
+      	//
+      		:mp_exeCopyright				= ExeInfo(exeCopyright, 			sFichier)
+      		:mp_exeDescription				= ExeInfo(exeDescription,			sFichier)
+      		:mp_exeLancement				= ExeInfo(exeLancement,				sFichier)
+      		:mp_exeMode						= ExeInfo(exeMode,					sFichier)
+      		:mp_exeNom						= ExeInfo(exeNom,					sFichier)
+      		:mp_exeRépertoire				= ExeInfo(exeRépertoire,			sFichier)
+      		:mp_exeSociété					= ExeInfo(exeSociété,				sFichier)
+      		:mp_exeVersion					= ExeInfo(exeVersion,				sFichier)
+      		:mp_exeVersionFormatWindows		= ExeInfo(exeVersionFormatWindows,	sFichier)
+      	FIN
+      //
+      cas erreur:
+      	erreurinfo
+     type : 589824
+   -
+     name : Destructeur
+     procedure_id : 1795333422634729787
+     type_code : 28
+     code : |1-
+      procédure Destructeur()
+     type : 655360
+   -
+     name : VersJSON
+     procedure_id : 1795341923082089707
+     type_code : 12
+     code : |1-
+      procédure publique globale VersJSON(sFichier est une chaine = "") : JSON
+      //
+      	_ est un json
+      	retour = _
+      //
+      	cWLR_Débogage_ExeInfo est un oWLR_Débogage_ExeInfo(sFichier)
+      //
+      	renvoyer cWLR_Débogage_ExeInfo.SérialiseVersJSON()
+      //
+      cas erreur:
+      	erreurpropage
+     type : 458752
+  properties :
+   -
+     name : m_exeCopyright
+     identifier : 0x18ea5253871079ea
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_exeCopyright() : chaîne Unicode
+         	renvoyer :mp_exeCopyright
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_exeDescription
+     identifier : 0x18ea525b8711986e
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_exeDescription() : chaîne Unicode
+         	renvoyer :mp_exeDescription
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_exeLancement
+     identifier : 0x18ea52628712b4d0
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_exeLancement() : chaîne Unicode
+         	renvoyer :mp_exeLancement
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_exeMode
+     identifier : 0x18ea526a8713d3b2
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_exeMode() : chaîne Unicode
+         	renvoyer :mp_exeMode
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_exeNom
+     identifier : 0x18ea526f8714e98c
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_exeNom() : chaîne Unicode
+         	renvoyer :mp_exeNom
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_exeRépertoire
+     identifier : 0x18ea52768715035d
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_exeRépertoire() : chaîne Unicode
+         	renvoyer :mp_exeRépertoire
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_exeSociété
+     identifier : 0x18ea527b87161714
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_exeSociété() : chaîne Unicode
+         	renvoyer :mp_exeSociété
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_exeVersion
+     identifier : 0x18ea528187172db9
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_exeVersion() : chaîne Unicode
+         	renvoyer :mp_exeVersion
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+   -
+     name : m_exeVersionFormatWindows
+     identifier : 0x18ea5286871843e1
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_exeVersionFormatWindows() : chaîne Unicode
+         	renvoyer :mp_exeVersionFormatWindows
+        type : 1966080
+      -
+        code : |1-
+         
+        type : 2031616
+     template_refs : []
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : Classe1
+resources :
+ string_res :
+  identifier : 0x18ea4e335d825df4
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

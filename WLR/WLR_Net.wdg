@@ -1,0 +1,472 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : WLR_Net
+ major_version : 29
+ minor_version : 0
+ type : 7
+ description : ""
+ subtype : 0
+procedure_set :
+ identifier : 0x180a724806ad6d51
+ internal_properties : CQAAAAkAAABGLu41kG7fjQV3iS4F72qmnKaNh5694reolNKIW0iw
+ code_elements :
+  type_code : 31
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may not use this file except in compliance with the License.<§cs:10§>
+      You may obtain a copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law or agreed to in writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+      See the License for the specific language governing permissions and<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+     type : 720896
+   -
+     code : |1-
+      //
+      	dhDateHeure est une dateheure = DateHeureLocaleVersFuseau(maintenant, NetFuseauHoraire(NetAdresseIPPublic))
+      
+      	Trace(DateHeureVersChaîne(dhDateHeure, "JJ-MM-AAAA HH:mm"))
+      //
+      cas erreur:
+      	erreur(erreurinfo(errComplet))
+     type : 720898
+  procedures :
+   -
+     name : NetFuseauHoraire
+     procedure_id : 1732322694712429541
+     type_code : 15
+     code : |1-
+      // ============================================================================
+      // @brief
+      // Récupère le fuseau horaire associé à une adresse IP publique.
+      //
+      // @details
+      // Cette procédure utilise le service web `ipapi.co` pour déterminer le fuseau horaire
+      // d’une adresse IP publique. Le processus suit les étapes suivantes :
+      // - Vérification de la validité de l’adresse IP à l’aide de `VérifieIP`.
+      // - Construction d’une requête HTTP vers l’API `https://ipapi.co/{IP}/json/`.
+      // - Analyse de la réponse JSON reçue pour extraire la valeur du champ `timezone`.
+      //
+      // En cas d’erreur réseau ou d’adresse IP invalide, une erreur est déclenchée explicitement.
+      // Les erreurs système sont propagées automatiquement.
+      //
+      // @auteur
+      // Charly CanDo
+      //
+      // @date
+      // 2025-04-24
+      //
+      // @version
+      // 1.0
+      //
+      // @param
+      // - **sAdresseIP** (*chaîne*) : Adresse IP publique (IPv4 ou IPv6) à analyser.
+      //
+      // @return
+      // - Chaîne : Fuseau horaire correspondant à l’adresse IP (ex. "Europe/Paris").
+      //
+      // @error
+      // - Adresse IP vide ou invalide → erreur déclenchée avec le code 1.
+      // - Erreur HTTP (code différent de 200) → erreur déclenchée avec le contenu retourné.
+      // - Toute autre erreur est propagée via `CAS ERREUR`.
+      //
+      // @example
+      // // Exemple d’utilisation pour obtenir le fuseau horaire d’une IP
+      // sFuseau est une chaîne = NetFuseauHoraire("8.8.8.8")
+      // SI sFuseau <> "" ALORS
+      //    Info("Fuseau horaire : " + sFuseau)
+      // SINON
+      //    Info("Impossible de déterminer le fuseau horaire.")
+      // FIN
+      //
+      // @note
+      // - Ce service nécessite un accès Internet valide.
+      // - Le champ `timezone` est retourné au format standardisé IANA (ex. "Europe/Paris").
+      // - Le service ipapi.co dispose de limites d’usage pour les requêtes gratuites.
+      //
+      // @license
+      // Apache License 2.0. Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure NetFuseauHoraire(sAdresseIP est une chaine) <couleur = FonctionWLangage> : chaîne
+      // Initialise la valeur de retour par défaut
+      	RETOUR = ""
+      	
+      // Vérifie la validité de l’adresse IP avant d’interroger un service externe
+      	si pas VérifieIP(sAdresseIP) ALORS
+      	// Déclenche une erreur si l’adresse IP est invalide
+      		ErreurDéclenche(1, "Adresse IP invalide ou vide : '[%sAdresseIP%]'")
+      		retour
+      	FIN
+      	
+      // Préparation de la requête HTTP vers ipapi.co
+      	xHTTPRequête est un httpRequête
+      
+      // Construction de l’URL en intégrant l’adresse IP dans l’endpoint JSON
+      	xHTTPRequête.URL = "https://ipapi.co/[%sAdresseIP%]/json/"
+      
+      // Envoi de la requête et récupération de la réponse
+      	xHTTPRéponse est un  httpRéponse = xHTTPRequête.Envoie()
+      
+      // Vérifie si le code HTTP retourné est correct (200 attendu)
+      	SI PAS xHTTPRéponse.CodeEtat = 200 ALORS
+      	// Déclenche une erreur avec les informations retournées par le service
+      		ErreurDéclenche(xHTTPRéponse.CodeEtat, xHTTPRéponse.Contenu)
+      		RETOUR
+      	FIN
+      
+      // Conversion du contenu JSON pour extraire les informations
+      	xJSON est un JSON = xHTTPRéponse.Contenu
+      
+      // Extraction du fuseau horaire à partir du champ "timezone"
+      	sFuseau est une chaîne = xJSON.timezone
+      
+      // Retourne le fuseau horaire obtenu
+      	RENVOYER sFuseau
+      //
+      CAS ERREUR:
+      	ErreurPropage
+     type : 458752
+   -
+     name : VérifieIP
+     procedure_id : 1732323837174127005
+     type_code : 15
+     code : |1-
+      // ============================================================================
+      // @brief
+      // Vérifie si une chaîne représente une adresse IP valide (IPv4 ou IPv6).
+      //
+      // @details
+      // Cette procédure teste si une adresse IP fournie sous forme de chaîne est valide,
+      // en utilisant deux fonctions spécialisées :
+      // - `VérifieIPv4` pour valider les adresses de type IPv4.
+      // - `VérifieIPv6` pour valider les adresses de type IPv6.
+      //
+      // Elle retourne `Vrai` si l’une des deux validations est positive.
+      //
+      // En cas d’erreur durant le traitement, celle-ci est propagée via `ErreurPropage`.
+      //
+      // @auteur
+      // Charly CanDo
+      //
+      // @date
+      // 2025-04-24
+      //
+      // @version
+      // 1.0
+      //
+      // @param
+      // - **sAdresseIP** (*chaîne*) : Chaîne à tester comme adresse IPv4 ou IPv6.
+      //
+      // @return
+      // - Booléen :
+      //   - Vrai si l’adresse IP est valide (conforme à IPv4 ou IPv6),
+      //   - Faux sinon.
+      //
+      // @error
+      // - Toute erreur déclenchée dans les procédures `VérifieIPv4` ou `VérifieIPv6` est automatiquement propagée.
+      //
+      // @example
+      // // Exemple de vérification d’adresse IP générique
+      // SI VérifieIP("2001:0db8:85a3::8a2e:0370:7334") ALORS
+      //    Info("Adresse IP valide")
+      // SINON
+      //    Info("Adresse IP invalide")
+      // FIN
+      //
+      // @note
+      // - Cette procédure est utile pour valider les entrées utilisateurs, les logs réseaux ou les configurations IP.
+      // - Elle n’effectue aucune requête réseau, uniquement une validation syntaxique.
+      //
+      // @license
+      // Apache License 2.0. Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure VérifieIP(sAdresseIP est une chaine) <couleur = FonctionWLangage> : booléen
+      //
+      	retour = faux
+      // Vérifie si l’adresse est une IPv4 ou une IPv6 valide
+      	RENVOYER VérifieIPv4(sAdresseIP) _OU_ VérifieIPv6(sAdresseIP)
+      //
+      cas erreur:
+      	erreurpropage
+     type : 458752
+   -
+     name : VérifieIPv4
+     procedure_id : 1732323772749405989
+     type_code : 15
+     code : |1-
+      // ============================================================================
+      // @brief
+      // Vérifie si une chaîne est une adresse IPv4 valide.
+      //
+      // @details
+      // Cette procédure vérifie si une chaîne représente une adresse IPv4 valide,
+      // à l’aide d’une expression régulière respectant les règles suivantes :
+      // - L’adresse doit être composée de quatre octets séparés par des points (`.`).
+      // - Chaque octet doit être une valeur numérique comprise entre 0 et 255.
+      // - Les zéros en tête sont tolérés pour les valeurs inférieures à 10.
+      //
+      // L'expression régulière garantit que chaque segment respecte les plages numériques attendues.
+      //
+      // Si l’adresse est invalide, une erreur explicite est déclenchée avec le message
+      // `"Adresse IPv4 invalide ou mal formée : '[%sAdresseIPv4%]'"`.
+      //
+      // En cas d’erreur technique liée à l’évaluation de l’expression régulière, l’erreur est propagée.
+      //
+      // @auteur
+      // Charly CanDo
+      //
+      // @date
+      // 2025-04-24
+      //
+      // @version
+      // 1.1
+      //
+      // @param
+      // - **sAdresseIPv4** (*chaîne*) : Adresse IP à vérifier au format IPv4.
+      //
+      // @return
+      // - Booléen :
+      //   - Vrai si la chaîne correspond à une IPv4 valide,
+      //   - Faux sinon (avec erreur explicite).
+      //
+      // @error
+      // - Une erreur est déclenchée si l’adresse IP ne respecte pas la syntaxe attendue.
+      // - Toute erreur levée par `RegexVérifie` est automatiquement propagée.
+      //
+      // @example
+      // // Exemple de vérification IPv4
+      // SI VérifieIPv4("192.168.0.1") ALORS
+      //    Info("Adresse IPv4 valide")
+      // SINON
+      //    Info("Adresse IPv4 invalide")
+      // FIN
+      //
+      // @note
+      // - Cette procédure valide uniquement la forme syntaxique de l’adresse IPv4.
+      // - Pour tester la connectivité réelle d’une IP, une vérification réseau est nécessaire.
+      //
+      // @license
+      // Apache License 2.0. Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure VérifieIPv4(sAdresseIPv4 est une chaine) <couleur = FonctionWLangage> : booléen
+      // Initialisation de la variable de retour
+      	RETOUR = Faux
+      
+      // Vérifie l’adresse IPv4 à l’aide d’une expression régulière (valeurs de 0 à 255, séparées par des points)
+      	SI PAS RegexVérifie(sAdresseIPv4, "^(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])(\.(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])){3}$") ALORS
+      	// Déclenche une erreur explicite si l’adresse IP est invalide
+      		ErreurDéclenche(1, <§R180a82830702d436¤fr-FR¤Adresse IPv4 invalide ou mal formée : '[%sAdresseIPv4%]'¤0§>)
+      		RETOUR
+      	FIN
+      
+      // Si l’adresse est valide, retourne Vrai
+      	RENVOYER Vrai
+      
+      // Gestion des erreurs système
+      CAS ERREUR:
+      	ErreurPropage
+     type : 458752
+   -
+     name : VérifieIPv6
+     procedure_id : 1732323807109217877
+     type_code : 15
+     code : |1-
+      // ============================================================================
+      // @brief
+      // Vérifie si une chaîne est une adresse IPv6 valide.
+      //
+      // @details
+      // Cette procédure teste si une chaîne de caractères représente une adresse IPv6 valide,
+      // en s’appuyant sur une expression régulière conforme à la spécification RFC 4291.
+      //
+      // L’expression utilisée couvre les notations complètes et raccourcies des adresses IPv6 :
+      // - Notation standard : `xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx`
+      // - Notation compressée avec `::`
+      // - Supporte entre 2 et 8 groupes hexadécimaux séparés par des `:`
+      //
+      // Si l’adresse IP est invalide, une erreur explicite est déclenchée avec le message
+      // `"Adresse IPv6 invalide ou mal formée : '[%sAdresseIPv6%]'"`.
+      //
+      // En cas d’erreur technique lors de l’évaluation de l’expression régulière,
+      // l’exception est propagée automatiquement via `CAS ERREUR`.
+      //
+      // @auteur
+      // Charly CanDo
+      //
+      // @date
+      // 2025-04-24
+      //
+      // @version
+      // 1.1
+      //
+      // @param
+      // - **sAdresseIPv6** (*chaîne*) : Adresse IP à vérifier au format IPv6.
+      //
+      // @return
+      // - Booléen :
+      //   - Vrai si la chaîne est une adresse IPv6 conforme,
+      //   - Faux sinon (avec erreur explicite).
+      //
+      // @error
+      // - Une erreur est déclenchée si la chaîne ne correspond pas à une IPv6 valide.
+      // - Toute autre erreur technique liée à `RegexVérifie` est propagée.
+      //
+      // @example
+      // // Exemple de vérification IPv6
+      // SI VérifieIPv6("2001:0db8:85a3:0000:0000:8a2e:0370:7334") ALORS
+      //    Info("Adresse IPv6 valide")
+      // SINON
+      //    Info("Adresse IPv6 invalide")
+      // FIN
+      //
+      // @note
+      // - Cette vérification est purement syntaxique. Elle ne garantit pas que l’IP existe réellement.
+      // - Pour vérifier l'existence réseau d'une IP, une commande ping ou une résolution DNS serait requise.
+      //
+      // @license
+      // Apache License 2.0. Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure VérifieIPv6(sAdresseIPv6 est une chaine) <couleur = FonctionWLangage> : booléen
+      // Initialise la valeur de retour à Faux par défaut
+      	RETOUR = Faux
+      
+      // Vérifie l’adresse IPv6 à l’aide d’une expression régulière conforme à la RFC 4291
+      	SI PAS RegexVérifie(sAdresseIPv6, "^(([0-9A-Fa-f]{1,4}:){7}[0-9A-Fa-f]{1,4}|([0-9A-Fa-f]{1,4}:){1,7}:|([0-9A-Fa-f]{1,4}:){1,6}:[0-9A-Fa-f]{1,4}|([0-9A-Fa-f]{1,4}:){1,5}(:[0-9A-Fa-f]{1,4}){1,2}|([0-9A-Fa-f]{1,4}:){1,4}(:[0-9A-Fa-f]{1,4}){1,3}|([0-9A-Fa-f]{1,4}:){1,3}(:[0-9A-Fa-f]{1,4}){1,4}|([0-9A-Fa-f]{1,4}:){1,2}(:[0-9A-Fa-f]{1,4}){1,5}|[0-9A-Fa-f]{1,4}:((:[0-9A-Fa-f]{1,4}){1,6})|:((:[0-9A-Fa-f]{1,4}){1,7}|:)|([0-9A-Fa-f]{1,4}:){6}(\d{1,3}\.){3}\d{1,3}|([0-9A-Fa-f]{1,4}:){1,5}:(\d{1,3}\.){3}\d{1,3}|([0-9A-Fa-f]{1,4}:){1,4}(:[0-9A-Fa-f]{1,4}){0,1}:(\d{1,3}\.){3}\d{1,3})$") ALORS
+      	// Déclenche une erreur explicite en cas de format invalide
+      		ErreurDéclenche(1, "Adresse IPv6 invalide ou mal formée : '[%sAdresseIPv6%]'")
+      		RETOUR		
+      	FIN
+      
+      // Si tout est valide, retourne Vrai
+      	RENVOYER Vrai
+      
+      // Gestion des erreurs : propagation automatique
+      CAS ERREUR:
+      	ErreurPropage
+     type : 458752
+   -
+     name : NetAdresseIPPublic
+     procedure_id : 1732329807178878860
+     type_code : 15
+     code : |1-
+      // ============================================================================
+      // @brief
+      // Retourne l’adresse IP publique du client, que ce soit en mode Web ou via appel HTTP externe.
+      //
+      // @details
+      // Cette procédure permet de récupérer l’adresse IP publique du client :
+      // - En mode Web ou Webservice, l’IP client est obtenue directement via `NavigateurAdresseIP()`.
+      // - En mode standard (non Web), une requête est envoyée au service `https://api.ipify.org?format=json`.
+      // - Le contenu de la réponse JSON est analysé pour extraire l’adresse IP via la propriété `ip`.
+      // - Une vérification est effectuée avec `VérifieIP` pour valider la syntaxe IPv4/IPv6.
+      //
+      // En cas d’erreur HTTP ou si l’IP est invalide, une erreur est déclenchée.
+      // Toute autre erreur système est propagée grâce à `ErreurPropage`.
+      //
+      // @auteur
+      // Charly CanDo
+      //
+      // @date
+      // 2025-04-24
+      //
+      // @version
+      // 1.0
+      //
+      // @return
+      // - Chaîne : l’adresse IP publique obtenue (IPv4 ou IPv6 valide).
+      //
+      // @error
+      // - Code d’erreur HTTP renvoyé par le service distant.
+      // - Adresse IP vide ou invalide selon les règles de `VérifieIP`.
+      // - Erreur système propagée via `CAS ERREUR`.
+      //
+      // @example
+      // // Exemple d’utilisation en mode interactif ou traitement réseau
+      // sIP est une chaîne = NetListeAdresseIPPublic()
+      // SI sIP <> "" ALORS
+      //    Info("Adresse IP : " + sIP)
+      // SINON
+      //    Erreur("Impossible de récupérer l’adresse IP.")
+      // FIN
+      //
+      // @note
+      // - Cette procédure utilise `ipify.org`, un service public JSON sécurisé.
+      // - Nécessite une connexion Internet si exécutée hors mode Web.
+      // - La validité de l’adresse IP est vérifiée avant le retour.
+      //
+      // @license
+      // Apache License 2.0. Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure NetAdresseIPPublic() <couleur = FonctionWLangage>: chaîne
+      // Initialisation de la variable de retour
+      	RETOUR = ""
+      
+      // Déclaration de la variable contenant l’adresse IP
+      	sAdresseIP est une chaîne
+      
+      // Vérifie si on est en mode Web (& webservice)
+      	SI EnModeWeb ALORS
+      	// Récupère l’adresse IP depuis le navigateur
+      		sAdresseIP = NavigateurAdresseIP()
+      	SINON	
+      // Sinon, on exécute une requête HTTP pour récupérer l’adresse IP publique
+      	
+      	// Déclaration de la requête HTTP
+      		xHTTPRequête est un httpRequête
+      
+      	// URL du service externe pour obtenir l’IP publique
+      		xHTTPRequête.URL = "https://api.ipify.org?format=json"
+      
+      	// Envoi de la requête et récupération de la réponse
+      		xHTTPRéponse est un  httpRéponse = xHTTPRequête.Envoie()
+      
+      	// Vérifie que la réponse HTTP est valide
+      		SI PAS xHTTPRéponse.CodeEtat = 200 ALORS
+      		// Déclenche une erreur avec le code HTTP et le contenu
+      			ErreurDéclenche(xHTTPRéponse.CodeEtat, xHTTPRéponse.Contenu)
+      			RETOUR
+      		FIN
+      
+      	// Analyse du JSON pour extraire l’adresse IP
+      		xJSON est un JSON = xHTTPRéponse.Contenu
+      
+      	// Récupération de l’adresse IP depuis le champ "ip"
+      		sAdresseIP = xJSON.ip
+      	FIN
+      	
+      	// Vérifie que l’adresse IP obtenue est bien formée
+      	SI PAS VérifieIP(sAdresseIP) ALORS
+      	// Déclenche une erreur si l’adresse IP est invalide
+      		ErreurDéclenche(1, "Adresse IP invalide ou vide : '[%sAdresseIP%]'")
+      		RETOUR
+      	FIN
+      
+      // Retourne l’adresse IP publique obtenue
+      	RENVOYER sAdresseIP 
+      
+      //
+      CAS ERREUR:
+      	ErreurPropage
+     type : 458752
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : WLR_COL_SansNom1
+resources :
+ string_res :
+  identifier : 0x180a723006aa0cf1
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

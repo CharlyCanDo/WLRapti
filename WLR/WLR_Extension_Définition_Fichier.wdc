@@ -1,0 +1,153 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : WLR_Extension_Définition_Fichier
+ major_version : 29
+ minor_version : 0
+ type : 4
+ description : ""
+ subtype : 0
+class :
+ identifier : 0x1774396708242158
+ internal_properties : CQAAAAkAAAB2/vstTMCJbS/hlxjFxirSqKvCUuv8YxgpWyl7S3iA
+ code_elements :
+  type_code : 10
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may not use this file except in compliance with the License.<§cs:10§>
+      You may obtain a copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law or agreed to in writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+      See the License for the specific language governing permissions and<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+      
+      WLR_Extension_Définition_Fichier est une Classe
+      	herite de WLR_o
+      //
+      	m_pclRubriques est un WLR_Extension_Définition_Fichier_Rubriques
+      fin
+     type : 131072
+   -
+     code : |1-
+      
+     type : 131074
+  procedures :
+   -
+     name : Constructeur
+     procedure_id : 1690038874851909976
+     type_code : 27
+     code : |1-
+      procédure Constructeur()
+     type : 589824
+   -
+     name : Constructeur
+     procedure_id : 1690038874851909976
+     type_code : 27
+     code : |1-
+      // ============================================================================
+      // @brief Initialise un objet à partir des définitions des rubriques d'un fichier HFSQL.
+      //
+      // @details
+      // Ce constructeur d'objet initialise une structure contenant les définitions des rubriques 
+      // d'un fichier HFSQL spécifié. Il vérifie si le fichier existe dans la base de données et, 
+      // si c'est le cas, extrait ses rubriques et leurs propriétés. Ces propriétés incluent le nom, 
+      // le type HFSQL et le libellé de chaque rubrique. Si le fichier n'existe pas ou n'est pas déclaré, 
+      // une erreur est déclenchée.
+      //
+      // @author
+      // Charly CanDo
+      //
+      // @date
+      // 2024-12-31
+      //
+      // @version
+      // 1.0
+      //
+      // @param sFichier [chaîne]
+      // - Nom du fichier HFSQL à traiter. Ce paramètre est obligatoire pour le constructeur.
+      //
+      // @return (aucun)
+      // - L'objet est initialisé avec les définitions des rubriques extraites du fichier HFSQL.
+      //
+      // @error Gestion des erreurs :
+      // - Si le fichier n'existe pas ou n'est pas déclaré via HDéclare, une erreur est déclenchée.
+      // - Les erreurs survenant dans la boucle ou pendant le traitement sont propagées via `CAS ERREUR`.
+      //
+      // @example
+      //	// Exemple d'utilisation
+      //	oDéfinitionFichier est un oDéfinitionRubrique
+      //	oDéfinitionFichier:Constructeur("MonFichierHFSQL")
+      //
+      // @note
+      // - Les rubriques sont récupérées et transformées en objets WLR_Extension_Définition_Rubrique.
+      // - La liste des rubriques est divisée selon des retours chariot (RC) et des tabulations (TAB).
+      // - La charte impose que les définitions des fichiers soient préfixées par "M".
+      //
+      // @preconditions
+      // - Le fichier HFSQL spécifié doit être défini et accessible dans l'analyse.
+      //
+      // @postconditions
+      // - La structure :m_pclRubriques contient les définitions des rubriques extraites.
+      //
+      // @license
+      // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+      // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+      // ============================================================================
+      procédure Constructeur(sFichier est une chaine)
+      // Réinitialise la variable globale :m_pclRubriques à son état par défaut.
+          VariableRAZ(:m_pclRubriques)
+      // Crée une définition basée sur le type d'objet "M" + nom du fichier, selon la charte.
+          xDéfinition est un Définition = RécupèreDéfinitionType("M" + sFichier)
+      // Initialise un tableau de chaînes pour contenir la liste des rubriques du fichier.
+          tabRubriques est un tableau de chaîne
+      // Convertit la liste des rubriques du fichier (récupérée par HListeRubrique) en un tableau.
+      // La liste est divisée par des retours chariot (RC) et des tabulations (TAB).
+          ChaîneVersTableau(HListeRubrique(sFichier, hLstDétail + hLstOrdreLogique), tabRubriques, RC, TAB)
+      // Parcourt chaque élément du tableau contenant les détails et clés des rubriques.
+          POUR TOUT sRubrique DE tabRubriques
+      	// Crée un tableau temporaire pour stocker les détails d'une rubrique spécifique.
+              tabDétails est un tableau de chaîne
+          // Décompose la chaîne des détails d'une rubrique en segments individuels, divisés par des tabulations.
+              ChaîneVersTableau(sRubrique, tabDétails, TAB)
+          // Instancie un objet de type oDéfinitionRubrique pour représenter une rubrique.
+              cDéfinitionRubrique est un WLR_Extension_Définition_Fichier_Rubrique
+          // Définit les propriétés de l'objet à partir des données du tableau.
+              cDéfinitionRubrique.m_Nom          	= tabDétails[1]  														// Nom de la rubrique.
+              cDéfinitionRubrique.m_Type_HFSQL   	= tabDétails[3]  														// Type HFSQL de la rubrique.
+              cDéfinitionRubrique.m_Libellé      	= tabDétails[6]  														// Libellé de la rubrique.
+      		cDéfinitionRubrique.m_TypeTri		= {sFichier + "." + cDéfinitionRubrique.m_Nom, indrubrique}..TypeTri 	// Sens de parcours défini pour la rubrique
+          // Ajoute l'objet rubrique au tableau m_tab de :m_pclRubriques.
+              :m_pclRubriques.m_tab.Ajoute(cDéfinitionRubrique)
+          FIN    
+      //    
+      CAS ERREUR:
+          ErreurPropage
+     type : 589825
+   -
+     name : Destructeur
+     procedure_id : 1690038874851975512
+     type_code : 28
+     code : |1-
+      procédure Destructeur()
+     type : 655360
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : Classe1
+resources :
+ string_res :
+  identifier : 0x17740e96343ddf79
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ

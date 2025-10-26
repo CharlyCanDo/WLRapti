@@ -1,0 +1,169 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : WLR_WB_PI_Vide
+ major_version : 29
+ minor_version : 0
+ type : 65542
+ description : ""
+ subtype : 0
+page :
+ name : WLR_WB_PI_Vide
+ identifier : 0x2782efed4d051b9c
+ internal_properties : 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
+ properties : {}
+ controls :
+  -
+    name : WLR_WB_PI_Vide
+    identifier : 0x2782efed4d061b9c
+    internal_properties : CQAAAAkAAADDuv3sTupc66zwqPBQfYJBHff6cyCYsRUpSNXPWV8l+G++1bxZZUp/gUCEnMUzYsnQzGc27JoekI4+Ouy3CG3MwLMiHxSajF68iThQgvIGNkMDLI6jGdJjpc2pIH5G/7EKbfxEtrBcdbGO2lxWushKp11zNU0wgEwigsRMPbqFFgyaz38tJQjPTke9qaJyYvylW9QdItTU2C0TE9cPS91tyzqTxlIEWZo3Oh49eNcewWmTedReFoQDklZS7EsW3RFSlS0dMEkfuYy76DxleKeovU4nIr5CqHNJ5bcTLT1+mTq5NkbUlxrt+uXAgMrSsnCkbt1efil6BMKQYD+5dHkcBe2O21p+mTKqKIthbyrat319yuMe/hS2ocjOvR+ytkTw3fVr9Hu3bqf6ncf7sOVI+UzcUy+3R1+Yqr5UqXDPG7lf11m4nymWaVXR+LTtDsXuliD34F+oS4MZRwvrx13+9R1HpRVQrPIohZCTz7/980O+CvfVuUCne7eVBjGI4yGsYhhNhBbxG5PxdWBV3Yy51F+8CbVeXBGG0JvroK4n4jZNPsgdvOaTjNI/mCw/lswedHMwJpJTYlE3VbX/JwsI8fTXjC9veP2PD7SgU9JEQhgGorlyR3ZsJgMuV2McfBLEvXp9wbpHz+RKiZjPlxc0eC4d37wBAiG3y/rXDGDHJRg5AKrsZZClVw7bMP/Ls1Q3w2ZA5OxBzPWhN1RDoEj170K6Wf0Ixpj5Aa3d05PSgHVSAW1imRhh7mT617qTu2v7JtwEm3vsNDPr+q2rrwXcIz5XxGu4Lm9XLvzu2dacaROjkp85zdIjFBy4WrYHerbdwliYW9gg+NjaA+OKya4bfwMLgVwb7iQnuu2hWM40
+    properties :
+     width : 92
+     height : 92
+    controls :
+     -
+       name : LIB_Vide
+       identifier : 0x2782efed4d071b9c
+       internal_properties : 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
+       properties :
+        x : 6
+        y : 6
+        width : 80
+        height : 80
+       type : 3
+       code_elements :
+        type_code : 2
+        alias : I2
+        p_codes : []
+    type : 32
+    code_elements :
+     type_code : 78
+     alias : I1
+     p_codes :
+      -
+        code : |1-
+         /*
+         Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+         <§cs:10§>
+         Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+         you may NOT Use This file except IN compliance WITH the License.<§cs:10§>
+         You may obtain À copy of the License at<§cs:10§>
+         <§cs:10§>
+         http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+         <§cs:10§>
+         Unless required by applicable law OR agreed TO IN writing, software<§cs:10§>
+         distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+         WITHOUT WARRANTIES OR CONDITIONS of ANY KIND, either express OR implied.<§cs:10§>
+         See the License FOR the specific language governing permissions AND<§cs:10§>
+         limitations under the License.<§cs:10§>
+         */
+         PROCEDURE MaPage()
+        type : 851968
+      -
+        code : |1-
+         
+        type : 851980
+      -
+        code : |1-
+         
+        type : 852019
+      -
+        code : |1-
+         
+        type : 852018
+      -
+        code : |1-
+         
+        type : 852298
+        role : N
+      -
+        code : |1-
+         
+        type : 851999
+        role : N
+      -
+        code : |1-
+         
+        type : 852202
+      -
+        code : |1-
+         
+        type : 852174
+        role : N
+      -
+        code : |1-
+         
+        type : 852166
+      -
+        type : 852227
+        enabled : false
+      -
+        type : 1310979
+        enabled : false
+      -
+        type : 852228
+        role : N
+        enabled : false
+      -
+        code : |1-
+         
+        type : 851970
+ type : 1
+ languages :
+  - fr-FR
+ code_elements :
+  type_code : 76
+  p_codes :
+   -
+     type : 852300
+     enabled : false
+   -
+     type : 852017
+     enabled : false
+   -
+     type : 852119
+     enabled : false
+   -
+     type : 852298
+     role : N
+   -
+     type : 851999
+     role : N
+   -
+     type : 852000
+     role : N
+   -
+     type : 852232
+     enabled : false
+   -
+     type : 852167
+     enabled : false
+   -
+     type : 852169
+     role : N
+     enabled : false
+   -
+     type : 852225
+     role : N
+     enabled : false
+   -
+     type : 852227
+     enabled : false
+   -
+     type : 1310979
+     enabled : false
+   -
+     type : 852228
+     role : N
+     enabled : false
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : WLR_PI_SansNom1
+resources :
+ string_res :
+  identifier : 0x176ad900011b61e5
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+webification :
+ internal_properties : CQAAAAkAAACYzxT95H3qP7nIys4LqA==
+custom_note :
+ internal_properties : CQAAAAkAAAC68/W0/adbG0nFCRhrE42B5HRnbDzVHaz86sSQyxlBk7I=

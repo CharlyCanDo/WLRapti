@@ -1,0 +1,370 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : WLR_Requête
+ major_version : 29
+ minor_version : 0
+ type : 4
+ description : ""
+ subtype : 0
+class :
+ identifier : 0x1782f266cb10c58c
+ internal_properties : CQAAAAkAAAB2/vstTMCJbS/hlxjFxirSqKvCUuv8YxgpWyl7S3iA
+ code_elements :
+  type_code : 10
+  p_codes :
+   -
+     code : |1-
+      /*
+      Copyright 2024-2025 - WLRapti - Charly CanDo - charly.cando.anywhere@gmail.com<§cs:10§>
+      <§cs:10§>
+      Licensed under the Apache License, Version 2.0 (the "License");<§cs:10§>
+      you may not use this file except in compliance with the License.<§cs:10§>
+      You may obtain a copy of the License at<§cs:10§>
+      <§cs:10§>
+      http://www.apache.org/licenses/LICENSE-2.0<§cs:10§>
+      <§cs:10§>
+      Unless required by applicable law or agreed to in writing, software<§cs:10§>
+      distributed under the License is distributed on an "AS IS" BASIS,<§cs:10§>
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<§cs:10§>
+      See the License for the specific language governing permissions and<§cs:10§>
+      limitations under the License.<§cs:10§>
+      */
+      WLR_Requête est une Classe
+      //
+      public
+      // Libère les ressources allouées à la source de données SQL temporaire.
+      	m_CodeSQLSourceDonnée_AnnuleDéclaration		est un boolean
+      	m_CodeSQLSourceDonnée						est une source de données
+      	m_CodeSQLFormateAPI							est un boolean
+      //
+      	m_Connexion									est une chaine
+      //	
+      	m_Mode										est un entier
+      //
+      	m_Paramètres 								est un WLR_Requête_Paramètres
+      //
+      privee
+      //
+      	mp_REQ					est une chaine
+      //
+      	mp_CodeSQL				est une chaine
+      	mp_CodeSQLExécuté 		est une chaine 
+      //
+      	mp_AllocationRubrique	est un boolean
+      	mp_AllocationDynamique	est un boolean
+      fin
+     type : 131072
+   -
+     code : |1-
+      
+     type : 131074
+  procedures :
+   -
+     name : Constructeur
+     procedure_id : 1694182933152581097
+     type_code : 27
+     code : |1-
+      procédure Constructeur()
+      //
+      	:mp_AllocationDynamique = Vrai
+      //
+      	:m_CodeSQLFormateAPI = dbgActiveAssertion
+      //
+      	:m_Mode = hRequêteDéfaut
+      //
+      	:m_CodeSQLSourceDonnée_AnnuleDéclaration = vrai
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 589824
+   -
+     name : Destructeur
+     procedure_id : 1694182933152646633
+     type_code : 28
+     code : |1-
+      procédure Destructeur()
+     type : 655360
+   -
+     name : CodeSQLFormate
+     procedure_id : 1694182933152712169
+     type_code : 12
+     code : |1-
+      procédure privée CodeSQLFormate(sCodeSQL est une chaine) : chaine
+      //
+      	RETOUR = ""
+      //
+      	sCodeSQL = Remplace(sCodeSQL, 	RC, " ")
+      //
+      	sCodeSQL = Remplace(sCodeSQL, 	TAB, " ")
+      //
+      	sCodeSQL = SansEspace(sCodeSQL, sscExtérieur)
+      //
+      	sCodeSQL = remplace(sCodeSQL, " L'", "'")
+      //
+      	renvoyer :m_CodeSQLFormateAPI ? :CodeSQLFormateAPI(sCodeSQL) sinon sCodeSQL
+      //
+      CAS ERREUR:
+      //
+          ErreurPropage	 
+     type : 458752
+   -
+     name : CodeSQLFormateAPI
+     procedure_id : 1694182933152777705
+     type_code : 12
+     code : |1-
+      procédure privée CodeSQLFormateAPI(sCodeSQL est une chaine) : chaine
+      //
+      	retour = sCodeSQL
+      //
+      	dbgEcritCommentaireAudit("Code à implémenter.")
+      //
+      CAS ERREUR:
+          ErreurPropage
+     type : 458752
+  properties :
+   -
+     name : m_AllocationDynamique
+     identifier : 0x1782f266cb11c5e9
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_AllocationDynamique() : booléen
+         //
+         	renvoyer :mp_AllocationDynamique
+         //
+         CAS ERREUR:
+             ErreurPropage
+        type : 1966080
+      -
+        code : |1-
+         // ============================================================================
+         // @brief Configure l'allocation dynamique des ressources.
+         //
+         // @details 
+         // Cette procédure configure le mode d'allocation des ressources. Si l'allocation dynamique 
+         // est désactivée (`_bAllocationDynamique = Faux`), l'attribut `:m_AllocationRubrique` est 
+         // activé et l'allocation dynamique est ignorée. Sinon, elle active l'allocation dynamique 
+         // et désactive l'attribution directe des rubriques.
+         //
+         // @author 
+         // Charly CanDo
+         //
+         // @date 
+         // 2024-12-30
+         //
+         // @version 
+         // 1.0
+         //
+         // @param _bAllocationDynamique (booléen) 
+         // - **Vrai** : Active l'allocation dynamique (`:mp_AllocationDynamique`).
+         // - **Faux** : Désactive l'allocation dynamique et active `:m_AllocationRubrique`.
+         //
+         // @error Gestion des erreurs :
+         // - Les erreurs rencontrées durant l'exécution sont propagées.
+         //
+         // @preconditions 
+         // - L'objet contenant cette procédure doit être correctement initialisé.
+         //
+         // @postconditions 
+         // - Le mode d'allocation dynamique ou direct est configuré en fonction du paramètre `_bAllocationDynamique`.
+         //
+         // @example 
+         // // Exemple d'utilisation
+         // m_AllocationDynamique(Vrai) // Active l'allocation dynamique
+         // m_AllocationDynamique(Faux) // Désactive l'allocation dynamique et active l'attribution directe des rubriques.
+         //
+         // @note 
+         // - Les erreurs ne sont pas toutes signalées par un retour `Faux`, mais elles sont propagées.
+         //
+         // @license 
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         procédure publique m_AllocationDynamique(_bAllocationDynamique est booléen)
+         //
+         	SI _bAllocationDynamique = Faux ALORS
+         	// Si l'allocation dynamique est désactivée, active l'allocation des rubriques
+         		:m_AllocationRubrique = Vrai
+         		RETOUR
+         	SINON
+         	// Sinon, active l'allocation dynamique et désactive l'attribution directe des rubriques.
+         		:mp_AllocationDynamique = _bAllocationDynamique
+         		:mp_AllocationRubrique	= Faux
+         	FIN
+         //
+         //
+         CAS ERREUR:
+             ErreurPropage 
+        type : 2031616
+     template_refs : []
+   -
+     name : m_AllocationRubrique
+     identifier : 0x1782f266cb12c5e9
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_AllocationRubrique() : booléen
+         //
+         	renvoyer :mp_AllocationRubrique
+         //
+         CAS ERREUR:
+             ErreurPropage
+        type : 1966080
+      -
+        code : |1-
+         // ============================================================================
+         // @brief Configure l'allocation des rubriques en fonction du mode de gestion des données.
+         //
+         // @details 
+         // Cette procédure permet de configurer le mode d'allocation des rubriques. Si le mode 
+         // `_bFichierVersTableau` est désactivé (`Faux`), l'allocation dynamique est activée via 
+         // `:m_AllocationDynamique`. Sinon, l'allocation dynamique est désactivée et l'attribution 
+         // directe des rubriques est configurée via `:mp_AllocationRubrique`.
+         //
+         // @author 
+         // Charly CanDo
+         //
+         // @date 
+         // 2024-12-30
+         //
+         // @version 
+         // 1.0
+         //
+         // @param _bFichierVersTableau (booléen)
+         // - **Vrai** : Désactive l'allocation dynamique et active `:mp_AllocationRubrique`.
+         // - **Faux** : Active l'allocation dynamique (`:m_AllocationDynamique`).
+         //
+         // @error Gestion des erreurs :
+         // - Les erreurs rencontrées durant l'exécution sont propagées.
+         //
+         // @preconditions 
+         // - L'objet contenant cette procédure doit être correctement initialisé.
+         //
+         // @postconditions 
+         // - Le mode d'allocation est configuré selon la valeur de `_bFichierVersTableau`.
+         //
+         // @example 
+         // // Exemple d'utilisation
+         // m_AllocationRubrique(Vrai) // Configure l'attribution directe des rubriques.
+         // m_AllocationRubrique(Faux) // Active l'allocation dynamique.
+         //
+         // @note 
+         // - Les erreurs ne sont pas toutes signalées par un retour `Faux`, mais elles sont propagées.
+         //
+         // @license 
+         // Apache License 2.0. Ce fichier est distribué sous les termes de l'Apache License 2.0.
+         // Consultez http://www.apache.org/licenses/LICENSE-2.0 pour plus de détails.
+         // ============================================================================
+         procédure publique m_AllocationRubrique(_bAllocationRubrique est booléen)
+         //
+         	SI _bAllocationRubrique = Faux ALORS
+         	// Si l'allocation par rubrique est désactivée, active l'allocation dynamique
+         		:m_AllocationDynamique = Vrai
+         		RETOUR
+         	SINON
+         	// Sinon, désactive l'allocation dynamique et configure l'attribution des rubriques
+         	// via `:mp_AllocationRubrique`.
+         		:mp_AllocationDynamique = Faux
+         		:mp_AllocationRubrique	= _bAllocationRubrique
+         	FIN
+         //
+         CAS ERREUR:
+             ErreurPropage 
+        type : 2031616
+     template_refs : []
+   -
+     name : m_CodeSQL
+     identifier : 0x1782f266cb13c5e9
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_CodeSQL() : chaîne Unicode
+         //
+         	renvoyer :mp_CodeSQL
+         //
+         CAS ERREUR:
+         //
+             ErreurPropage
+         //
+         	retour = ""  
+        type : 1966080
+      -
+        code : |1-
+         procédure publique m_CodeSQL(_CodeSQL est chaîne Unicode)
+         //
+         	:mp_CodeSQL = :CodeSQLFormate(_CodeSQL)
+         //
+         CAS ERREUR:
+             ErreurPropage
+        type : 2031616
+     template_refs : []
+   -
+     name : m_CodeSQLExécuté
+     identifier : 0x1782f266cb14c5e9
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_CodeSQLExécuté() : chaîne Unicode
+         //
+         	renvoyer :mp_CodeSQLExécuté
+         //
+         CAS ERREUR:
+         //
+             ErreurPropage
+         //
+         	RETOUR = ""  
+        type : 1966080
+      -
+        code : |1-
+         procédure publique m_CodeSQLExécuté(_CodeSQLExécuté est chaîne Unicode)
+         //
+         	:mp_CodeSQLExécuté = :CodeSQLFormate(_CodeSQLExécuté)
+         //
+         CAS ERREUR:
+             ErreurPropage
+        type : 2031616
+     template_refs : []
+   -
+     name : m_REQ
+     identifier : 0x1782f266cb15c5e9
+     type_code : 103
+     p_codes :
+      -
+        code : |1-
+         procédure publique m_REQ() : chaîne Unicode
+         //
+         	renvoyer :mp_REQ
+         //
+         CAS ERREUR:
+         //
+             ErreurPropage
+         //
+         	RETOUR = ""  
+        type : 1966080
+      -
+        code : |1-
+         procédure publique m_REQ(_REQ est chaîne)
+         //
+         	:mp_REQ 	= _REQ
+         	:m_CodeSQL	= {:mp_REQ, indFichier}..codesql
+         //
+         CAS ERREUR:
+             ErreurPropage
+        type : 2031616
+     template_refs : []
+  procedure_templates : []
+  property_templates : []
+ code_parameters :
+  internal_properties : CQAAAAkAAACVGQgYbalU7DKC3oH4ItDrjtcTHXXV/EuH8q0IbhyQlw==
+  original_name : Classe1
+resources :
+ string_res :
+  identifier : 0x176aa19d006c078b
+  internal_properties : CQAAAAkAAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : CQAAAAkAAABtB9HWVzrXO2+4NDRVK0vmzaNKrCKqH1DBX30lMmGZ
