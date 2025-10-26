@@ -223,7 +223,7 @@ class :
       		ErreurDéclenche(1, "Paramètre manquant : 'model' est vide ou non défini. Veuillez renseigner :m_Model (ex. 'gpt-5').")
       		RETOUR
       	FIN
-      ...
+      
       // Copie l’entrée utilisateur dans la structure JSON
       	xJSON.input = :m_Input
       // Vérifie la présence d’une entrée (obligatoire)
